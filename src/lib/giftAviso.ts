@@ -35,11 +35,9 @@ export function linkWhatsLink(g: GiftParaAviso, origin: string) {
   return `https://wa.me/${fone}?text=${encodeURIComponent(textoLinkGift(g, origin))}`;
 }
 
-/** Mensagem para quem ganhou o presente: curta, com o link no fim para abrir a tela do gift. */
+/** Mensagem para quem ganhou o presente: só o link. A prévia do WhatsApp já mostra o cartão e o texto. */
 export function textoParaPresenteado(g: GiftParaAviso, negocio: string, origin: string) {
-  const link = `${origin}/gift/${g.code}`;
-  const de = g.from_name ? `${g.from_name} te enviou` : "Você ganhou";
-  return `Oi${g.to_name ? `, ${g.to_name}` : ""}! ${de} um presente de ${brl(g.value_cents)} para usar em ${negocio}.\n\nAbra seu gift card aqui: ${link}\n\nNa hora de usar, mostre a tela ao atendimento. O gift só pode ser utilizado uma única vez.`;
+  return `${origin}/gift/${g.code}`;
 }
 
 /** Abre o WhatsApp para o presenteado. Sem número, o WhatsApp deixa escolher o contato. */

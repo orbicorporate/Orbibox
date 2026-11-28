@@ -192,7 +192,7 @@ function EnviarFolha({ gift, negocio, aoFechar }: { gift: Gift; negocio: string;
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 sm:items-center" onClick={aoFechar}>
       <div role="dialog" aria-modal="true" aria-label="Enviar cartão ao presenteado" onClick={(e) => e.stopPropagation()} className="w-full max-w-[460px] rounded-t-[28px] bg-background-main p-5 pb-8 sm:rounded-[28px]">
         <p className="font-[family-name:var(--font-manrope)] text-[20px] font-semibold leading-tight">Enviar para {gift.to_name || "quem ganhou"}</p>
-        <p className="mt-1.5 text-[13.5px] leading-snug text-text-secondary">A mensagem leva o link do cartão. Se souber o WhatsApp, coloque aqui. Se não, o WhatsApp deixa você escolher o contato.</p>
+        <p className="mt-1.5 text-[13.5px] leading-snug text-text-secondary">Vai só o link, e o WhatsApp mostra o cartão. Se souber o WhatsApp, coloque aqui. Se não, o WhatsApp deixa você escolher o contato.</p>
         <input
           value={fone}
           onChange={(e) => setFone(e.target.value)}
@@ -205,7 +205,7 @@ function EnviarFolha({ gift, negocio, aoFechar }: { gift: Gift; negocio: string;
           Enviar pelo WhatsApp
         </a>
         <div className="mt-2 flex gap-2">
-          <button type="button" onClick={copiar} className="min-h-[46px] flex-1 rounded-full bg-surface-soft text-[14px] font-medium text-text-secondary">{copiado ? "Mensagem copiada" : "Copiar mensagem"}</button>
+          <button type="button" onClick={copiar} className="min-h-[46px] flex-1 rounded-full bg-surface-soft text-[14px] font-medium text-text-secondary">{copiado ? "Link copiado" : "Copiar link"}</button>
           <BotaoCompartilhar
             alvo={{ url: link, titulo: "Gift card", rotulo: "Gift card", marca: negocio, capa: `/gift/${gift.code}/capa`, texto: `${gift.from_name ? gift.from_name + " te enviou" : "Você ganhou"} um presente de ${negocio}:` }}
             className="flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full bg-surface-soft text-[14px] font-medium text-text-secondary"
