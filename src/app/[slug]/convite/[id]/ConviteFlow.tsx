@@ -4,7 +4,7 @@ import { AvisoUsoUnico } from "@/components/ui/AvisoUsoUnico";
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { LogoRedonda } from "@/components/ui/LogoRedonda";
 import { VoucherQRCode } from "@/components/mobile/VoucherQRCode";
-import { voucherGradient, voucherTheme } from "@/lib/voucherThemes";
+import { voucherGradient, voucherTheme, voucherTexto } from "@/lib/voucherThemes";
 import { descontoGrande } from "@/lib/voucherDesconto";
 import { rotuloJanela } from "@/lib/validadeVoucher";
 import { ERROS_CONVITE, formatarCodigo, limparCodigo } from "@/lib/convites";
@@ -222,7 +222,7 @@ export function ConviteFlow({ voucherId, slug, nomeNegocio, logoUrl, codigoInici
 
         {/* O voucher, para a pessoa saber o que está liberando */}
         {voucher && fase !== "fim" && (
-          <section aria-label="Voucher" className="relative mt-5 overflow-hidden rounded-[28px] p-5 text-white shadow-[0_18px_40px_-16px_rgba(0,0,0,0.55)]" style={{ background: voucherGradient(voucher.color), boxShadow: `0 18px 40px -16px ${tema.glow}` }}>
+          <section aria-label="Voucher" className={`relative mt-5 overflow-hidden rounded-[28px] p-5 ${voucherTexto(voucher.color)} shadow-[0_18px_40px_-16px_rgba(0,0,0,0.55)]`} style={{ background: voucherGradient(voucher.color), boxShadow: `0 18px 40px -16px ${tema.glow}` }}>
             <div className="flex items-start gap-4">
               <div className="min-w-0 flex-1">
                 {voucher.badge && <span className="inline-block rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide">{voucher.badge}</span>}

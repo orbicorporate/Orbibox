@@ -49,7 +49,7 @@ import { homeCardShellClass, homeCardShellStyle, HomeOptionCardContent } from "@
 import { VoucherShareButton } from "@/components/mobile/VoucherShareButton";
 import { VoucherQRCode } from "@/components/mobile/VoucherQRCode";
 import { VoucherLines } from "@/components/mobile/VoucherDecor";
-import { voucherGradient, voucherTheme } from "@/lib/voucherThemes";
+import { voucherGradient, voucherTheme, voucherTexto } from "@/lib/voucherThemes";
 import { CartaoItem, type ItemCartao } from "./CartaoItem";
 import { FolhaHome, type LinhaHome, type NovoBox, type Posicao, type CriarEm } from "./FolhaHome";
 import { HorarioContext } from "@/components/ui/HorarioContext";
@@ -2167,7 +2167,7 @@ function VoucherFlow({ business, sessionId, orbiColors, formato, focoId, onBack 
       {result ? (
         <div className="relative mt-6">
           <div aria-hidden className="absolute inset-0 -z-10 rounded-[28px] opacity-45 blur-3xl" style={{ background: voucherTheme(result.color).via }} />
-          <div className="relative overflow-hidden rounded-[28px] p-7 text-center text-white" style={{ background: voucherGradient(result.color), boxShadow: `0 16px 44px ${voucherTheme(result.color).glow}` }}>
+          <div className={`relative overflow-hidden rounded-[28px] p-7 text-center ${voucherTexto(result.color)}`} style={{ background: voucherGradient(result.color), boxShadow: `0 16px 44px ${voucherTheme(result.color).glow}` }}>
             <VoucherLines />
             <span className="relative text-[26px]">🎉</span>
             <p className="mt-2 text-[14px] font-medium opacity-90">{result.title}</p>
@@ -2269,7 +2269,7 @@ function VoucherFlow({ business, sessionId, orbiColors, formato, focoId, onBack 
             const tema = voucherTheme(v.color);
             if (quadrado) {
               return (
-                <div key={v.id} className={`relative flex flex-col overflow-hidden rounded-[26px] p-2.5 text-white ${v.id === focoId ? "voucher-foco" : ""}`} style={{ background: voucherGradient(v.color), boxShadow: `0 10px 26px ${tema.glow}` }}>
+                <div key={v.id} className={`relative flex flex-col overflow-hidden rounded-[26px] p-2.5 ${voucherTexto(v.color)} ${v.id === focoId ? "voucher-foco" : ""}`} style={{ background: voucherGradient(v.color), boxShadow: `0 10px 26px ${tema.glow}` }}>
                   <div className="relative aspect-square w-full overflow-hidden rounded-[20px] bg-white/15">
                     {v.image_url ? (
                       // eslint-disable-next-line @next/next/no-img-element
@@ -2311,7 +2311,7 @@ function VoucherFlow({ business, sessionId, orbiColors, formato, focoId, onBack 
             // depois título, descrição, chips (estoque e desconto) e o botão.
             const mostraDesconto = v.discount_type !== "gift" && v.show_discount !== false;
             return (
-              <div key={v.id} className={`relative overflow-hidden rounded-[28px] p-3 text-white ${v.id === focoId ? "voucher-foco" : ""}`} style={{ background: voucherGradient(v.color), boxShadow: `0 12px 30px ${tema.glow}` }}>
+              <div key={v.id} className={`relative overflow-hidden rounded-[28px] p-3 ${voucherTexto(v.color)} ${v.id === focoId ? "voucher-foco" : ""}`} style={{ background: voucherGradient(v.color), boxShadow: `0 12px 30px ${tema.glow}` }}>
                 <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[22px] bg-white/15">
                   {v.image_url ? (
                     // eslint-disable-next-line @next/next/no-img-element

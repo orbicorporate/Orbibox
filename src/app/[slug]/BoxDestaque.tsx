@@ -6,7 +6,7 @@ import { ImageUpload } from "@/components/ui/ImageUpload";
 import { IconeBotao } from "./IconeBotao";
 import { OrbiGoogleIcon } from "@/components/orbi/OrbiGoogleIcon";
 import { createClient } from "@/lib/supabase/client";
-import { voucherGradient, voucherTheme } from "@/lib/voucherThemes";
+import { voucherGradient, voucherTheme, voucherTexto } from "@/lib/voucherThemes";
 import { descontoGrande } from "@/lib/voucherDesconto";
 import Link from "next/link";
 import { AbrirEditor } from "@/components/mobile/EditarNoLugar";
@@ -111,7 +111,7 @@ export function BoxDestaque({
     const restam = v.quantity_total - v.quantity_claimed;
     const apoio = v.discount_type === "gift" ? "Brinde" : v.show_discount === false ? (v.description?.trim() || "Voucher") : descontoGrande(v);
     return (
-      <div className={`flex items-center gap-3 rounded-full p-2 pr-4 text-left text-white ${largura(largo)}`} style={{ background: voucherGradient(v.color as never), boxShadow: `0 6px 16px ${tema.glow}` }}>
+      <div className={`flex items-center gap-3 rounded-full p-2 pr-4 text-left ${voucherTexto(v.color as never)} ${largura(largo)}`} style={{ background: voucherGradient(v.color as never), boxShadow: `0 6px 16px ${tema.glow}` }}>
         {v.image_url ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={v.image_url} alt="" className="h-14 w-14 shrink-0 rounded-full object-cover" />

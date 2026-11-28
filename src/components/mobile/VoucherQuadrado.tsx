@@ -1,4 +1,4 @@
-import { voucherGradient, voucherTheme } from "@/lib/voucherThemes";
+import { voucherGradient, voucherTheme, voucherTexto } from "@/lib/voucherThemes";
 import { descontoGrande } from "@/lib/voucherDesconto";
 
 type V = {
@@ -26,7 +26,7 @@ export function VoucherQuadrado({ v }: { v: V }) {
   const restam = v.quantity_total - v.quantity_claimed;
   const grande = descontoGrande(v);
   return (
-    <div className="relative flex w-[190px] shrink-0 flex-col overflow-hidden rounded-[26px] p-2.5 text-white" style={{ background: voucherGradient(v.color as never), boxShadow: `0 10px 26px ${tema.glow}` }}>
+    <div className={`relative flex w-[190px] shrink-0 flex-col overflow-hidden rounded-[26px] p-2.5 ${voucherTexto(v.color as never)}`} style={{ background: voucherGradient(v.color as never), boxShadow: `0 10px 26px ${tema.glow}` }}>
       <div className="relative aspect-square w-full overflow-hidden rounded-[20px] bg-white/15">
         {v.image_url ? (
           // eslint-disable-next-line @next/next/no-img-element
