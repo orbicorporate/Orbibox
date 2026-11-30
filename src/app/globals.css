@@ -1791,3 +1791,20 @@ html[data-embed] .embed-oculta { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .voucher-foco { animation: none; }
 }
+
+/* Espera da Orbi: a logo do cliente dançando (pulinhos com balanço). */
+.orbi-danca {
+  transform-origin: 50% 90%;
+  animation: orbiDanca 1.1s ease-in-out infinite;
+}
+@keyframes orbiDanca {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1, 1); }
+  15% { transform: translateY(-18%) rotate(-10deg) scale(0.96, 1.05); }
+  30% { transform: translateY(0) rotate(0deg) scale(1.05, 0.95); }
+  50% { transform: translateY(-18%) rotate(10deg) scale(0.96, 1.05); }
+  65% { transform: translateY(0) rotate(0deg) scale(1.05, 0.95); }
+  80% { transform: translateY(-6%) rotate(-4deg) scale(1, 1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbi-danca { animation: none; }
+}

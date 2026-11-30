@@ -3,6 +3,7 @@
 import { useState, useEffect, type FormEvent } from "react";
 import { createPortal } from "react-dom";
 import { OrbiParticleSphere } from "@/components/orbi/OrbiParticleSphere";
+import { EsperaAvatar } from "@/components/orbi/EsperaAvatar";
 import { formatPrice } from "@/lib/showcase";
 import { OrbiSparkle } from "@/components/orbi/OrbiInsightCard";
 import { numeroWa } from "@/lib/whatsapp";
@@ -13,6 +14,8 @@ export function CuradoriaOrbi({
   businessId,
   slug,
   orbiColors,
+  logoUrl = null,
+  heroAvatar = null,
   products,
   agentName = "Orbi",
   onAskOrbi,
@@ -21,6 +24,8 @@ export function CuradoriaOrbi({
   businessId: string;
   slug: string;
   orbiColors: string[] | null;
+  logoUrl?: string | null;
+  heroAvatar?: string | null;
   products: Product[];
   agentName?: string;
   onAskOrbi?: (question?: string) => void;
@@ -123,7 +128,7 @@ export function CuradoriaOrbi({
       <div className="flex flex-col gap-3.5 py-3">
         {/* Pergunta da Orbi, em balão de conversa. */}
         <div className="orbi-linha-entra flex items-end gap-3">
-          <span className="orbi-thinking shrink-0"><OrbiParticleSphere size={52} colors={orbiColors ?? undefined} vivid className="rounded-full" /></span>
+          {loadingQ && logoUrl ? <EsperaAvatar logoUrl={logoUrl} heroAvatar={heroAvatar} size={44} orbiColors={orbiColors} /> : <span className="orbi-thinking shrink-0"><OrbiParticleSphere size={52} colors={orbiColors ?? undefined} vivid className="rounded-full" /></span>}
           <div className="relative max-w-[90%] rounded-[26px] rounded-bl-md bg-white/55 backdrop-blur-md ring-1 ring-white/80 px-5 py-4 shadow-[0_8px_24px_-10px_rgba(17,19,24,0.18)]">
             {loadingQ ? (
               <p className="text-[14px] text-text-tertiary">Pensando numa pergunta pra você…</p>

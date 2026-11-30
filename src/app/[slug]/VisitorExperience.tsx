@@ -36,6 +36,7 @@ import { ContatoForm, chaveLead, lerVisitante } from "@/components/mobile/Contat
 import { NudgeLead } from "@/components/mobile/NudgeLead";
 import { OrbiContactDisc } from "@/components/orbi/OrbiContactDisc";
 import { OrbiMapPin } from "@/components/orbi/OrbiMapPin";
+import { EsperaAvatar } from "@/components/orbi/EsperaAvatar";
 import { LogoSolto, OrbiAvatar, escalaDoAvatar, lerEsfera, lerSemFundo } from "@/components/orbi/OrbiAvatar";
 import { TourOrbibox } from "@/components/tour/TourOrbibox";
 import { ChecklistDivulgarHost } from "@/components/compartilhar/ChecklistDivulgar";
@@ -1813,7 +1814,7 @@ export function VisitorExperience({
 
             {hasAiChat && content.length >= 3 && (
               <div className="mt-6 w-full">
-                <CuradoriaOrbi businessId={business.id} slug={business.slug} orbiColors={orbiColors} products={content} agentName={agentName} onAskOrbi={hasAiChat ? (q) => chooseIntent("duvida", q) : undefined} onGift={giftEnabled ? () => chooseIntent("presentear") : undefined} />
+                <CuradoriaOrbi businessId={business.id} slug={business.slug} orbiColors={orbiColors} logoUrl={logoAtual} heroAvatar={heroAvatar} products={content} agentName={agentName} onAskOrbi={hasAiChat ? (q) => chooseIntent("duvida", q) : undefined} onGift={giftEnabled ? () => chooseIntent("presentear") : undefined} />
               </div>
             )}
           </div>
@@ -1906,7 +1907,7 @@ export function VisitorExperience({
         )}
 
         {intent === "duvida" && (
-          <OrbiChat businessId={business.id} slug={business.slug} sessionId={sessionId} agentName={agentName} orbiColors={orbiColors} heroGradient={heroGradient} content={content} whatsapp={business.contact_whatsapp} address={business.address ?? null} suggestedQuestions={suggestedQuestions} initialInput={orbiPrefill} enviarAoAbrir={orbiEnviarAuto} onBack={voltarAoInicio} />
+          <OrbiChat businessId={business.id} slug={business.slug} sessionId={sessionId} agentName={agentName} orbiColors={orbiColors} logoUrl={logoAtual} heroAvatar={heroAvatar} heroGradient={heroGradient} content={content} whatsapp={business.contact_whatsapp} address={business.address ?? null} suggestedQuestions={suggestedQuestions} initialInput={orbiPrefill} enviarAoAbrir={orbiEnviarAuto} onBack={voltarAoInicio} />
         )}
 
         {intent === "materiais" && (() => {
@@ -2724,6 +2725,8 @@ function OrbiChat({
   sessionId,
   agentName,
   orbiColors,
+  logoUrl = null,
+  heroAvatar = null,
   heroGradient,
   content,
   whatsapp,
@@ -2738,6 +2741,8 @@ function OrbiChat({
   sessionId: string | null;
   agentName: string;
   orbiColors: string[] | null;
+  logoUrl?: string | null;
+  heroAvatar?: string | null;
   heroGradient: string[];
   content: ContentItem[];
   whatsapp: string | null;
@@ -3080,7 +3085,7 @@ function OrbiChat({
             ))}
             {(sending || justDone) && (
               <div className="flex items-center gap-2.5 self-start rounded-2xl bg-surface-white px-3 py-2 shadow-[0_2px_12px_rgba(17,19,24,0.06)]">
-                <OrbiParticleSphere size={36} variant={justDone ? "check" : "sphere"} holdCheck={justDone} colors={orbiColors ?? undefined} className="rounded-full" />
+                {justDone || !logoUrl ? <OrbiParticleSphere size={36} variant={justDone ? "check" : "sphere"} holdCheck={justDone} colors={orbiColors ?? undefined} className="rounded-full" /> : <EsperaAvatar logoUrl={logoUrl} heroAvatar={heroAvatar} size={36} orbiColors={orbiColors} />}
                 <span className="text-[14px] text-text-tertiary">{justDone ? "Pronto" : `${agentName} está pensando…`}</span>
               </div>
             )}
@@ -3165,7 +3170,7 @@ function OrbiChat({
           className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full transition-colors ${input.trim() && !sending ? "orbi-gradient" : "bg-surface-soft"}`}
         >
           {sending ? (
-            <OrbiParticleSphere size={36} colors={orbiColors ?? undefined} className="rounded-full" />
+            <EsperaAvatar logoUrl={logoUrl} heroAvatar={heroAvatar} size={34} orbiColors={orbiColors} />
           ) : (
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className={input.trim() ? "text-on-background" : "text-text-tertiary"} aria-hidden>
               <path d="M7 11l5-5 5 5" />
