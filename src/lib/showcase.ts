@@ -111,6 +111,8 @@ export const PALETTE_GROUPS: { name: string; colors: Record<string, Swatch> }[] 
     name: "Cereja",
     colors: {
       "cereja-degrade": { bg: "#CC1739", fg: "#FFFFFF", label: "Cereja", degrade: "linear-gradient(135deg, #A80F2B 0%, #CC1739 55%, #E4264C 100%)" },
+      "marca-vermelho": { bg: "#B11D29", fg: "#FFFFFF", label: "Vermelho da marca", degrade: "linear-gradient(135deg, #7E1019 0%, #B11D29 55%, #D8323F 100%)" },
+      "marca-preto": { bg: "#111318", fg: "#FFFFFF", label: "Preto da marca", degrade: "linear-gradient(135deg, #000000 0%, #1A1D23 60%, #2E333B 100%)" },
       "cereja-noite": { bg: "#7F1D36", fg: "#FFE9EE", label: "Cereja escuro", degrade: "linear-gradient(135deg, #3D0A18 0%, #7F1D36 60%, #A80F2B 100%)" },
     },
   },
