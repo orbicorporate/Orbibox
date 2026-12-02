@@ -683,7 +683,7 @@ export function VisitorExperience({
     if (content.length > 0 && !temBoxCatalogo && !donoTemBoxCatalogo) {
       const ref = out.find((b) => b.editavel);
       const pos = out.findIndex((b) => b.tipo === "whatsapp") + 1;
-      out.splice(pos, 0, { key: "catalogo", estilo: ref?.estilo ?? "cor", editavel: false, rotulo: "Catálogo", tipo: "catalogo", onClick: () => { setCategoriaInicial(null); chooseIntent("comprar"); } });
+      out.splice(pos, 0, { key: "catalogo", estilo: ref?.estilo ?? "cor", editavel: false, rotulo: tituloSecao.trim() || "Catálogo", tipo: "catalogo", onClick: () => { setCategoriaInicial(null); chooseIntent("comprar"); } });
     }
     return out;
   })();
