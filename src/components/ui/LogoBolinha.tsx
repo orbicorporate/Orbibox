@@ -1,7 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { useFundoLogo } from "@/components/ui/LogoRedonda";
+import { useLogoLido } from "@/components/ui/LogoRedonda";
 
 /** Posição e tamanho da logo dentro da bolinha: zoom (0,5 a 2,5) e deslocamento em % do tamanho da logo. */
 export type LogoAjuste = { z: number; x: number; y: number };
@@ -31,8 +31,10 @@ export function lerLogoAjuste(v: unknown): LogoAjuste | null {
 export function LogoBolinha({ src, ajuste, linha = false }: { src: string; ajuste?: LogoAjuste | null; linha?: boolean }) {
   const a = ajuste ? limitarLogo(ajuste) : null;
   // Imagem com fundo próprio (um quadrado de cor): preenche a bolinha toda, sem o quadrado aparecendo dentro dela.
-  const fundo = useFundoLogo(src);
-  const cheia = !!fundo;
+  // Se o quadrado é de uma cor só, a bolinha toda ganha essa cor. Se é um quadrado cheio com
+  // degradê ou foto (sem transparência), a imagem preenche a bolinha inteira: nunca um quadrado solto.
+  const { cor: fundo, cheia: quadradoCheio } = useLogoLido(src);
+  const cheia = !!fundo || quadradoCheio;
   const img: CSSProperties = {
     WebkitTouchCallout: "none",
     WebkitUserSelect: "none",
@@ -43,7 +45,7 @@ export function LogoBolinha({ src, ajuste, linha = false }: { src: string; ajust
   return (
     <span
       className="pointer-events-none flex h-full w-full items-center justify-center overflow-hidden rounded-full"
-      style={linha ? undefined : { background: `radial-gradient(circle at 30% 20%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 52%), ${fundo ?? "#ECEAE4"}`, boxShadow: "inset 0 -7px 12px -5px rgba(0,0,0,0.20), inset 0 1.5px 2px rgba(255,255,255,0.9), 0 6px 16px -6px rgba(17,19,24,0.38)" }}
+      style={linha ? undefined : { background: fundo ? `radial-gradient(circle at 30% 20%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 52%), ${fundo}` : quadradoCheio ? "transparent" : "radial-gradient(circle at 30% 20%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 52%), #ECEAE4", boxShadow: "inset 0 -7px 12px -5px rgba(0,0,0,0.20), inset 0 1.5px 2px rgba(255,255,255,0.9), 0 6px 16px -6px rgba(17,19,24,0.38)" }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={src} alt="" draggable={false} style={img} className={cheia ? "h-full w-full rounded-full object-cover" : "h-[70%] w-[70%] object-contain"} />

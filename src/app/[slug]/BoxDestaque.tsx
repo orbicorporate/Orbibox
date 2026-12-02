@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { ImageUpload } from "@/components/ui/ImageUpload";
 import { IconeBotao } from "./IconeBotao";
+import { LogoRedonda } from "@/components/ui/LogoRedonda";
 import { OrbiGoogleIcon } from "@/components/orbi/OrbiGoogleIcon";
 import { createClient } from "@/lib/supabase/client";
 import { voucherGradient, voucherTheme, voucherTexto } from "@/lib/voucherThemes";
@@ -144,10 +145,7 @@ export function BoxDestaque({
       style={fundo ? { backgroundColor: fundo, color: fg ?? undefined, boxShadow: `0 8px 20px -8px ${fundo}99` } : undefined}
     >
       {b.logo ? (
-        <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white ring-1 ring-black/5">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={b.logo} alt="" className="h-full w-full object-contain p-[6px]" />
-        </span>
+        <LogoRedonda src={b.logo} className="h-14 w-14 shrink-0" margem="p-[6px]" />
       ) : b.icone === "__google__" ? (
         <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full" aria-hidden><OrbiGoogleIcon size={56} className="rounded-full" /></span>
       ) : (
