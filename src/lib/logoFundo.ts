@@ -29,3 +29,23 @@ export function fundoDosPixels(data: ArrayLike<number>, w: number, h: number): s
   const hex = (n: number) => n.toString(16).padStart(2, "0");
   return `#${hex(r)}${hex(gg)}${hex(b)}`;
 }
+
+/**
+ * A moldura da imagem é toda opaca (mesmo com degradê ou foto)? Aí a imagem é um quadrado
+ * cheio, sem transparência nos cantos, e dentro de um círculo ela precisa preencher tudo
+ * (e não ficar um quadrado solto no meio).
+ */
+export function bordaOpaca(data: ArrayLike<number>, w: number, h: number): boolean {
+  const g = Math.max(1, Math.round(Math.min(w, h) * 0.04));
+  let total = 0;
+  let opacas = 0;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      if (x < g || y < g || x >= w - g || y >= h - g) {
+        total++;
+        if (data[(y * w + x) * 4 + 3] > 200) opacas++;
+      }
+    }
+  }
+  return total > 0 && opacas / total >= 0.9;
+}
