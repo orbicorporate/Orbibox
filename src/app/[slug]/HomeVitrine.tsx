@@ -201,7 +201,7 @@ function corDe(b: BolinhaVitrine): { fundo: string; sombra: string } {
  * Os itens só aparecem com pelo menos 4 fotos, pra nunca ficar um buraco.
  */
 export function HomeVitrine({
-  bolinhas,
+  bolinhas: bolinhasBase,
   semCta,
   ctaRotulo,
   ctaTipo,
@@ -448,7 +448,20 @@ export function HomeVitrine({
   // Sem capas e com 2+ categorias, o automático destaca as categorias (não produtos soltos).
   const base = personalizado ? escolhidos : capas.length > 0 ? capas : categoriasCartao.length >= 2 ? categoriasCartao : porPosicao;
   const naSelecao = personalizado ? escolhidos : base.slice(0, MAXIMO);
-  const mostrar = personalizado || comFoto.length >= MINIMO_COM_FOTO ? base.slice(0, MAXIMO) : [];
+  const mostrarTodos = personalizado || comFoto.length >= MINIMO_COM_FOTO ? base.slice(0, MAXIMO) : [];
+  // Categorias sem nenhuma foto viravam cartões brancos e vazios: na página inicial elas ficam como bolinhas, com a logo da marca.
+  const categoriasEmBolinha = !personalizado && mostrarTodos.length > 0 && mostrarTodos.every((i) => i.id.startsWith("cat:") && !i.image_url);
+  const mostrar = categoriasEmBolinha ? [] : mostrarTodos;
+  const bolinhas: BolinhaVitrine[] = categoriasEmBolinha
+    ? [
+        ...bolinhasBase,
+        ...mostrarTodos.map((i): BolinhaVitrine => ({
+          key: i.id, rotulo: i.title, tipo: "catalogo", estilo: "cor", editavel: false,
+          logo: logoMarca ?? null, logoInteira: !!logoMarca,
+          onClick: () => router.push(i.target_url ?? `/${slug}?tab=vitrine`),
+        })),
+      ]
+    : bolinhasBase;
 
   function aoClicar(b: BolinhaVitrine) {
     if (b.tipo === "endereco" && b.endereco) {
