@@ -79,7 +79,7 @@ function blocosDaDescricao(description: string | null): Bloco[] {
 
 function Check() {
   return (
-    <span className="orbi-gradient mt-[3px] flex h-4 w-4 shrink-0 items-center justify-center rounded-full" aria-hidden>
+    <span className="orbi-gradient mt-[5px] flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full" aria-hidden>
       <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
     </span>
   );
@@ -226,15 +226,15 @@ export function ProductView({ business, item, isOwner = false }: { business: Bus
         )}
       </div>
 
-      <div className="px-6 pt-6">
+      <div className="px-6 pb-2 pt-7">
         {(item.brand_label || EYEBROW_LABEL[item.type]) && (
-          <p className="text-[13px] font-medium uppercase tracking-wide text-text-tertiary">
+          <p className="text-[12.5px] font-medium uppercase tracking-[0.14em] text-text-tertiary">
             {item.brand_label || EYEBROW_LABEL[item.type]}
           </p>
         )}
-        <h1 className="mt-1 break-words font-[family-name:var(--font-manrope)] text-[26px] font-medium leading-tight">{item.title}</h1>
+        <h1 className="mt-2.5 break-words font-[family-name:var(--font-manrope)] text-[28px] font-medium leading-[1.15] tracking-[-0.01em]">{item.title}</h1>
         {formatPrice(item) && (
-          <p className="mt-2 font-[family-name:var(--font-manrope)] text-[20px] font-medium">{formatPrice(item)}</p>
+          <p className="mt-3 font-[family-name:var(--font-manrope)] text-[20px] font-medium">{formatPrice(item)}</p>
         )}
 
         {(() => {
@@ -242,20 +242,28 @@ export function ProductView({ business, item, isOwner = false }: { business: Bus
           return (
             <>
               {blocos.length > 0 && (
-                <div className="mt-5 break-words text-[15px] leading-relaxed text-text-secondary">
+                <div className="mt-7 break-words text-[16px] leading-[1.7] text-text-secondary">
                   {blocos.map((b, i) => {
+                    const anterior = blocos[i - 1]?.t;
                     if (b.t === "h") {
-                      return <p key={i} className="mt-5 text-[12.5px] font-semibold uppercase tracking-[0.1em] text-on-background first:mt-0">{b.texto}</p>;
+                      return <p key={i} className="mt-9 text-[12.5px] font-semibold uppercase tracking-[0.12em] text-on-background first:mt-0">{b.texto}</p>;
                     }
                     if (b.t === "li") {
+                      // "Frase de abertura. Resto do texto": a abertura ganha destaque para dar ritmo à leitura.
+                      const corte = b.texto.search(/\.\s+\S/);
+                      const abre = corte >= 8 && corte <= 70 ? b.texto.slice(0, corte + 1) : null;
+                      const resto = abre ? b.texto.slice(corte + 1).trim() : b.texto;
                       return (
-                        <div key={i} className="mt-2 flex items-start gap-2.5 text-[15px] leading-snug text-on-background">
+                        <div key={i} className={`flex items-start gap-3.5 text-[15.5px] leading-[1.65] ${anterior === "li" ? "mt-6" : "mt-8"}`}>
                           <Check />
-                          <span className="min-w-0 flex-1">{b.texto}</span>
+                          <span className="min-w-0 flex-1 text-text-secondary">
+                            {abre && <span className="mb-1 block font-medium leading-snug text-on-background">{abre}</span>}
+                            {resto}
+                          </span>
                         </div>
                       );
                     }
-                    return <p key={i} className={i > 0 ? "mt-3" : ""}>{b.texto}</p>;
+                    return <p key={i} className={i > 0 ? "mt-5" : ""}>{b.texto}</p>;
                   })}
                 </div>
               )}
