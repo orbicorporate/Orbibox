@@ -1,7 +1,7 @@
 // Temas de cor dos vouchers, 12 opções, todas com degradê profundo e texto
 // branco. O vermelho "cereja" é a cor-assinatura da ferramenta de vouchers
 // e também é usado nos botões do admin (CHERRY abaixo).
-export type VoucherColor = "cherry" | "black" | "navy" | "green" | "purple" | "pink" | "orange" | "gold" | "teal" | "wine" | "chocolate" | "royal" | "sunshine";
+export type VoucherColor = "cherry" | "black" | "navy" | "green" | "purple" | "pink" | "orange" | "gold" | "teal" | "wine" | "chocolate" | "royal" | "sunshine" | "beige";
 
 export const VOUCHER_THEMES: Record<VoucherColor, { label: string; from: string; via: string; to: string; ctaText: string; glow: string; /** Fundo claro: o texto sobre o card fica escuro, não branco. */ claro?: boolean }> = {
   cherry: { label: "Cereja", from: "#A80F2B", via: "#CC1739", to: "#E4264C", ctaText: "#C4143A", glow: "rgba(204,23,57,0.45)" },
@@ -16,6 +16,7 @@ export const VOUCHER_THEMES: Record<VoucherColor, { label: string; from: string;
   wine: { label: "Vinho", from: "#3D0A18", via: "#5E1226", to: "#7F1D36", ctaText: "#5E1226", glow: "rgba(94,18,38,0.45)" },
   chocolate: { label: "Chocolate", from: "#3A1F10", via: "#5A3320", to: "#7A4A2E", ctaText: "#5A3320", glow: "rgba(90,51,32,0.45)" },
   sunshine: { label: "Amarelo claro", from: "#F7C61A", via: "#FFD84A", to: "#FFE680", ctaText: "#7A5A00", glow: "rgba(247,198,26,0.45)", claro: true },
+  beige: { label: "Bege", from: "#E4D3B4", via: "#EFE3CB", to: "#F7EEDD", ctaText: "#A80F2B", glow: "rgba(196,170,126,0.45)", claro: true },
   royal: { label: "Azul real", from: "#0D47A1", via: "#1565C0", to: "#2A86E0", ctaText: "#1565C0", glow: "rgba(21,101,192,0.45)" },
 };
 
