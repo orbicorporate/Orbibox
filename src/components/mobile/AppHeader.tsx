@@ -26,6 +26,7 @@ const MENU_ITEMS = [
   { href: "/admin/imagens", label: "Banco de imagens", desc: "Fotos da marca, por categoria", icon: ICONES.imagens, marca: false },
   { href: "/admin/cardapio", label: "Cardápio e delivery", desc: "Pratos com foto e apps de pedido", icon: ICONES.cardapio, marca: false },
   { href: "/admin/reservas", label: "Reservas", desc: "Mesas por dia e horário", icon: ICONES.reservas, marca: false },
+  { href: "/admin/cadastro", label: "Cadastro por QR", desc: "Clientes da mesa viram contatos", icon: ICONES.gift, marca: false },
   { href: "/admin/agent", label: "Sua IA", desc: "Tom de voz e o que sabe", icon: ICONES.ia, marca: false },
 ] as const;
 
@@ -227,7 +228,7 @@ export function AppHeader({
                   do mesmo tamanho. Vouchers leva a arte 3D de fundo pra se
                   destacar sem precisar de um card enorme. */}
               <div className="grid grid-cols-2 gap-2">
-                {MENU_ITEMS.filter((base) => (base.href !== "/admin/cardapio" && base.href !== "/admin/reservas") || temCardapio).map((item) => (
+                {MENU_ITEMS.filter((base) => (base.href !== "/admin/cardapio" && base.href !== "/admin/reservas" && base.href !== "/admin/cadastro") || temCardapio).map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}

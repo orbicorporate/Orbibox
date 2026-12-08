@@ -206,9 +206,15 @@ export type Database = {
         Relationships: []
       }
       leads: {
-        Row: { id: string; business_id: string; whatsapp: string; name: string | null; source: string; status: string; temperature: number; summary: string | null; next_action: Json; notes: string | null; interests: string[]; visitor_session_id: string | null; last_activity_at: string; analyzed_at: string | null; origin: string | null; created_at: string; updated_at: string }
-        Insert: { id?: string; business_id: string; whatsapp: string; name?: string | null; source?: string; status?: string; temperature?: number; summary?: string | null; next_action?: Json; notes?: string | null; interests?: string[]; visitor_session_id?: string | null; last_activity_at?: string; analyzed_at?: string | null; created_at?: string; updated_at?: string }
+        Row: { id: string; business_id: string; whatsapp: string; name: string | null; source: string; status: string; temperature: number; summary: string | null; next_action: Json; notes: string | null; interests: string[]; visitor_session_id: string | null; last_activity_at: string; analyzed_at: string | null; origin: string | null; aceite_mensagens: boolean; aceite_em: string | null; aniversario_dia: number | null; aniversario_mes: number | null; created_at: string; updated_at: string }
+        Insert: { id?: string; business_id: string; whatsapp: string; name?: string | null; source?: string; status?: string; temperature?: number; summary?: string | null; next_action?: Json; notes?: string | null; interests?: string[]; visitor_session_id?: string | null; last_activity_at?: string; analyzed_at?: string | null; origin?: string | null; aceite_mensagens?: boolean; aceite_em?: string | null; aniversario_dia?: number | null; aniversario_mes?: number | null; created_at?: string; updated_at?: string }
         Update: Partial<Database["public"]["Tables"]["leads"]["Insert"]>
+        Relationships: []
+      }
+      lead_visitas: {
+        Row: { id: string; business_id: string; lead_id: string; origem: string; created_at: string }
+        Insert: { id?: string; business_id: string; lead_id: string; origem: string; created_at?: string }
+        Update: Partial<Database["public"]["Tables"]["lead_visitas"]["Insert"]>
         Relationships: []
       }
       inspire_theme_photos: {
@@ -426,6 +432,10 @@ export type Database = {
       upsert_lead: {
         Args: { p_business_id: string; p_whatsapp: string; p_name?: string | null; p_source?: string; p_session_id?: string | null; p_interest?: string | null }
         Returns: string | null
+      }
+      cadastro_qr: {
+        Args: { p_business_id: string; p_whatsapp: string; p_name: string; p_origem: string; p_aceite: boolean; p_dia?: number | null; p_mes?: number | null }
+        Returns: Json
       }
       lead_context: {
         Args: { p_lead_id: string }
