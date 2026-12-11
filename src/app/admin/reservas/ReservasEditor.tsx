@@ -5,10 +5,10 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { conferirSalvo } from "@/components/ui/AvisoSalvar";
 
-type Cfg = { dias: number[]; abre: string; fecha: string; intervalo_min: number; capacidade: number | null; max_pessoas: number; dias_a_frente: number; antecedencia_min: number; aviso: string | null; datas_fechadas: string[] };
+type Cfg = { dias: number[]; abre: string; fecha: string; intervalo_min: number; capacidade: number | null; max_pessoas: number; dias_a_frente: number; antecedencia_min: number; aviso: string | null; datas_fechadas: string[]; fechar_feriados: boolean };
 type Reserva = { id: string; nome: string; whatsapp: string | null; data: string; hora: string; pessoas: number; obs: string | null; status: string };
 
-const PADRAO: Cfg = { dias: [0, 1, 2, 3, 4, 5, 6], abre: "12:00", fecha: "22:30", intervalo_min: 30, capacidade: null, max_pessoas: 12, dias_a_frente: 30, antecedencia_min: 60, aviso: null, datas_fechadas: [] };
+const PADRAO: Cfg = { dias: [0, 1, 2, 3, 4, 5, 6], abre: "12:00", fecha: "22:30", intervalo_min: 30, capacidade: null, max_pessoas: 12, dias_a_frente: 30, antecedencia_min: 60, aviso: null, datas_fechadas: [], fechar_feriados: false };
 const DIAS = ["D", "S", "T", "Q", "Q", "S", "S"];
 const DIAS_NOME = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
 const STATUS: Record<string, { rotulo: string; cor: string }> = {
@@ -194,6 +194,15 @@ export function ReservasEditor({ businessId, nomeNegocio, boxId: boxInicial, ati
                 )}
                 <p className="mt-1 text-[12px] text-text-tertiary">Feriados e dias sem atendimento. Não aparecem para o cliente.</p>
               </div>
+              <button type="button" role="switch" aria-checked={cfg.fechar_feriados} onClick={() => mudarCfg({ fechar_feriados: !cfg.fechar_feriados })} className="flex w-full items-center justify-between gap-3 rounded-[22px] bg-white p-4 text-left ring-1 ring-black/[0.07]">
+                <span>
+                  <span className="block text-[14px] font-medium">Fechar nos feriados nacionais</span>
+                  <span className="block text-[12.5px] text-text-secondary">Natal, Ano Novo e outros não aparecem para o cliente.</span>
+                </span>
+                <span className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${cfg.fechar_feriados ? "bg-on-background" : "bg-surface-soft ring-1 ring-black/10"}`}>
+                  <span className={`absolute top-0.5 h-6 w-6 rounded-full bg-white shadow transition-all ${cfg.fechar_feriados ? "left-[22px]" : "left-0.5"}`} />
+                </span>
+              </button>
               <div>
                 <p className="mb-2 text-[13.5px] font-semibold">Dias que atende</p>
                 <div className="flex gap-2">

@@ -45,9 +45,9 @@ export default async function PulsePage({
   // sem paginar, os cliques mais novos (como o WhatsApp) ficavam de fora da contagem.
   const PAGINA = 1000;
   async function todosCliques() {
-    const out: { kind: string; created_at: string; content_item_id: string | null }[] = [];
+    const out: { kind: string; created_at: string; content_item_id: string | null; visitor_session_id: string | null }[] = [];
     for (let de = 0; de < 100000; de += PAGINA) {
-      let q = supabase.from("click_events").select("kind, created_at, content_item_id").eq("business_id", business!.id).order("created_at", { ascending: false }).range(de, de + PAGINA - 1);
+      let q = supabase.from("click_events").select("kind, created_at, content_item_id, visitor_session_id").eq("business_id", business!.id).order("created_at", { ascending: false }).range(de, de + PAGINA - 1);
       if (since) q = q.gte("created_at", since);
       if (until) q = q.lte("created_at", until);
       const { data } = await q;
@@ -161,7 +161,12 @@ export default async function PulsePage({
   const resumoSemana = await calcularResumoSemanal(supabase, business!.id);
 
   // Quantos por cento das visitas resultaram em alguma ação.
-  const taxa = visitas > 0 ? Math.min(100, Math.round((totalCliques / visitas) * 100)) : 0;
+  // Conta pessoas (visitas com pelo menos uma ação), não cliques: uma pessoa
+  // faz várias ações, e dividir cliques por visitas passava de 100%.
+  const sessoesQueAgiram = new Set(cliques.map((c) => c.visitor_session_id).filter((s): s is string => !!s)).size;
+  const taxa = visitas > 0
+    ? Math.min(100, Math.round(((sessoesQueAgiram > 0 ? sessoesQueAgiram : Math.min(totalCliques, visitas)) / visitas) * 100))
+    : 0;
 
   // Série ao longo do tempo, dias ou meses, dependendo do período filtrado.
   const { valores: porDia, labels: labelsDia } = buildSeries(cliques, since, until);

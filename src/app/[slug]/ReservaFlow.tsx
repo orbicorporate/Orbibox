@@ -4,8 +4,9 @@ import { useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { trackClick } from "@/lib/track";
 import { numeroWa } from "@/lib/whatsapp";
+import { nomeFeriado } from "@/lib/feriados";
 
-type Config = { dias: number[]; abre: string; fecha: string; intervalo_min: number; capacidade: number | null; max_pessoas: number; dias_a_frente: number; antecedencia_min: number; aviso: string | null; datas_fechadas: string[] | null };
+type Config = { dias: number[]; abre: string; fecha: string; intervalo_min: number; capacidade: number | null; max_pessoas: number; dias_a_frente: number; antecedencia_min: number; aviso: string | null; datas_fechadas: string[] | null; fechar_feriados?: boolean | null };
 
 const DIAS = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"];
 const DIAS_LONGOS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
@@ -38,7 +39,7 @@ export function ReservaFlow({ businessId, businessName, whatsapp, sessionId, onB
   const [feito, setFeito] = useState(false);
 
   useEffect(() => {
-    createClient().from("reservas_config").select("dias, abre, fecha, intervalo_min, capacidade, max_pessoas, dias_a_frente, antecedencia_min, aviso, datas_fechadas").eq("business_id", businessId).maybeSingle().then(({ data }) => setCfg((data as Config | null) ?? null));
+    createClient().from("reservas_config").select("dias, abre, fecha, intervalo_min, capacidade, max_pessoas, dias_a_frente, antecedencia_min, aviso, datas_fechadas, fechar_feriados").eq("business_id", businessId).maybeSingle().then(({ data }) => setCfg((data as Config | null) ?? null));
   }, [businessId]);
 
   const dias = useMemo(() => {
@@ -48,7 +49,7 @@ export function ReservaFlow({ businessId, businessName, whatsapp, sessionId, onB
     const fechadas = new Set(cfg.datas_fechadas ?? []);
     for (let i = 0; i <= cfg.dias_a_frente && out.length < 21; i++) {
       const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
-      if (cfg.dias.includes(d.getDay()) && !fechadas.has(chave(d))) out.push(d);
+      if (cfg.dias.includes(d.getDay()) && !fechadas.has(chave(d)) && !(cfg.fechar_feriados && nomeFeriado(chave(d)))) out.push(d);
     }
     return out;
   }, [cfg]);

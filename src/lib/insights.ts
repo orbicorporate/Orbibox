@@ -52,6 +52,37 @@ export async function getPendingInsights(businessId: string): Promise<Insight[]>
   const hrefSobre = (parte: "fotos" | "diferenciais") => (sobreId ? `/admin/boxes?box=${sobreId}&ir=${parte}` : "/admin/boxes");
 
   const insightsQueue: Insight[] = [];
+
+  // Pedidos de grupo ou evento nas conversas dos últimos 14 dias. Vale muito
+  // dinheiro e costuma morrer sem contato, então vai pro topo da fila.
+  try {
+    const desde = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString();
+    const { data: convs } = await supabase
+      .from("conversations")
+      .select("id")
+      .eq("business_id", businessId)
+      .gte("created_at", desde)
+      .limit(300);
+    const ids = (convs ?? []).map((c) => c.id);
+    if (ids.length > 0) {
+      const { data: msgs } = await supabase
+        .from("messages")
+        .select("conversation_id, content")
+        .in("conversation_id", ids)
+        .eq("role", "user")
+        .limit(2000);
+      const pedido = /\b(\d{2,3})\s*(pessoas|adultos|convidados|lugares)\b|\b(evento|corporativ|confraterniza|formatura|casamento|grupo grande|empresa toda)/i;
+      const grupos = new Set((msgs ?? []).filter((m) => pedido.test(m.content)).map((m) => m.conversation_id));
+      if (grupos.size > 0) {
+        insightsQueue.push({
+          title: `${grupos.size} ${grupos.size === 1 ? "pedido de grupo ou evento" : "pedidos de grupo ou evento"}`,
+          description: "Pedidos grandes valem muito e esfriam rápido. Veja as conversas e chame hoje.",
+          ctaLabel: "Ver conversas",
+          href: "/admin/conversas",
+        });
+      }
+    }
+  } catch { /* alerta é extra, nunca derruba a lista */ }
   if (activeBoxes === 0) {
     insightsQueue.push({
       title: "Ligue pelo menos um botão antes de divulgar",
