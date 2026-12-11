@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentBusinessId } from "@/lib/business";
+import { APP_URL } from "@/lib/appUrl";
 import { Balcao } from "./Balcao";
 
 export default async function BalcaoPage({ searchParams }: { searchParams: Promise<{ c?: string }> }) {
@@ -8,7 +9,8 @@ export default async function BalcaoPage({ searchParams }: { searchParams: Promi
   const { data: { user } } = await supabase.auth.getUser();
   const businessId = (await getCurrentBusinessId(user!.id))!;
 
-  const [{ data: fid }, { data: clube }, { data: premios }] = await Promise.all([
+  const [{ data: neg }, { data: fid }, { data: clube }, { data: premios }] = await Promise.all([
+    supabase.from("businesses").select("name, slug").eq("id", businessId).maybeSingle(),
     supabase.from("fidelidade_config").select("ativo, pontos_por_visita").eq("business_id", businessId).maybeSingle(),
     supabase.from("clube_config").select("ativo, nome").eq("business_id", businessId).maybeSingle(),
     supabase.from("fidelidade_premios").select("id, nome, pontos").eq("business_id", businessId).eq("ativo", true).order("pontos"),
@@ -30,6 +32,9 @@ export default async function BalcaoPage({ searchParams }: { searchParams: Promi
       )}
       <Balcao
         businessId={businessId}
+        slug={neg?.slug ?? ""}
+        nomeNegocio={neg?.name ?? "nosso restaurante"}
+        appUrl={APP_URL}
         pontosAtivo={pontosAtivo}
         porVisita={fid?.pontos_por_visita ?? 10}
         clubeAtivo={clubeAtivo}

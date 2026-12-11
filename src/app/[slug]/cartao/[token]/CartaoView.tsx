@@ -15,9 +15,10 @@ function diasTexto(dias: number[]) {
 }
 
 /** Visual do cartão do cliente: saldo de pontos, prêmios e o clube 2 por 1. */
-export function CartaoView({ c, token }: { c: Cartao; token: string }) {
+export function CartaoView({ c, token, appUrl }: { c: Cartao; token: string; appUrl: string }) {
   const mostrarPontos = c.pontos_ativo;
   const proximo = c.premios.find((p) => p.pontos > c.saldo);
+  const podeTrocar = [...c.premios].reverse().find((p) => p.pontos <= c.saldo);
 
   return (
     <div className="min-h-dvh" style={{ background: "linear-gradient(160deg, #EAF0FF 0%, #F1ECFF 48%, #E6F7F0 100%)" }}>
@@ -33,10 +34,10 @@ export function CartaoView({ c, token }: { c: Cartao; token: string }) {
           <section className="rounded-[28px] bg-white/70 p-5 ring-1 ring-white/70 backdrop-blur-xl">
             <p className="font-[family-name:var(--font-manrope)] text-[44px] font-medium leading-none tabular-nums">{c.saldo}</p>
             <p className="mt-1 text-[14px] text-text-secondary">pontos</p>
-            {proximo ? (
+            {podeTrocar ? (
+              <p className="mt-3 text-[14px] font-medium leading-snug">Você já pode trocar por {podeTrocar.nome}. É só mostrar este cartão ao garçom.</p>
+            ) : proximo ? (
               <p className="mt-3 text-[14px] leading-snug">Faltam {proximo.pontos - c.saldo} pontos para ganhar {proximo.nome}.</p>
-            ) : c.premios.length > 0 ? (
-              <p className="mt-3 text-[14px] leading-snug">Você já pode trocar seus pontos. Fale com a equipe.</p>
             ) : null}
             {c.premios.length > 0 && (
               <ul className="mt-4 flex flex-col gap-1.5">
@@ -66,8 +67,8 @@ export function CartaoView({ c, token }: { c: Cartao; token: string }) {
         )}
 
         <section className="flex flex-col items-center rounded-[28px] bg-white/70 p-5 ring-1 ring-white/70 backdrop-blur-xl">
-          <VoucherQRCode code={token} size={176} />
-          <p className="mt-3 text-center text-[13px] text-text-secondary">Mostre este QR no balcão ou ao garçom.</p>
+          <VoucherQRCode code={`${appUrl}/admin/balcao?c=${token}`} size={176} legenda={null} />
+          <p className="mt-3 text-center text-[13px] text-text-secondary">Mostre este QR ao garçom quando for pedir ou pagar.</p>
         </section>
       </main>
     </div>

@@ -10,7 +10,7 @@ type Config = Database["public"]["Tables"]["clube_config"]["Row"];
 export type MembroLinha = { id: string; nome: string | null; whatsapp: string; token: string; status: string; validoAte: string | null; usos: number };
 type Achado = { id: string; name: string | null; whatsapp: string };
 
-const DIAS = ["D", "S", "T", "Q", "Q", "S", "S"];
+const DIAS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 const DIAS_NOME = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
 const PADRAO = { ativo: false, nome: "Clube 2 por 1", usos_mes: 4, dias: [0, 1, 2, 3, 4, 5, 6], hora_inicio: "", hora_fim: "", datas_bloqueadas: [] as string[], regras: "" };
 const campo = "min-h-[48px] w-full min-w-0 rounded-2xl bg-surface-soft px-4 text-[15px] outline-none focus:ring-2 focus:ring-black/15";
@@ -55,10 +55,10 @@ export function ClubeAdmin({ businessId, slug, nomeNegocio, appUrl, config, memb
 
   const muda = (p: Partial<typeof cfg>) => { setCfg((c) => ({ ...c, ...p })); setSalvo(false); };
 
-  async function salvar() {
+  async function salvar(novoAtivo = cfg.ativo) {
     setSalvando(true); setErro(null);
     const { error } = await createClient().from("clube_config").upsert({
-      business_id: businessId, ativo: cfg.ativo, nome: cfg.nome.trim() || "Clube 2 por 1",
+      business_id: businessId, ativo: novoAtivo, nome: cfg.nome.trim() || "Clube 2 por 1",
       usos_mes: Math.min(31, Math.max(1, Number(cfg.usos_mes) || 4)), dias: cfg.dias.length ? cfg.dias : [0, 1, 2, 3, 4, 5, 6],
       hora_inicio: cfg.hora_inicio || null, hora_fim: cfg.hora_inicio && cfg.hora_fim ? cfg.hora_fim : null,
       datas_bloqueadas: cfg.datas_bloqueadas, regras: cfg.regras.trim() || null, updated_at: new Date().toISOString(),
@@ -119,7 +119,11 @@ export function ClubeAdmin({ businessId, slug, nomeNegocio, appUrl, config, memb
 
   return (
     <div className="mt-2 flex flex-col gap-3">
-      <Chave ligado={cfg.ativo} onClick={() => muda({ ativo: !cfg.ativo })} rotulo="Clube ligado" dica="Convidados do dono ganham o segundo prato principal." />
+      <Chave ligado={cfg.ativo} onClick={() => { const n = !cfg.ativo; muda({ ativo: n }); salvar(n); }} rotulo="Clube ligado" dica="Os convidados que você escolher ganham o segundo prato principal." />
+      {!cfg.ativo && (
+        <p className="px-1 text-[13px] leading-relaxed text-text-secondary">Ligue para escolher os membros e definir as regras. Quem você convidar mostra o cartão no balcão e ganha o 2 por 1.</p>
+      )}
+      {cfg.ativo && (<>
 
       {cfg.ativo && painel.ativos + painel.usos > 0 && (
         <div className="grid grid-cols-3 gap-2 [&>*]:min-w-0">
@@ -149,7 +153,7 @@ export function ClubeAdmin({ businessId, slug, nomeNegocio, appUrl, config, memb
               const on = cfg.dias.includes(i);
               return (
                 <button key={i} type="button" aria-label={DIAS_NOME[i]} aria-pressed={on} onClick={() => muda({ dias: on ? cfg.dias.filter((x) => x !== i) : [...cfg.dias, i] })}
-                  className={`h-11 flex-1 rounded-full text-[13px] font-medium ${on ? "bg-button-primary text-white" : "bg-surface-soft text-text-secondary"}`}>{d}</button>
+                  className={`h-11 min-w-0 flex-1 rounded-full text-[12px] font-medium ${on ? "bg-button-primary text-white" : "bg-surface-soft text-text-secondary"}`}>{d}</button>
               );
             })}
           </div>
@@ -182,18 +186,18 @@ export function ClubeAdmin({ businessId, slug, nomeNegocio, appUrl, config, memb
             className="mt-1 w-full resize-none rounded-2xl bg-surface-soft px-4 py-3 text-[15px] leading-snug outline-none focus:ring-2 focus:ring-black/15" />
         </label>
         {erro && <p role="alert" className="text-[13.5px] text-red-600">{erro}</p>}
-        <button type="button" onClick={salvar} disabled={salvando} className="min-h-[52px] rounded-full bg-button-primary text-[15px] font-medium text-white disabled:opacity-60">
-          {salvando ? "Salvando…" : salvo ? "Salvo" : "Salvar clube"}
+        <button type="button" onClick={() => salvar()} disabled={salvando} className="min-h-[52px] rounded-full bg-button-primary text-[15px] font-medium text-white disabled:opacity-60">
+          {salvando ? "Salvando…" : salvo ? "Salvo ✓" : "Salvar regras"}
         </button>
       </div>
 
-      <p className="mt-2 text-[13px] font-medium uppercase tracking-wide text-text-tertiary">Membros</p>
+      <p className="mt-2 text-[13px] font-medium uppercase tracking-wide text-text-tertiary">Membros ({membros.length})</p>
       <div className="flex flex-col gap-2 rounded-[24px] bg-white p-5 ring-1 ring-black/[0.07]">
         <div className="flex gap-2">
           <input value={busca} onChange={(e) => setBusca(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); procurar(); } }} placeholder="Procurar cliente por nome ou telefone" className={campo} />
           <button type="button" onClick={procurar} className="min-h-[48px] shrink-0 rounded-full bg-surface-soft px-5 text-[14px] font-medium">Buscar</button>
         </div>
-        <label className="text-[12.5px] text-text-secondary">Validade
+        <label className="text-[12.5px] text-text-secondary">Validade do convite
           <select value={prazo} onChange={(e) => setPrazo(e.target.value)} className="ml-2 rounded-full bg-surface-soft px-3 py-2 text-[13px] outline-none">
             <option value="0">Sem prazo</option><option value="30">30 dias</option><option value="90">90 dias</option><option value="365">1 ano</option>
           </select>
@@ -205,8 +209,8 @@ export function ClubeAdmin({ businessId, slug, nomeNegocio, appUrl, config, memb
           </div>
         ))}
         {achados && achados.length === 0 && <p className="text-[13px] text-text-secondary">Ninguém com esse nome. Cadastre abaixo.</p>}
-        <details className="mt-1">
-          <summary className="cursor-pointer py-2 text-[13px] font-medium text-text-secondary">Contato novo</summary>
+        <details className="mt-1" open={achados !== null && achados.length === 0}>
+          <summary className="cursor-pointer py-2 text-[13px] font-medium text-text-secondary">Convidar alguém que ainda não está na sua lista</summary>
           <div className="mt-1 flex flex-col gap-2">
             <input value={novoNome} onChange={(e) => setNovoNome(e.target.value)} placeholder="Nome" className={campo} />
             <input value={novoFone} onChange={(e) => setNovoFone(e.target.value)} inputMode="tel" placeholder="WhatsApp com DDD" className={campo} />
@@ -234,6 +238,7 @@ export function ClubeAdmin({ businessId, slug, nomeNegocio, appUrl, config, memb
           </div>
         </div>
       ))}
+      </>)}
     </div>
   );
 }

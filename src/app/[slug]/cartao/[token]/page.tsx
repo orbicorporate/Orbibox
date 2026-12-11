@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { createServiceClient } from "@/lib/supabase/service";
+import { APP_URL } from "@/lib/appUrl";
 import { CartaoView, type Cartao } from "./CartaoView";
 
 export const metadata: Metadata = { title: "Meu cartão", robots: { index: false, follow: false } };
@@ -11,5 +12,5 @@ export default async function CartaoPage({ params }: { params: Promise<{ slug: s
   const { data } = await createServiceClient().rpc("cartao_publico", { p_token: token });
   const c = data as Cartao | null;
   if (!c || c.slug !== slug) notFound();
-  return <CartaoView c={c} token={token} />;
+  return <CartaoView c={c} token={token} appUrl={APP_URL} />;
 }

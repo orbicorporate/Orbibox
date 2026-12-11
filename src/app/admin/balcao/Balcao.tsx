@@ -23,8 +23,8 @@ type Resposta = { ok?: boolean; motivo?: string; saldo?: number; pontos?: number
  * Tela do balcão: o garçom acha o cliente, dá os pontos da visita, entrega um prêmio ou usa o
  * 2 por 1 do clube. Toda baixa pede o nome de quem está liberando.
  */
-export function Balcao({ businessId, pontosAtivo, porVisita, clubeAtivo, nomeClube, premios, tokenInicial }: {
-  businessId: string; pontosAtivo: boolean; porVisita: number; clubeAtivo: boolean; nomeClube: string; premios: Premio[]; tokenInicial: string;
+export function Balcao({ businessId, slug, nomeNegocio, appUrl, pontosAtivo, porVisita, clubeAtivo, nomeClube, premios, tokenInicial }: {
+  businessId: string; slug: string; nomeNegocio: string; appUrl: string; pontosAtivo: boolean; porVisita: number; clubeAtivo: boolean; nomeClube: string; premios: Premio[]; tokenInicial: string;
 }) {
   const [busca, setBusca] = useState(tokenInicial);
   const [lista, setLista] = useState<Cliente[] | null>(null);
@@ -37,6 +37,18 @@ export function Balcao({ businessId, pontosAtivo, porVisita, clubeAtivo, nomeClu
   const [valor, setValor] = useState("");
   const [mesa, setMesa] = useState("");
   const ultima = useRef("");
+  const avisoRef = useRef<HTMLParagraphElement>(null);
+
+  function mostrarAviso(a: { ok: boolean; texto: string } | null) {
+    setAviso(a);
+    if (a) setTimeout(() => avisoRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
+  }
+
+  function cartaoWhats(c: Cliente) {
+    const nome = c.nome?.trim().split(" ")[0];
+    const txt = `${nome ? `Oi, ${nome}!` : "Oi!"} Este é o seu cartão do ${nomeNegocio}. Aqui você vê seus pontos e benefícios, e mostra o QR ao garçom: ${appUrl}/${slug}/cartao/${c.token}`;
+    return `https://wa.me/${c.whatsapp}?text=${encodeURIComponent(txt)}`;
+  }
 
   async function procurar(texto: string) {
     const t = texto.trim();
@@ -84,10 +96,10 @@ export function Balcao({ businessId, pontosAtivo, porVisita, clubeAtivo, nomeClu
       const texto = acao.tipo === "pontos" ? `${nomeCli} ganhou ${r.pontos} pontos. Saldo: ${r.saldo}.`
         : acao.tipo === "premio" ? `${r.premio} entregue para ${nomeCli}. Saldo: ${r.saldo}.`
         : `2 por 1 liberado para ${nomeCli}. Restam ${r.restantes} neste mês.`;
-      setAviso({ ok: true, texto });
+      mostrarAviso({ ok: true, texto });
       setFormClube(null); setPrato(""); setValor(""); setMesa("");
     } else {
-      setAviso({ ok: false, texto: r?.motivo ?? "Não consegui registrar agora. Tente de novo." });
+      mostrarAviso({ ok: false, texto: r?.motivo ?? "Não consegui registrar agora. Tente de novo." });
     }
     setAcao(null);
     procurar(ultima.current);
@@ -107,11 +119,11 @@ export function Balcao({ businessId, pontosAtivo, porVisita, clubeAtivo, nomeClu
       </button>
 
       {aviso && (
-        <p role="status" className={`rounded-[18px] px-4 py-3 text-[14px] leading-snug ${aviso.ok ? "bg-green-100 text-green-900" : "bg-[#FDECEC] text-[#B42318]"}`}>{aviso.texto}</p>
+        <p ref={avisoRef} role="status" className={`rounded-[18px] px-4 py-3 text-[14px] leading-snug ${aviso.ok ? "bg-green-100 text-green-900" : "bg-[#FDECEC] text-[#B42318]"}`}>{aviso.texto}</p>
       )}
 
       {lista && lista.length === 0 && (
-        <p className="rounded-[22px] bg-surface-soft p-4 text-[14px] text-text-secondary">Ninguém encontrado. Confira o nome ou o telefone.</p>
+        <p className="rounded-[22px] bg-surface-soft p-4 text-[14px] leading-relaxed text-text-secondary">Ninguém encontrado. Confira o nome ou o telefone. Quem ainda não está na sua lista aparece depois do cadastro pelo QR da mesa.</p>
       )}
 
       {(lista ?? []).map((c) => {
@@ -133,7 +145,10 @@ export function Balcao({ businessId, pontosAtivo, porVisita, clubeAtivo, nomeClu
                   </button>
                 </div>
                 {premios.length > 0 && (
-                  <div className="mt-3 grid grid-cols-2 gap-2">
+                  <p className="mt-3 text-[12px] text-text-tertiary">Toque para trocar os pontos por um prêmio:</p>
+                )}
+                {premios.length > 0 && (
+                  <div className="mt-1.5 grid grid-cols-2 gap-2">
                     {premios.map((p) => {
                       const pode = c.saldo >= p.pontos;
                       return (
@@ -157,9 +172,10 @@ export function Balcao({ businessId, pontosAtivo, porVisita, clubeAtivo, nomeClu
                   <div className="mt-3 flex flex-col gap-2">
                     <input value={prato} onChange={(e) => setPrato(e.target.value)} placeholder="Prato grátis (opcional)" maxLength={80} className="min-h-[48px] rounded-2xl bg-surface-soft px-4 text-[15px] outline-none" />
                     <div className="grid grid-cols-2 gap-2">
-                      <input value={valor} onChange={(e) => setValor(e.target.value)} inputMode="decimal" placeholder="Valor do prato" className="min-h-[48px] rounded-2xl bg-surface-soft px-4 text-[15px] outline-none" />
+                      <input value={valor} onChange={(e) => setValor(e.target.value)} inputMode="decimal" placeholder="Valor R$" className="min-h-[48px] rounded-2xl bg-surface-soft px-4 text-[15px] outline-none" />
                       <input value={mesa} onChange={(e) => setMesa(e.target.value)} placeholder="Mesa" maxLength={20} className="min-h-[48px] rounded-2xl bg-surface-soft px-4 text-[15px] outline-none" />
                     </div>
+                    <p className="px-1 text-[12px] leading-snug text-text-tertiary">O valor do prato grátis mostra ao dono quanto o clube custa. Pode deixar em branco.</p>
                     <button type="button" onClick={() => setAcao({ tipo: "clube", cliente: c })} className="min-h-[48px] rounded-full bg-button-primary text-[14px] font-medium text-white">Liberar 2 por 1</button>
                   </div>
                 ) : (
@@ -169,6 +185,7 @@ export function Balcao({ businessId, pontosAtivo, porVisita, clubeAtivo, nomeClu
                 )}
               </div>
             )}
+            <a href={cartaoWhats(c)} target="_blank" rel="noopener noreferrer" className="mt-4 block border-t border-divider pt-3 text-[13px] text-text-secondary underline">Mandar o cartão dele no WhatsApp</a>
           </div>
         );
       })}

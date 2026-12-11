@@ -61,18 +61,23 @@ export function FidelidadeAdmin({ businessId, config, premios, extrato }: { busi
         </span>
       </button>
 
+      {!ativo && (
+        <p className="px-1 text-[13px] leading-relaxed text-text-secondary">Ligue para o cliente ganhar pontos a cada visita e trocar por prêmios que você escolher.</p>
+      )}
+      {ativo && (<>
       <div className="flex flex-col gap-3 rounded-[24px] bg-white p-5 ring-1 ring-black/[0.07]">
         <label className="text-[13px] font-medium">Pontos por visita
           <input type="number" min={1} max={1000} value={porVisita} onChange={(e) => { setPorVisita(e.target.value); setSalvo(false); }} className={`${campo} mt-1`} />
         </label>
         <p className="-mt-1 text-[12px] text-text-tertiary">Uma visita por cliente a cada 6 horas.</p>
         <button type="button" onClick={() => salvar()} disabled={salvando} className="min-h-[52px] rounded-full bg-button-primary text-[15px] font-medium text-white disabled:opacity-60">
-          {salvando ? "Salvando…" : salvo ? "Salvo" : "Salvar pontos"}
+          {salvando ? "Salvando…" : salvo ? "Salvo ✓" : "Salvar pontos"}
         </button>
         {erro && <p role="alert" className="text-[13.5px] text-red-600">{erro}</p>}
       </div>
 
       <p className="mt-2 text-[13px] font-medium uppercase tracking-wide text-text-tertiary">Prêmios</p>
+      {premios.length === 0 && <p className="px-1 text-[13px] leading-relaxed text-text-secondary">Cadastre ao menos um prêmio, por exemplo uma sobremesa por 30 pontos. É ele que faz o cliente voltar.</p>}
       <div className="flex flex-col gap-2 rounded-[24px] bg-white p-5 ring-1 ring-black/[0.07]">
         <input value={nome} onChange={(e) => setNome(e.target.value)} placeholder="Ex.: Sobremesa da casa" maxLength={60} className={campo} />
         <div className="flex gap-2">
@@ -111,6 +116,7 @@ export function FidelidadeAdmin({ businessId, config, premios, extrato }: { busi
           </ul>
         </>
       )}
+      </>)}
     </div>
   );
 }
