@@ -45,7 +45,7 @@ export default async function CadastroAdminPage() {
     <div className="flex flex-col">
       <h1 className="font-[family-name:var(--font-manrope)] text-[30px] font-medium tracking-[-0.02em]">Cadastro por QR</h1>
       <p className="mt-2 text-[14px] leading-relaxed text-text-secondary">
-        O cliente aponta a câmera, deixa nome e WhatsApp em 10 segundos e vira um contato seu. Só recebe mensagens quem marcar a caixinha de aceite.
+        O cliente escaneia, deixa nome e WhatsApp e vira contato seu. Só recebe mensagem quem aceitar.
       </p>
 
       <div className="mt-5 grid grid-cols-2 gap-2">
@@ -57,10 +57,8 @@ export default async function CadastroAdminPage() {
         ))}
       </div>
 
-      <h2 className="mt-7 text-[13px] font-semibold uppercase tracking-wide text-text-tertiary">Quem chamar hoje</h2>
-      <CicloClientes businessId={businessId} nomeNegocio={neg?.name ?? "nosso restaurante"} />
-
-      <h2 className="mt-7 text-[13px] font-semibold uppercase tracking-wide text-text-tertiary">Seus QR codes</h2>
+      {(total ?? 0) === 0 ? <>
+      <h2 className="mt-7 text-[13px] font-medium uppercase tracking-wide text-text-tertiary">Seus QR codes</h2>
       <div className="mt-2 flex flex-col gap-2">
         {Object.entries(ROTULOS).map(([o, r]) => (
           <QRCodeButton key={o} url={`${base}?o=${o}`} businessName={`${neg?.name ?? "orbibox"} ${o}`} className="flex items-center justify-between rounded-[22px] bg-white p-4 text-left ring-1 ring-black/[0.07] active:scale-[.98]">
@@ -73,7 +71,29 @@ export default async function CadastroAdminPage() {
         ))}
       </div>
 
-      <h2 className="mt-7 text-[13px] font-semibold uppercase tracking-wide text-text-tertiary">Últimos cadastros</h2>
+      <h2 className="mt-7 text-[13px] font-medium uppercase tracking-wide text-text-tertiary">Quem chamar hoje</h2>
+      <CicloClientes businessId={businessId} nomeNegocio={neg?.name ?? "nosso restaurante"} />
+
+      </> : <>
+      <h2 className="mt-7 text-[13px] font-medium uppercase tracking-wide text-text-tertiary">Quem chamar hoje</h2>
+      <CicloClientes businessId={businessId} nomeNegocio={neg?.name ?? "nosso restaurante"} />
+
+      <h2 className="mt-7 text-[13px] font-medium uppercase tracking-wide text-text-tertiary">Seus QR codes</h2>
+      <div className="mt-2 flex flex-col gap-2">
+        {Object.entries(ROTULOS).map(([o, r]) => (
+          <QRCodeButton key={o} url={`${base}?o=${o}`} businessName={`${neg?.name ?? "orbibox"} ${o}`} className="flex items-center justify-between rounded-[22px] bg-white p-4 text-left ring-1 ring-black/[0.07] active:scale-[.98]">
+            <span>
+              <span className="block text-[15px] font-medium">{r.titulo}</span>
+              <span className="block text-[13px] text-text-secondary">{r.desc}</span>
+            </span>
+            <span className="rounded-full bg-surface-soft px-3 py-1.5 text-[12.5px] font-medium">Ver QR</span>
+          </QRCodeButton>
+        ))}
+      </div>
+
+      </>}
+
+      <h2 className="mt-7 text-[13px] font-medium uppercase tracking-wide text-text-tertiary">Últimos cadastros</h2>
       {(recentes ?? []).length === 0 ? (
         <p className="mt-2 rounded-[22px] bg-surface-soft p-4 text-[14px] text-text-secondary">Ainda não chegou ninguém. Imprima um QR e coloque na mesa.</p>
       ) : (

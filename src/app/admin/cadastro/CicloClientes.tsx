@@ -7,14 +7,28 @@ import { formatFone } from "@/lib/utils";
 type Cliente = { id: string; name: string | null; whatsapp: string; motivo: string };
 type Ciclo = Record<string, Cliente[]> & { sem_aceite?: unknown };
 
+const ICONES: Record<string, string> = {
+  aniversariantes: "M4 20h16M5 20v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6M12 12V9M12 9c-1 0-1.5-.8-1.5-1.5S12 5 12 5s1.5 1.8 1.5 2.5S13 9 12 9z",
+  novos: "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z",
+  fieis: "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z",
+  em_risco: "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8v4l3 2",
+  perdidos: "M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5",
+};
+
+function Icone({ id, cor, tam = 22 }: { id: string; cor: string; tam?: number }) {
+  return (
+    <svg width={tam} height={tam} viewBox="0 0 24 24" fill="none" stroke={cor} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={ICONES[id]} />
+    </svg>
+  );
+}
+
 const FASES = [
   {
     id: "aniversariantes",
     label: "Aniversariantes da semana",
     criterio: "Fazem aniversário nos próximos 7 dias",
     cor: "#B4236B",
-    fundo: "#FCE4F0",
-    icone: "🎂",
     msg: "Oi, {nome}! Parabéns pelo seu aniversário! O {negocio} deseja um dia muito especial para você. Vem comemorar com a gente. Para não receber mais mensagens, responda SAIR.",
   },
   {
@@ -22,8 +36,6 @@ const FASES = [
     label: "Novos clientes",
     criterio: "Vieram pela primeira vez há poucos dias",
     cor: "#1F7A3D",
-    fundo: "#DEF3E3",
-    icone: "✦",
     msg: "Oi, {nome}! Obrigado pela visita ao {negocio}, foi um prazer receber você. Se precisar de qualquer coisa, é só chamar por aqui. Para não receber mais mensagens, responda SAIR.",
   },
   {
@@ -31,8 +43,6 @@ const FASES = [
     label: "Clientes fiéis",
     criterio: "Voltam sempre, 3 visitas ou mais",
     cor: "#1D4ED8",
-    fundo: "#E2EAFE",
-    icone: "♥",
     msg: "Oi, {nome}! Você é de casa no {negocio} e a gente adora isso. Obrigado pela confiança! Quando vier de novo, é só avisar por aqui. Para não receber mais mensagens, responda SAIR.",
   },
   {
@@ -40,8 +50,6 @@ const FASES = [
     label: "Em risco de sumir",
     criterio: "Não aparecem há mais de 30 dias",
     cor: "#C2650A",
-    fundo: "#FDEEDF",
-    icone: "◷",
     msg: "Oi, {nome}! Faz um tempinho que você não aparece no {negocio} e a gente sentiu sua falta. Que tal voltar essa semana? Estamos te esperando. Para não receber mais mensagens, responda SAIR.",
   },
   {
@@ -49,8 +57,6 @@ const FASES = [
     label: "Há muito tempo sem vir",
     criterio: "Não aparecem há mais de 60 dias",
     cor: "#C0392B",
-    fundo: "#FDE7E7",
-    icone: "↺",
     msg: "Oi, {nome}! Faz tempo que a gente não se vê no {negocio}. Temos novidades e adoraríamos receber você de novo. Para não receber mais mensagens, responda SAIR.",
   },
 ] as const;
@@ -108,22 +114,25 @@ export function CicloClientes({ businessId, nomeNegocio }: { businessId: string;
             Ninguém para chamar hoje. Conforme os clientes cadastrarem pelo QR e voltarem, eles aparecem aqui por fase.
           </p>
         ) : (
-          comGente.map((f) => (
-            <button
-              key={f.id}
-              type="button"
-              onClick={() => { setAberto(f.id); setMensagem(f.msg); setEnviados(new Set()); }}
-              className="flex w-full cursor-pointer items-center gap-3 rounded-full border border-divider bg-surface-white p-2.5 pr-4 text-left active:scale-[0.99]"
-            >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[18px]" style={{ backgroundColor: f.fundo, color: f.cor }}>{f.icone}</span>
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-[15px] font-semibold leading-tight">{f.label}</span>
-                <span className="mt-0.5 block truncate text-[12px] leading-snug text-text-secondary">{f.criterio}</span>
-              </span>
-              <span className="shrink-0 text-[15px] font-semibold tabular-nums" style={{ color: f.cor }}>{dados[f.id].filter((c) => !saiu.has(c.id)).length}</span>
-              <span className="shrink-0 text-text-tertiary">→</span>
-            </button>
-          ))
+          <div className="grid grid-cols-2 gap-2">
+            {comGente.map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                onClick={() => { setAberto(f.id); setMensagem(f.msg); setEnviados(new Set()); }}
+                className="flex min-h-[112px] cursor-pointer flex-col justify-between rounded-[22px] bg-white p-4 text-left ring-1 ring-black/[0.07] active:scale-[.97]"
+              >
+                <span className="flex items-start justify-between">
+                  <Icone id={f.id} cor={f.cor} />
+                  <span className="text-[22px] font-medium leading-none tabular-nums" style={{ color: f.cor }}>{(dados[f.id] ?? []).filter((c) => !saiu.has(c.id)).length}</span>
+                </span>
+                <span>
+                  <span className="block text-[14.5px] font-medium leading-tight">{f.label}</span>
+                  <span className="mt-0.5 block text-[12px] leading-snug text-text-secondary">{f.criterio}</span>
+                </span>
+              </button>
+            ))}
+          </div>
         )}
         {semAceite > 0 && (
           <p className="px-2 pt-1 text-[12.5px] leading-snug text-text-tertiary">
@@ -140,9 +149,9 @@ export function CicloClientes({ businessId, nomeNegocio }: { businessId: string;
 
       <div className="rounded-[24px] border border-divider bg-surface-white p-5">
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[17px]" style={{ backgroundColor: fase.fundo, color: fase.cor }}>{fase.icone}</span>
+          <Icone id={fase.id} cor={fase.cor} tam={26} />
           <div>
-            <p className="text-[16px] font-semibold leading-tight">{fase.label}</p>
+            <p className="text-[16px] font-medium leading-tight">{fase.label}</p>
             <p className="text-[12.5px] text-text-tertiary">{lista.length} {lista.length === 1 ? "pessoa" : "pessoas"}</p>
           </div>
         </div>
@@ -166,22 +175,22 @@ export function CicloClientes({ businessId, nomeNegocio }: { businessId: string;
           return (
             <div key={c.id} className={`flex items-center gap-3 rounded-[20px] border border-divider bg-surface-white px-4 py-3 ${feito ? "opacity-55" : ""}`}>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[14px] font-semibold">{c.name || formatFone(c.whatsapp)}</p>
+                <p className="truncate text-[14px] font-medium">{c.name || formatFone(c.whatsapp)}</p>
                 <p className="truncate text-[12px] text-text-tertiary">{c.motivo}</p>
+                <button
+                  type="button"
+                  onClick={() => pediuParaSair(c)}
+                  className="-mb-1 mt-0.5 cursor-pointer py-1.5 text-[12px] leading-none text-text-tertiary underline"
+                >
+                  Pediu para sair
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => pediuParaSair(c)}
-                className="shrink-0 cursor-pointer text-[11.5px] leading-tight text-text-tertiary underline"
-              >
-                Pediu para sair
-              </button>
               <a
                 href={`https://wa.me/${c.whatsapp}?text=${encodeURIComponent(personalizar(mensagem, c.name))}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => marcarEnviado(c.id, fase.id)}
-                className={`shrink-0 rounded-full px-3.5 py-2 text-[12.5px] font-semibold ${feito ? "bg-surface-soft text-text-tertiary" : "bg-[#25D366] text-white"}`}
+                className={`shrink-0 rounded-full px-4 py-2.5 text-[13px] font-medium ${feito ? "bg-surface-soft text-text-tertiary" : "bg-[#25D366] text-white"}`}
               >
                 {feito ? "Enviado ✓" : "☎ Mandar"}
               </a>
