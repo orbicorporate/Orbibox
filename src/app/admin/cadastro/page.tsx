@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getCurrentBusinessId } from "@/lib/business";
 import { APP_URL } from "@/lib/appUrl";
 import { QRCodeButton } from "@/components/ui/QRCodeButton";
+import { CicloClientes } from "./CicloClientes";
 
 const ROTULOS: Record<string, { titulo: string; desc: string }> = {
   mesa: { titulo: "QR da mesa", desc: "Cola na mesa ou no suporte do cardápio" },
@@ -55,6 +56,9 @@ export default async function CadastroAdminPage() {
           </div>
         ))}
       </div>
+
+      <h2 className="mt-7 text-[13px] font-semibold uppercase tracking-wide text-text-tertiary">Quem chamar hoje</h2>
+      <CicloClientes businessId={businessId} nomeNegocio={neg?.name ?? "nosso restaurante"} />
 
       <h2 className="mt-7 text-[13px] font-semibold uppercase tracking-wide text-text-tertiary">Seus QR codes</h2>
       <div className="mt-2 flex flex-col gap-2">

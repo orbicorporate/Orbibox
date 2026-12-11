@@ -217,6 +217,12 @@ export type Database = {
         Update: Partial<Database["public"]["Tables"]["lead_visitas"]["Insert"]>
         Relationships: []
       }
+      lead_envios: {
+        Row: { id: string; business_id: string; lead_id: string; fase: string; created_at: string }
+        Insert: { id?: string; business_id: string; lead_id: string; fase: string; created_at?: string }
+        Update: Partial<Database["public"]["Tables"]["lead_envios"]["Insert"]>
+        Relationships: []
+      }
       inspire_theme_photos: {
         Row: { theme_id: string; photos: Json; title_style: string; updated_at: string; label: string | null; custom: boolean }
         Insert: { theme_id: string; photos?: Json; title_style?: string; updated_at?: string; label?: string | null; custom?: boolean }
@@ -436,6 +442,14 @@ export type Database = {
       cadastro_qr: {
         Args: { p_business_id: string; p_whatsapp: string; p_name: string; p_origem: string; p_aceite: boolean; p_dia?: number | null; p_mes?: number | null }
         Returns: Json
+      }
+      ciclo_clientes: {
+        Args: { p_business_id: string }
+        Returns: Json
+      }
+      registrar_envio: {
+        Args: { p_lead_id: string; p_fase: string }
+        Returns: boolean
       }
       lead_context: {
         Args: { p_lead_id: string }
