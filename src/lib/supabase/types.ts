@@ -206,8 +206,8 @@ export type Database = {
         Relationships: []
       }
       leads: {
-        Row: { id: string; business_id: string; whatsapp: string; name: string | null; source: string; status: string; temperature: number; summary: string | null; next_action: Json; notes: string | null; interests: string[]; visitor_session_id: string | null; last_activity_at: string; analyzed_at: string | null; origin: string | null; aceite_mensagens: boolean; aceite_em: string | null; aniversario_dia: number | null; aniversario_mes: number | null; created_at: string; updated_at: string }
-        Insert: { id?: string; business_id: string; whatsapp: string; name?: string | null; source?: string; status?: string; temperature?: number; summary?: string | null; next_action?: Json; notes?: string | null; interests?: string[]; visitor_session_id?: string | null; last_activity_at?: string; analyzed_at?: string | null; origin?: string | null; aceite_mensagens?: boolean; aceite_em?: string | null; aniversario_dia?: number | null; aniversario_mes?: number | null; created_at?: string; updated_at?: string }
+        Row: { id: string; business_id: string; whatsapp: string; name: string | null; source: string; status: string; temperature: number; summary: string | null; next_action: Json; notes: string | null; interests: string[]; visitor_session_id: string | null; last_activity_at: string; analyzed_at: string | null; origin: string | null; aceite_mensagens: boolean; aceite_em: string | null; aniversario_dia: number | null; aniversario_mes: number | null; cartao_token: string; created_at: string; updated_at: string }
+        Insert: { id?: string; business_id: string; whatsapp: string; name?: string | null; source?: string; status?: string; temperature?: number; summary?: string | null; next_action?: Json; notes?: string | null; interests?: string[]; visitor_session_id?: string | null; last_activity_at?: string; analyzed_at?: string | null; origin?: string | null; aceite_mensagens?: boolean; aceite_em?: string | null; aniversario_dia?: number | null; aniversario_mes?: number | null; cartao_token?: string; created_at?: string; updated_at?: string }
         Update: Partial<Database["public"]["Tables"]["leads"]["Insert"]>
         Relationships: []
       }
@@ -215,6 +215,42 @@ export type Database = {
         Row: { id: string; business_id: string; lead_id: string; origem: string; created_at: string }
         Insert: { id?: string; business_id: string; lead_id: string; origem: string; created_at?: string }
         Update: Partial<Database["public"]["Tables"]["lead_visitas"]["Insert"]>
+        Relationships: []
+      }
+      clube_config: {
+        Row: { business_id: string; ativo: boolean; nome: string; usos_mes: number; dias: number[]; hora_inicio: string | null; hora_fim: string | null; datas_bloqueadas: string[]; regras: string | null; updated_at: string }
+        Insert: { business_id: string; ativo?: boolean; nome?: string; usos_mes?: number; dias?: number[]; hora_inicio?: string | null; hora_fim?: string | null; datas_bloqueadas?: string[]; regras?: string | null; updated_at?: string }
+        Update: Partial<Database["public"]["Tables"]["clube_config"]["Insert"]>
+        Relationships: []
+      }
+      clube_membros: {
+        Row: { id: string; business_id: string; lead_id: string; origem: string; valido_ate: string | null; status: string; created_at: string }
+        Insert: { id?: string; business_id: string; lead_id: string; origem?: string; valido_ate?: string | null; status?: string; created_at?: string }
+        Update: Partial<Database["public"]["Tables"]["clube_membros"]["Insert"]>
+        Relationships: []
+      }
+      clube_usos: {
+        Row: { id: string; business_id: string; membro_id: string; atendente: string; prato: string | null; valor: number; mesa: string | null; created_at: string }
+        Insert: { id?: string; business_id: string; membro_id: string; atendente: string; prato?: string | null; valor?: number; mesa?: string | null; created_at?: string }
+        Update: Partial<Database["public"]["Tables"]["clube_usos"]["Insert"]>
+        Relationships: []
+      }
+      fidelidade_config: {
+        Row: { business_id: string; ativo: boolean; pontos_por_visita: number; updated_at: string }
+        Insert: { business_id: string; ativo?: boolean; pontos_por_visita?: number; updated_at?: string }
+        Update: Partial<Database["public"]["Tables"]["fidelidade_config"]["Insert"]>
+        Relationships: []
+      }
+      fidelidade_premios: {
+        Row: { id: string; business_id: string; nome: string; pontos: number; ativo: boolean; created_at: string }
+        Insert: { id?: string; business_id: string; nome: string; pontos: number; ativo?: boolean; created_at?: string }
+        Update: Partial<Database["public"]["Tables"]["fidelidade_premios"]["Insert"]>
+        Relationships: []
+      }
+      fidelidade_movimentos: {
+        Row: { id: string; business_id: string; lead_id: string; pontos: number; tipo: string; premio: string | null; atendente: string; created_at: string }
+        Insert: { id?: string; business_id: string; lead_id: string; pontos: number; tipo: string; premio?: string | null; atendente: string; created_at?: string }
+        Update: Partial<Database["public"]["Tables"]["fidelidade_movimentos"]["Insert"]>
         Relationships: []
       }
       lead_envios: {
@@ -445,6 +481,30 @@ export type Database = {
       }
       ciclo_clientes: {
         Args: { p_business_id: string }
+        Returns: Json
+      }
+      clube_motivo: {
+        Args: { p_business_id: string; p_membro_id: string }
+        Returns: string | null
+      }
+      clube_usar: {
+        Args: { p_business_id: string; p_membro_id: string; p_atendente: string; p_prato?: string | null; p_valor?: number; p_mesa?: string | null }
+        Returns: Json
+      }
+      fidelidade_creditar: {
+        Args: { p_business_id: string; p_lead_id: string; p_atendente: string }
+        Returns: Json
+      }
+      fidelidade_resgatar: {
+        Args: { p_business_id: string; p_lead_id: string; p_premio_id: string; p_atendente: string }
+        Returns: Json
+      }
+      balcao_buscar: {
+        Args: { p_business_id: string; p_busca: string }
+        Returns: Json
+      }
+      cartao_publico: {
+        Args: { p_token: string }
         Returns: Json
       }
       marcar_saida: {
