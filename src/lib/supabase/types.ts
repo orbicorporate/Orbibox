@@ -447,6 +447,10 @@ export type Database = {
         Args: { p_business_id: string }
         Returns: Json
       }
+      marcar_saida: {
+        Args: { p_lead_id: string }
+        Returns: boolean
+      }
       registrar_envio: {
         Args: { p_lead_id: string; p_fase: string }
         Returns: boolean

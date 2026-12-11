@@ -67,6 +67,7 @@ export function CicloClientes({ businessId, nomeNegocio }: { businessId: string;
   const [aberto, setAberto] = useState<string | null>(null);
   const [mensagem, setMensagem] = useState("");
   const [enviados, setEnviados] = useState<Set<string>>(new Set());
+  const [saiu, setSaiu] = useState<Set<string>>(new Set());
 
   useEffect(() => {
     const supabase = createClient();
@@ -86,11 +87,17 @@ export function CicloClientes({ businessId, nomeNegocio }: { businessId: string;
     createClient().rpc("registrar_envio", { p_lead_id: clienteId, p_fase: fase });
   }
 
+  function pediuParaSair(c: Cliente) {
+    if (!window.confirm(`Tirar ${c.name || formatFone(c.whatsapp)} das mensagens? Ela não aparece mais nas listas, a menos que cadastre de novo e aceite.`)) return;
+    setSaiu((s) => new Set(s).add(c.id));
+    createClient().rpc("marcar_saida", { p_lead_id: c.id });
+  }
+
   if (!dados) return <p className="mt-3 text-[13px] text-text-tertiary">Montando a lista de hoje…</p>;
 
   const fase = FASES.find((f) => f.id === aberto);
-  const lista = aberto ? dados[aberto] ?? [] : [];
-  const comGente = FASES.filter((f) => (dados[f.id]?.length ?? 0) > 0);
+  const lista = (aberto ? dados[aberto] ?? [] : []).filter((c) => !saiu.has(c.id));
+  const comGente = FASES.filter((f) => (dados[f.id] ?? []).some((c) => !saiu.has(c.id)));
   const semAceite = Number(dados.sem_aceite ?? 0);
 
   if (!fase) {
@@ -113,7 +120,7 @@ export function CicloClientes({ businessId, nomeNegocio }: { businessId: string;
                 <span className="block truncate text-[15px] font-semibold leading-tight">{f.label}</span>
                 <span className="mt-0.5 block truncate text-[12px] leading-snug text-text-secondary">{f.criterio}</span>
               </span>
-              <span className="shrink-0 text-[15px] font-semibold tabular-nums" style={{ color: f.cor }}>{dados[f.id].length}</span>
+              <span className="shrink-0 text-[15px] font-semibold tabular-nums" style={{ color: f.cor }}>{dados[f.id].filter((c) => !saiu.has(c.id)).length}</span>
               <span className="shrink-0 text-text-tertiary">→</span>
             </button>
           ))
@@ -162,6 +169,13 @@ export function CicloClientes({ businessId, nomeNegocio }: { businessId: string;
                 <p className="truncate text-[14px] font-semibold">{c.name || formatFone(c.whatsapp)}</p>
                 <p className="truncate text-[12px] text-text-tertiary">{c.motivo}</p>
               </div>
+              <button
+                type="button"
+                onClick={() => pediuParaSair(c)}
+                className="shrink-0 cursor-pointer text-[11.5px] leading-tight text-text-tertiary underline"
+              >
+                Pediu para sair
+              </button>
               <a
                 href={`https://wa.me/${c.whatsapp}?text=${encodeURIComponent(personalizar(mensagem, c.name))}`}
                 target="_blank"
