@@ -18,11 +18,11 @@ export function Chave({ ligado, onClick, rotulo, dica }: { ligado: boolean; onCl
   );
 }
 
-/** Rótulo de seção: texto cinza com um ponto verde. */
-export function Etiqueta({ children }: { children: React.ReactNode }) {
+/** Rótulo de seção: texto cinza com um ponto de cor. */
+export function Etiqueta({ children, ponto = "bg-[#22C55E]" }: { children: React.ReactNode; ponto?: string }) {
   return (
     <span className="mt-3 flex items-center gap-2 px-1 text-[12.5px] font-medium uppercase tracking-wide text-text-secondary">
-      <span className="h-2 w-2 rounded-full bg-[#22C55E]" />{children}
+      <span className={`h-2 w-2 rounded-full ${ponto}`} />{children}
     </span>
   );
 }

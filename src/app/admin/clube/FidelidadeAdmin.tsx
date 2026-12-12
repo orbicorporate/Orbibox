@@ -66,7 +66,7 @@ export function FidelidadeAdmin({ businessId, config, premios, extrato }: { busi
         <button type="button" onClick={() => salvar()} disabled={salvando} className="min-h-[52px] rounded-full bg-[#111318] text-[15px] font-medium text-white disabled:opacity-60">
           {salvando ? "Salvando…" : salvo ? "Salvo ✓" : "Salvar pontos"}
         </button>
-        {erro && <p role="alert" className="text-[13.5px] text-red-600">{erro}</p>}
+        {erro && <p role="alert" className="text-[13.5px] text-[#C8102E]">{erro}</p>}
       </div>
 
       <Etiqueta>Prêmios</Etiqueta>
@@ -86,7 +86,7 @@ export function FidelidadeAdmin({ businessId, config, premios, extrato }: { busi
           </span>
           <span className="flex shrink-0 items-center gap-1">
             <button type="button" onClick={() => alternar(p)} className="min-h-[40px] rounded-full bg-[#111318] px-3.5 text-[13px] font-medium text-white">{p.ativo ? "Pausar" : "Ativar"}</button>
-            <button type="button" onClick={() => remover(p)} className="min-h-[40px] px-2 text-[12.5px] text-text-tertiary underline">Apagar</button>
+            <button type="button" onClick={() => remover(p)} className="min-h-[40px] px-2 text-[12.5px] text-[#C8102E] underline">Apagar</button>
           </span>
         </div>
       ))}
@@ -103,7 +103,7 @@ export function FidelidadeAdmin({ businessId, config, premios, extrato }: { busi
                     {m.tipo === "resgate" ? `Trocou por ${m.premio}` : m.tipo === "visita" ? "Visita" : "Ajuste"} · liberado por {m.atendente} · {new Date(m.em).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}
                   </span>
                 </span>
-                <span className={`shrink-0 text-[15px] font-medium tabular-nums ${m.pontos < 0 ? "text-[#B42318]" : "text-[#0B8A5F]"}`}>{m.pontos > 0 ? "+" : ""}{m.pontos}</span>
+                <span className={`shrink-0 text-[15px] font-medium tabular-nums ${m.pontos < 0 ? "text-[#C8102E]" : "text-[#0B8A5F]"}`}>{m.pontos > 0 ? "+" : ""}{m.pontos}</span>
               </li>
             ))}
           </ul>

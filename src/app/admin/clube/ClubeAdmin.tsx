@@ -114,9 +114,9 @@ export function ClubeAdmin({ businessId, slug, nomeNegocio, appUrl, config, memb
 
       {cfg.ativo && painel.ativos + painel.usos > 0 && (
         <div className="grid grid-cols-3 gap-2 [&>*]:min-w-0">
-          {[{ n: String(painel.ativos), t: "membros ativos" }, { n: String(painel.usos), t: "usos no mês" }, { n: reais(painel.custo), t: "custo no mês" }].map((x) => (
+          {[{ n: String(painel.ativos), t: "membros ativos" }, { n: String(painel.usos), t: "usos no mês" }, { n: reais(painel.custo), t: "custo no mês", c: "text-[#C8102E]" }].map((x) => (
             <div key={x.t} className="rounded-[22px] bg-white p-3.5 ring-1 ring-black/[0.07]">
-              <p className="font-[family-name:var(--font-manrope)] text-[19px] font-medium leading-none tabular-nums">{x.n}</p>
+              <p className={`font-[family-name:var(--font-manrope)] text-[19px] font-medium leading-none tabular-nums ${"c" in x ? x.c : ""}`}>{x.n}</p>
               <p className="mt-1.5 text-[12px] text-text-secondary">{x.t}</p>
             </div>
           ))}
@@ -126,7 +126,7 @@ export function ClubeAdmin({ businessId, slug, nomeNegocio, appUrl, config, memb
         <p className="px-1 text-[12.5px] leading-snug text-text-tertiary">Liberados por: {painel.atendentes.map(([n, q]) => `${n} (${q})`).join(", ")}.</p>
       )}
 
-      <Etiqueta>Regras do clube</Etiqueta>
+      <Etiqueta ponto="bg-[#C8102E]">Regras do clube</Etiqueta>
       <div className="flex flex-col gap-3 rounded-[24px] bg-white p-5 ring-1 ring-black/[0.07]">
         <label className="text-[13px] font-medium">Nome do clube
           <input value={cfg.nome} onChange={(e) => muda({ nome: e.target.value })} maxLength={40} className={`${campo} mt-1`} />
@@ -173,13 +173,13 @@ export function ClubeAdmin({ businessId, slug, nomeNegocio, appUrl, config, memb
           <textarea value={cfg.regras} onChange={(e) => muda({ regras: e.target.value })} rows={3} maxLength={400} placeholder="Ex.: vale para o prato principal de menor valor. Bebidas e taxa de serviço são cobradas."
             className="mt-1 w-full resize-none rounded-2xl bg-surface-soft px-4 py-3 text-[15px] leading-snug outline-none focus:ring-2 focus:ring-black/15" />
         </label>
-        {erro && <p role="alert" className="text-[13.5px] text-red-600">{erro}</p>}
+        {erro && <p role="alert" className="text-[13.5px] text-[#C8102E]">{erro}</p>}
         <button type="button" onClick={() => salvar()} disabled={salvando} className="min-h-[52px] rounded-full bg-[#111318] text-[15px] font-medium text-white disabled:opacity-60">
           {salvando ? "Salvando…" : salvo ? "Salvo ✓" : "Salvar regras"}
         </button>
       </div>
 
-      <Etiqueta>Membros ({membros.length})</Etiqueta>
+      <Etiqueta ponto="bg-[#C8102E]">Membros ({membros.length})</Etiqueta>
       <div className="flex flex-col gap-2 rounded-[24px] bg-white p-5 ring-1 ring-black/[0.07]">
         <div className="flex gap-2">
           <input value={busca} onChange={(e) => setBusca(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); procurar(); } }} placeholder="Procurar cliente por nome ou telefone" className={campo} />
@@ -226,7 +226,7 @@ export function ClubeAdmin({ businessId, slug, nomeNegocio, appUrl, config, memb
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <a href={linkCartao(m)} target="_blank" rel="noopener noreferrer" className="min-h-[40px] rounded-full bg-white px-4 py-2.5 text-[13px] font-medium text-[#0B8A5F] ring-1 ring-[#0B8A5F]/40">Mandar cartão</a>
             <button type="button" onClick={() => mudarStatus(m.id, m.status === "ativo" ? "pausado" : "ativo")} className="min-h-[40px] rounded-full bg-[#111318] px-4 text-[13px] font-medium text-white">{m.status === "ativo" ? "Pausar" : "Reativar"}</button>
-            <button type="button" onClick={() => remover(m)} className="min-h-[40px] px-2 text-[12.5px] text-text-tertiary underline">Remover</button>
+            <button type="button" onClick={() => remover(m)} className="min-h-[40px] px-2 text-[12.5px] text-[#C8102E] underline">Remover</button>
           </div>
         </div>
       ))}

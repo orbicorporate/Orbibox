@@ -119,7 +119,7 @@ export function Balcao({ businessId, slug, nomeNegocio, appUrl, pontosAtivo, por
       </button>
 
       {aviso && (
-        <p ref={avisoRef} role="status" className={`rounded-[20px] px-5 py-4 text-[15px] font-medium leading-snug text-white ${aviso.ok ? "border-l-[6px] border-[#22C55E]" : ""} ${aviso.ok ? "bg-[#111318]" : "bg-[#D92D20]"}`}>{aviso.texto}</p>
+        <p ref={avisoRef} role="status" className={`rounded-[20px] px-5 py-4 text-[15px] font-medium leading-snug text-white ${aviso.ok ? "border-l-[6px] border-[#22C55E]" : ""} ${aviso.ok ? "bg-[#111318]" : "bg-[#C8102E]"}`}>{aviso.texto}</p>
       )}
 
       {lista && lista.length === 0 && (
@@ -174,11 +174,11 @@ export function Balcao({ businessId, slug, nomeNegocio, appUrl, pontosAtivo, por
 
               {clubeAtivo && c.membro_id && (
                 <div className="rounded-[22px] bg-surface-soft p-4">
-                  <p className="font-[family-name:var(--font-manrope)] text-[17px] font-medium">{nomeClube}</p>
+                  <p className="flex items-center gap-2 font-[family-name:var(--font-manrope)] text-[17px] font-medium"><span className="h-2 w-2 rounded-full bg-[#C8102E]" />{nomeClube}</p>
                   {clubeOk ? (
                     <p className="mt-1 flex items-center gap-2 text-[14px] font-medium text-[#0B8A5F]"><span className="h-2 w-2 rounded-full bg-[#22C55E]" />Pode usar agora.</p>
                   ) : (
-                    <p className="mt-2 rounded-2xl bg-white px-3.5 py-2.5 text-[13.5px] font-medium leading-snug text-[#B42318] ring-1 ring-black/[0.07]">{c.motivo}</p>
+                    <p className="mt-2 rounded-2xl bg-white px-3.5 py-2.5 text-[13.5px] font-medium leading-snug text-[#C8102E] ring-1 ring-black/[0.07]">{c.motivo}</p>
                   )}
                   {formClube === c.lead_id ? (
                     <div className="mt-3 flex flex-col gap-2">
