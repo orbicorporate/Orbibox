@@ -58,7 +58,7 @@ export default async function CadastroAdminPage() {
       </div>
 
       {(total ?? 0) === 0 ? <>
-      <h2 className="mt-7 text-[13px] font-medium uppercase tracking-wide text-text-tertiary">Seus QR codes</h2>
+      <h2 className="mt-7 flex items-center gap-2 px-1 text-[12.5px] font-medium uppercase tracking-wide text-text-secondary"><span className="h-2 w-2 rounded-full bg-[#0B8A5F]" />Seus QR codes</h2>
       <div className="mt-2 flex flex-col gap-2">
         {Object.entries(ROTULOS).map(([o, r]) => (
           <QRCodeButton key={o} url={`${base}?o=${o}`} businessName={`${neg?.name ?? "orbibox"} ${o}`} className="flex items-center justify-between rounded-[22px] bg-white p-4 text-left ring-1 ring-black/[0.07] active:scale-[.98]">
@@ -66,19 +66,19 @@ export default async function CadastroAdminPage() {
               <span className="block text-[15px] font-medium">{r.titulo}</span>
               <span className="block text-[13px] text-text-secondary">{r.desc}</span>
             </span>
-            <span className="rounded-full bg-surface-soft px-3 py-1.5 text-[12.5px] font-medium">Ver QR</span>
+            <span className="rounded-full bg-[#111318] px-3.5 py-1.5 text-[12.5px] font-medium text-white">Ver QR</span>
           </QRCodeButton>
         ))}
       </div>
 
-      <h2 className="mt-7 text-[13px] font-medium uppercase tracking-wide text-text-tertiary">Quem chamar hoje</h2>
+      <h2 className="mt-7 flex items-center gap-2 px-1 text-[12.5px] font-medium uppercase tracking-wide text-text-secondary"><span className="h-2 w-2 rounded-full bg-[#C8102E]" />Quem chamar hoje</h2>
       <CicloClientes businessId={businessId} nomeNegocio={neg?.name ?? "nosso restaurante"} />
 
       </> : <>
-      <h2 className="mt-7 text-[13px] font-medium uppercase tracking-wide text-text-tertiary">Quem chamar hoje</h2>
+      <h2 className="mt-7 flex items-center gap-2 px-1 text-[12.5px] font-medium uppercase tracking-wide text-text-secondary"><span className="h-2 w-2 rounded-full bg-[#C8102E]" />Quem chamar hoje</h2>
       <CicloClientes businessId={businessId} nomeNegocio={neg?.name ?? "nosso restaurante"} />
 
-      <h2 className="mt-7 text-[13px] font-medium uppercase tracking-wide text-text-tertiary">Seus QR codes</h2>
+      <h2 className="mt-7 flex items-center gap-2 px-1 text-[12.5px] font-medium uppercase tracking-wide text-text-secondary"><span className="h-2 w-2 rounded-full bg-[#0B8A5F]" />Seus QR codes</h2>
       <div className="mt-2 flex flex-col gap-2">
         {Object.entries(ROTULOS).map(([o, r]) => (
           <QRCodeButton key={o} url={`${base}?o=${o}`} businessName={`${neg?.name ?? "orbibox"} ${o}`} className="flex items-center justify-between rounded-[22px] bg-white p-4 text-left ring-1 ring-black/[0.07] active:scale-[.98]">
@@ -86,14 +86,14 @@ export default async function CadastroAdminPage() {
               <span className="block text-[15px] font-medium">{r.titulo}</span>
               <span className="block text-[13px] text-text-secondary">{r.desc}</span>
             </span>
-            <span className="rounded-full bg-surface-soft px-3 py-1.5 text-[12.5px] font-medium">Ver QR</span>
+            <span className="rounded-full bg-[#111318] px-3.5 py-1.5 text-[12.5px] font-medium text-white">Ver QR</span>
           </QRCodeButton>
         ))}
       </div>
 
       </>}
 
-      <h2 className="mt-7 text-[13px] font-medium uppercase tracking-wide text-text-tertiary">Últimos cadastros</h2>
+      <h2 className="mt-7 flex items-center gap-2 px-1 text-[12.5px] font-medium uppercase tracking-wide text-text-secondary"><span className="h-2 w-2 rounded-full bg-[#C8102E]" />Últimos cadastros</h2>
       {(recentes ?? []).length === 0 ? (
         <p className="mt-2 rounded-[22px] bg-surface-soft p-4 text-[14px] text-text-secondary">Ainda não chegou ninguém. Imprima um QR e coloque na mesa.</p>
       ) : (
@@ -106,7 +106,7 @@ export default async function CadastroAdminPage() {
                   {ROTULOS[l.origin ?? ""]?.titulo ?? "QR"} · {new Date(l.created_at).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}
                 </span>
               </span>
-              <span className={`rounded-full px-2.5 py-1 text-[11.5px] font-medium ${l.aceite_mensagens ? "bg-green-100 text-green-800" : "bg-surface-soft text-text-tertiary"}`}>
+              <span className={`rounded-full px-2.5 py-1 text-[11.5px] font-medium bg-surface-soft ${l.aceite_mensagens ? "text-[#0B8A5F]" : "text-[#C8102E]"}`}>
                 {l.aceite_mensagens ? "Aceitou mensagens" : "Sem aceite"}
               </span>
             </li>

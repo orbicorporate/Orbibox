@@ -28,35 +28,35 @@ const FASES = [
     id: "aniversariantes",
     label: "Aniversariantes da semana",
     criterio: "Fazem aniversário nos próximos 7 dias",
-    cor: "#B4236B",
+    cor: "#111318",
     msg: "Oi, {nome}! Parabéns pelo seu aniversário! O {negocio} deseja um dia muito especial para você. Vem comemorar com a gente. Para não receber mais mensagens, responda SAIR.",
   },
   {
     id: "novos",
     label: "Novos clientes",
     criterio: "Vieram pela primeira vez há poucos dias",
-    cor: "#1F7A3D",
+    cor: "#0B8A5F",
     msg: "Oi, {nome}! Obrigado pela visita ao {negocio}, foi um prazer receber você. Se precisar de qualquer coisa, é só chamar por aqui. Para não receber mais mensagens, responda SAIR.",
   },
   {
     id: "fieis",
     label: "Clientes fiéis",
     criterio: "Voltam sempre, 3 visitas ou mais",
-    cor: "#1D4ED8",
+    cor: "#C8102E",
     msg: "Oi, {nome}! Você é de casa no {negocio} e a gente adora isso. Obrigado pela confiança! Quando vier de novo, é só avisar por aqui. Para não receber mais mensagens, responda SAIR.",
   },
   {
     id: "em_risco",
     label: "Em risco de sumir",
     criterio: "Não aparecem há mais de 30 dias",
-    cor: "#C2650A",
+    cor: "#0B8A5F",
     msg: "Oi, {nome}! Faz um tempinho que você não aparece no {negocio} e a gente sentiu sua falta. Que tal voltar essa semana? Estamos te esperando. Para não receber mais mensagens, responda SAIR.",
   },
   {
     id: "perdidos",
     label: "Há muito tempo sem vir",
     criterio: "Não aparecem há mais de 60 dias",
-    cor: "#C0392B",
+    cor: "#C8102E",
     msg: "Oi, {nome}! Faz tempo que a gente não se vê no {negocio}. Temos novidades e adoraríamos receber você de novo. Para não receber mais mensagens, responda SAIR.",
   },
 ] as const;
@@ -155,7 +155,7 @@ export function CicloClientes({ businessId, nomeNegocio }: { businessId: string;
             <p className="text-[12.5px] text-text-tertiary">{lista.length} {lista.length === 1 ? "pessoa" : "pessoas"}</p>
           </div>
         </div>
-        <p className="mt-4 text-[11px] font-semibold uppercase tracking-wide text-text-tertiary">Mensagem (edite se quiser)</p>
+        <p className="mt-4 flex items-center gap-2 text-[11.5px] font-medium uppercase tracking-wide text-text-secondary"><span className="h-2 w-2 rounded-full bg-[#C8102E]" />Mensagem (edite se quiser)</p>
         <textarea
           value={mensagem}
           onChange={(e) => setMensagem(e.target.value)}
@@ -167,8 +167,8 @@ export function CicloClientes({ businessId, nomeNegocio }: { businessId: string;
 
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between px-1">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-text-tertiary">Mandar um por um</p>
-          <p className="text-[11.5px] text-text-tertiary">{enviados.size} de {lista.length}</p>
+          <p className="flex items-center gap-2 text-[11.5px] font-medium uppercase tracking-wide text-text-secondary"><span className="h-2 w-2 rounded-full bg-[#0B8A5F]" />Mandar um por um</p>
+          <p className="text-[12px] font-medium text-[#0B8A5F]">{enviados.size} de {lista.length}</p>
         </div>
         {lista.map((c) => {
           const feito = enviados.has(c.id);
@@ -180,7 +180,7 @@ export function CicloClientes({ businessId, nomeNegocio }: { businessId: string;
                 <button
                   type="button"
                   onClick={() => pediuParaSair(c)}
-                  className="-mb-1 mt-0.5 cursor-pointer py-1.5 text-[12px] leading-none text-text-tertiary underline"
+                  className="-mb-1 mt-0.5 cursor-pointer py-1.5 text-[12px] leading-none text-[#C8102E] underline"
                 >
                   Pediu para sair
                 </button>
