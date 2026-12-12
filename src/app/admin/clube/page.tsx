@@ -56,7 +56,7 @@ export default async function ClubePage() {
         Dê motivo para o cliente voltar. A baixa é feita no Balcão, sempre com o nome de quem liberou.
       </p>
 
-      <h2 className="mt-7 text-[13px] font-medium uppercase tracking-wide text-text-tertiary">Clube 2 por 1</h2>
+      <div className="mt-6" />
       <ClubeAdmin
         businessId={businessId}
         slug={neg?.slug ?? ""}
@@ -72,7 +72,8 @@ export default async function ClubePage() {
         }}
       />
 
-      <h2 className="mt-9 text-[13px] font-medium uppercase tracking-wide text-text-tertiary">Pontos</h2>
+      <div className="mt-10 h-px bg-divider" />
+      <div className="mt-6" />
       <FidelidadeAdmin
         businessId={businessId}
         slug={neg?.slug ?? ""}

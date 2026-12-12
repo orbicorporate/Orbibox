@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { formatFone } from "@/lib/utils";
 import type { Database } from "@/lib/supabase/types";
+import { Chave, Etiqueta } from "./Chave";
 
 type Config = Database["public"]["Tables"]["clube_config"]["Row"];
 export type MembroLinha = { id: string; nome: string | null; whatsapp: string; token: string; status: string; validoAte: string | null; usos: number };
@@ -13,24 +14,10 @@ type Achado = { id: string; name: string | null; whatsapp: string };
 const DIAS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 const DIAS_NOME = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
 const PADRAO = { ativo: false, nome: "Clube 2 por 1", usos_mes: 4, dias: [0, 1, 2, 3, 4, 5, 6], hora_inicio: "", hora_fim: "", datas_bloqueadas: [] as string[], regras: "" };
-const campo = "min-h-[48px] w-full min-w-0 rounded-2xl bg-surface-soft px-4 text-[15px] outline-none focus:ring-2 focus:ring-black/15";
+const campo = "min-h-[48px] w-full min-w-0 rounded-2xl bg-surface-soft px-4 text-[15px] outline-none focus:ring-2 focus:ring-[#5B3DF5]/50";
 /** Data daqui a N dias (fora do componente, a leitura do relógio não entra na regra de pureza). */
 const emDias = (n: number) => new Date(Date.now() + n * 86400000).toISOString().slice(0, 10);
-const reais = (n: number) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-
-function Chave({ ligado, onClick, rotulo, dica }: { ligado: boolean; onClick: () => void; rotulo: string; dica: string }) {
-  return (
-    <button type="button" role="switch" aria-checked={ligado} onClick={onClick} className="flex w-full items-center justify-between gap-3 rounded-[22px] bg-white p-4 text-left ring-1 ring-black/[0.07]">
-      <span>
-        <span className="block text-[15px] font-medium">{rotulo}</span>
-        <span className="block text-[12.5px] text-text-secondary">{dica}</span>
-      </span>
-      <span className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${ligado ? "bg-on-background" : "bg-surface-soft ring-1 ring-black/10"}`}>
-        <span className={`absolute top-0.5 h-6 w-6 rounded-full bg-white shadow transition-all ${ligado ? "left-[22px]" : "left-0.5"}`} />
-      </span>
-    </button>
-  );
-}
+const reais = (n: number) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
 
 /** Configuração do clube, painel de custo e lista de membros. Membro entra por convite do dono. */
 export function ClubeAdmin({ businessId, slug, nomeNegocio, appUrl, config, membros, painel }: {
@@ -119,7 +106,7 @@ export function ClubeAdmin({ businessId, slug, nomeNegocio, appUrl, config, memb
 
   return (
     <div className="mt-2 flex flex-col gap-3">
-      <Chave ligado={cfg.ativo} onClick={() => { const n = !cfg.ativo; muda({ ativo: n }); salvar(n); }} rotulo="Clube ligado" dica="Os convidados que você escolher ganham o segundo prato principal." />
+      <Chave ligado={cfg.ativo} onClick={() => { const n = !cfg.ativo; muda({ ativo: n }); salvar(n); }} rotulo="Clube 2 por 1" dica="Os convidados que você escolher ganham o segundo prato principal." fundo="bg-[#5B3DF5]" texto="bg-[#5B3DF5]" />
       {!cfg.ativo && (
         <p className="px-1 text-[13px] leading-relaxed text-text-secondary">Ligue para escolher os membros e definir as regras. Quem você convidar mostra o cartão no balcão e ganha o 2 por 1.</p>
       )}
@@ -127,10 +114,10 @@ export function ClubeAdmin({ businessId, slug, nomeNegocio, appUrl, config, memb
 
       {cfg.ativo && painel.ativos + painel.usos > 0 && (
         <div className="grid grid-cols-3 gap-2 [&>*]:min-w-0">
-          {[{ n: String(painel.ativos), t: "membros ativos" }, { n: String(painel.usos), t: "usos no mês" }, { n: reais(painel.custo), t: "custo no mês" }].map((x) => (
-            <div key={x.t} className="rounded-[22px] bg-white p-3.5 ring-1 ring-black/[0.07]">
-              <p className="font-[family-name:var(--font-manrope)] text-[20px] font-medium leading-none tabular-nums">{x.n}</p>
-              <p className="mt-1.5 text-[12px] text-text-secondary">{x.t}</p>
+          {[{ n: String(painel.ativos), t: "membros ativos", c: "bg-[#5B3DF5]" }, { n: String(painel.usos), t: "usos no mês", c: "bg-[#1D4ED8]" }, { n: reais(painel.custo), t: "custo no mês", c: "bg-[#E8590C]" }].map((x) => (
+            <div key={x.t} className={`rounded-[22px] p-3.5 text-white ${x.c}`}>
+              <p className="font-[family-name:var(--font-manrope)] text-[19px] font-medium leading-none tabular-nums">{x.n}</p>
+              <p className="mt-1.5 text-[12px] text-white/90">{x.t}</p>
             </div>
           ))}
         </div>
@@ -139,6 +126,7 @@ export function ClubeAdmin({ businessId, slug, nomeNegocio, appUrl, config, memb
         <p className="px-1 text-[12.5px] leading-snug text-text-tertiary">Liberados por: {painel.atendentes.map(([n, q]) => `${n} (${q})`).join(", ")}.</p>
       )}
 
+      <Etiqueta fundo="bg-[#5B3DF5]">Regras do clube</Etiqueta>
       <div className="flex flex-col gap-3 rounded-[24px] bg-white p-5 ring-1 ring-black/[0.07]">
         <label className="text-[13px] font-medium">Nome do clube
           <input value={cfg.nome} onChange={(e) => muda({ nome: e.target.value })} maxLength={40} className={`${campo} mt-1`} />
@@ -153,7 +141,7 @@ export function ClubeAdmin({ businessId, slug, nomeNegocio, appUrl, config, memb
               const on = cfg.dias.includes(i);
               return (
                 <button key={i} type="button" aria-label={DIAS_NOME[i]} aria-pressed={on} onClick={() => muda({ dias: on ? cfg.dias.filter((x) => x !== i) : [...cfg.dias, i] })}
-                  className={`h-11 min-w-0 flex-1 rounded-full text-[12px] font-medium ${on ? "bg-button-primary text-white" : "bg-surface-soft text-text-secondary"}`}>{d}</button>
+                  className={`h-11 min-w-0 flex-1 rounded-full text-[12px] font-medium ${on ? "bg-[#5B3DF5] text-white" : "bg-surface-soft text-text-secondary"}`}>{d}</button>
               );
             })}
           </div>
@@ -186,16 +174,16 @@ export function ClubeAdmin({ businessId, slug, nomeNegocio, appUrl, config, memb
             className="mt-1 w-full resize-none rounded-2xl bg-surface-soft px-4 py-3 text-[15px] leading-snug outline-none focus:ring-2 focus:ring-black/15" />
         </label>
         {erro && <p role="alert" className="text-[13.5px] text-red-600">{erro}</p>}
-        <button type="button" onClick={() => salvar()} disabled={salvando} className="min-h-[52px] rounded-full bg-button-primary text-[15px] font-medium text-white disabled:opacity-60">
+        <button type="button" onClick={() => salvar()} disabled={salvando} className="min-h-[52px] rounded-full bg-[#5B3DF5] text-[15px] font-medium text-white disabled:opacity-60">
           {salvando ? "Salvando…" : salvo ? "Salvo ✓" : "Salvar regras"}
         </button>
       </div>
 
-      <p className="mt-2 text-[13px] font-medium uppercase tracking-wide text-text-tertiary">Membros ({membros.length})</p>
+      <Etiqueta fundo="bg-[#1D4ED8]">Membros ({membros.length})</Etiqueta>
       <div className="flex flex-col gap-2 rounded-[24px] bg-white p-5 ring-1 ring-black/[0.07]">
         <div className="flex gap-2">
           <input value={busca} onChange={(e) => setBusca(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); procurar(); } }} placeholder="Procurar cliente por nome ou telefone" className={campo} />
-          <button type="button" onClick={procurar} className="min-h-[48px] shrink-0 rounded-full bg-surface-soft px-5 text-[14px] font-medium">Buscar</button>
+          <button type="button" onClick={procurar} className="min-h-[48px] shrink-0 rounded-full bg-[#1D4ED8] px-5 text-[14px] font-medium text-white">Buscar</button>
         </div>
         <label className="text-[12.5px] text-text-secondary">Validade do convite
           <select value={prazo} onChange={(e) => setPrazo(e.target.value)} className="ml-2 rounded-full bg-surface-soft px-3 py-2 text-[13px] outline-none">
@@ -205,7 +193,7 @@ export function ClubeAdmin({ businessId, slug, nomeNegocio, appUrl, config, memb
         {(achados ?? []).map((a) => (
           <div key={a.id} className="flex items-center justify-between gap-2 rounded-2xl bg-surface-soft px-4 py-2.5">
             <span className="min-w-0 truncate text-[14px]">{a.name || formatFone(a.whatsapp)}</span>
-            <button type="button" onClick={() => adicionar(a.id)} className="min-h-[40px] shrink-0 rounded-full bg-button-primary px-4 text-[13px] font-medium text-white">Adicionar</button>
+            <button type="button" onClick={() => adicionar(a.id)} className="min-h-[40px] shrink-0 rounded-full bg-[#1D4ED8] px-4 text-[13px] font-medium text-white">Adicionar</button>
           </div>
         ))}
         {achados && achados.length === 0 && <p className="text-[13px] text-text-secondary">Ninguém com esse nome. Cadastre abaixo.</p>}
@@ -214,7 +202,7 @@ export function ClubeAdmin({ businessId, slug, nomeNegocio, appUrl, config, memb
           <div className="mt-1 flex flex-col gap-2">
             <input value={novoNome} onChange={(e) => setNovoNome(e.target.value)} placeholder="Nome" className={campo} />
             <input value={novoFone} onChange={(e) => setNovoFone(e.target.value)} inputMode="tel" placeholder="WhatsApp com DDD" className={campo} />
-            <button type="button" onClick={adicionarNovo} disabled={novoFone.replace(/\D/g, "").length < 10} className="min-h-[48px] rounded-full bg-button-primary text-[14px] font-medium text-white disabled:opacity-40">Adicionar ao clube</button>
+            <button type="button" onClick={adicionarNovo} disabled={novoFone.replace(/\D/g, "").length < 10} className="min-h-[48px] rounded-full bg-[#1D4ED8] text-[14px] font-medium text-white disabled:opacity-40">Adicionar ao clube</button>
           </div>
         </details>
       </div>
@@ -222,18 +210,22 @@ export function ClubeAdmin({ businessId, slug, nomeNegocio, appUrl, config, memb
       {membros.length === 0 ? (
         <p className="rounded-[22px] bg-surface-soft p-4 text-[14px] leading-relaxed text-text-secondary">Ainda não tem membros. Comece convidando seus melhores clientes.</p>
       ) : membros.map((m) => (
-        <div key={m.id} className={`rounded-[22px] bg-white p-4 ring-1 ring-black/[0.07] ${m.status === "ativo" ? "" : "opacity-60"}`}>
-          <div className="flex items-start justify-between gap-2">
-            <div className="min-w-0">
+        <div key={m.id} className={`rounded-[24px] bg-white p-4 ring-1 ring-black/[0.07] ${m.status === "ativo" ? "" : "opacity-70"}`}>
+          <div className="flex items-center gap-3">
+            <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[16px] font-medium text-white ${m.status === "ativo" ? "bg-[#5B3DF5]" : "bg-[#6B7280]"}`}>
+              {(m.nome || "?").trim().charAt(0).toUpperCase()}
+            </span>
+            <div className="min-w-0 flex-1">
               <p className="truncate text-[15px] font-medium">{m.nome || formatFone(m.whatsapp)}</p>
               <p className="text-[12.5px] text-text-secondary">
-                {m.usos} {m.usos === 1 ? "uso" : "usos"} no mês{m.validoAte ? ` · até ${m.validoAte.split("-").reverse().join("/")}` : ""}{m.status !== "ativo" ? ` · ${m.status}` : ""}
+                {m.usos} {m.usos === 1 ? "uso" : "usos"} no mês{m.validoAte ? ` · até ${m.validoAte.split("-").reverse().join("/")}` : ""}
               </p>
             </div>
+            <span className={`shrink-0 rounded-full px-3 py-1 text-[11.5px] font-medium text-white ${m.status === "ativo" ? "bg-[#0B8A5F]" : "bg-[#6B7280]"}`}>{m.status === "ativo" ? "Ativo" : m.status === "pausado" ? "Pausado" : m.status}</span>
           </div>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-3 flex flex-wrap items-center gap-2">
             <a href={linkCartao(m)} target="_blank" rel="noopener noreferrer" className="min-h-[40px] rounded-full bg-[#25D366] px-4 py-2.5 text-[13px] font-medium text-white">Mandar cartão</a>
-            <button type="button" onClick={() => mudarStatus(m.id, m.status === "ativo" ? "pausado" : "ativo")} className="min-h-[40px] rounded-full bg-surface-soft px-4 text-[13px] font-medium">{m.status === "ativo" ? "Pausar" : "Reativar"}</button>
+            <button type="button" onClick={() => mudarStatus(m.id, m.status === "ativo" ? "pausado" : "ativo")} className="min-h-[40px] rounded-full bg-[#111318] px-4 text-[13px] font-medium text-white">{m.status === "ativo" ? "Pausar" : "Reativar"}</button>
             <button type="button" onClick={() => remover(m)} className="min-h-[40px] px-2 text-[12.5px] text-text-tertiary underline">Remover</button>
           </div>
         </div>
