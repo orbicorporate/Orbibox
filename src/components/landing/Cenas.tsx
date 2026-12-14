@@ -127,21 +127,19 @@ export function CardNumeros({ className = "" }: { className?: string }) {
   );
 }
 
-const FAS: [string, string][] = [["M", "#B9A6FF"], ["A", "#8FC4FF"], ["J", "#9DEBCB"], ["R", "#FFB3C7"], ["L", "#FFD58A"]];
-
-export function CardFas({ className = "" }: { className?: string }) {
+export function CardFidelidade({ className = "" }: { className?: string }) {
   return (
     <div className={`w-full rounded-[24px] bg-surface-white p-4 text-on-background ring-1 ring-black/[0.05] ${SOMBRA} ${className}`}>
       <div className="flex items-center justify-between">
-        <p className="text-[12px] text-text-secondary">Radar de fãs</p>
-        <span className="flex items-center gap-1 rounded-full bg-surface-soft px-2.5 py-1 text-[11px]"><span className="text-[#E8A317]">★</span> 4,9</span>
+        <p className="text-[12px] text-text-secondary">Cartão fidelidade</p>
+        <span className="rounded-full bg-surface-soft px-2.5 py-1 text-[11px]">6 de 10</span>
       </div>
-      <p className="mt-2 font-[family-name:var(--font-manrope)] text-[30px] leading-none tracking-[-0.03em]">126 <span className="text-[13px] tracking-normal text-text-tertiary">fãs</span></p>
-      <div className="mt-3 flex -space-x-2" aria-hidden>
-        {FAS.map(([l, c]) => <span key={l} className="flex h-8 w-8 items-center justify-center rounded-full text-[12px] ring-2 ring-white" style={{ background: c }}>{l}</span>)}
-        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-surface-soft text-[10.5px] text-text-secondary ring-2 ring-white">+121</span>
+      <div className="mt-3 grid grid-cols-5 gap-2" aria-hidden>
+        {Array.from({ length: 10 }, (_, k) => (
+          <span key={k} className={`flex aspect-square items-center justify-center rounded-full text-[12px] ${k < 6 ? "bg-on-background text-white" : "bg-surface-soft text-text-tertiary ring-1 ring-black/[0.06]"}`}>{k < 6 ? "✓" : k === 9 ? "★" : ""}</span>
+        ))}
       </div>
-      <p className="mt-3 rounded-[14px] bg-surface-soft px-3 py-2 text-[12px] leading-snug text-text-secondary">“Atendimento ótimo e entrega no horário.”</p>
+      <p className="mt-3 rounded-[14px] bg-surface-soft px-3 py-2 text-[12px] leading-snug text-text-secondary">Faltam 4 visitas para o seu prêmio.</p>
     </div>
   );
 }
@@ -194,8 +192,8 @@ export function CenaDaFuncao({ id }: { id: string }) {
     default:
       return (
         <>
-          <Flutua className="left-[10%] top-[14%] w-[72%]" atraso={0.3}><CardFas /></Flutua>
-          <Flutua className="bottom-[9%] right-[7%]" giro={3} atraso={1.2}><span className="flex items-center gap-2 rounded-full bg-surface-white px-3.5 py-2 text-[12px] text-on-background shadow-[0_14px_30px_-14px_rgba(17,19,24,0.45)]"><span className="text-[#E8A317]">★★★★★</span> nova avaliação</span></Flutua>
+          <Flutua className="left-[10%] top-[14%] w-[72%]" atraso={0.3}><CardFidelidade /></Flutua>
+          <Flutua className="bottom-[8%] right-[6%] w-[50%]" giro={4} atraso={1.2}><CardGift /></Flutua>
         </>
       );
   }

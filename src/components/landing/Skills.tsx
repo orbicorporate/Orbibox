@@ -13,7 +13,7 @@ export const SKILLS: Skill[] = [
   { id: "voucher", nome: "Vouchers", curto: "E gift cards", texto: "Crie ofertas com quantidade limitada e vales-presente. Seu cliente ganha um motivo para vir hoje.", icone: ["M3 9a2 2 0 0 0 0 6v3h18v-3a2 2 0 0 0 0-6V6H3Z", "M14 6v12"] },
   { id: "numeros", nome: "Números", curto: "O que dá resultado", texto: "Veja quem visitou, clicou e pegou voucher. A Orbi sugere o que fazer a seguir.", icone: ["M5 20V11", "M12 20V5", "M19 20v-7"] },
   { id: "app", nome: "App", curto: "No celular do cliente", texto: "Seu ícone na tela inicial, abrindo em tela cheia. Sem precisar baixar nada.", icone: ["M8 3h8a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 16 21H8a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 8 3Z", "M11 18h2"] },
-  { id: "radar", nome: "Radar de fãs", curto: "Quem gosta da sua marca", texto: "Veja quem virou fã e chame essas pessoas de volta com uma novidade.", icone: ["M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10Z"] },
+  { id: "radar", nome: "Cartão fidelidade", curto: "Gift card da sua marca", texto: "Cada visita vale um carimbo e o cliente volta para completar o cartão. Venda também gift cards com o nome da sua marca.", icone: ["M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10Z"] },
 ];
 
 function Icone({ d, className = "" }: { d: string[]; className?: string }) {
