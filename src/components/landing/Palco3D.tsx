@@ -125,7 +125,7 @@ function Radar() {
   );
 }
 
-const CARTOES = [
+export const CARTOES = [
   { id: "vitrine", titulo: "Vitrine que vende", texto: "Produtos e serviços em cards com foto, preço e página própria.", fundo: "linear-gradient(145deg,#3B5BDB,#7048E8)", Cena: Vitrine },
   { id: "orbi", titulo: "Orbi atende por você", texto: "Responde na hora, 24h por dia, e guarda o contato de quem se interessou.", fundo: "linear-gradient(145deg,#7048E8,#D6336C)", Cena: Conversa },
   { id: "voucher", titulo: "Vouchers e gift cards", texto: "Promoção com limite de unidades e vale-presente. Um motivo para agir hoje.", fundo: "linear-gradient(145deg,#E8590C,#C2255C)", Cena: Voucher },
