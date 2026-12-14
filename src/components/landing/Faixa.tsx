@@ -13,7 +13,7 @@ export function Faixa() {
       <div ref={ref} className="-mx-5 flex snap-x items-end gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:justify-center lg:overflow-visible lg:px-0">
         <figure className={`${foto} h-[290px] w-[210px]`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/clientes/papinhas/moqueca-de-peixe-com-batata-corada.jpg" alt="" loading="lazy" className="h-full w-full object-cover" />
+          <img src="https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/b2cf5a8d-fac5-4bb2-a9d0-d1443078aa0b/1791454523691-dhp6d5.jpg" alt="" loading="lazy" className="h-full w-full object-cover" />
           <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-4 pt-14 text-[17px] leading-tight text-white">Vitrine com foto, preço e página própria.</figcaption>
           <span className="absolute left-3 top-3 rounded-full bg-white/80 px-3 py-1.5 text-[11px] text-on-background backdrop-blur-md">Vitrine</span>
         </figure>
@@ -24,7 +24,7 @@ export function Faixa() {
 
         <figure className={`${foto} h-[300px] w-[230px]`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/clientes/bernamoema/acompanhamentos/batata-gratinada-500g.jpg" alt="" loading="lazy" className="h-full w-full object-cover" />
+          <img src="https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/9bf040e8-3ecb-4d2b-b560-e57524cf2510/1790437081546-wsctel.jpg" alt="" loading="lazy" className="h-full w-full object-cover" />
           <span className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-white text-[14px]" aria-hidden>↗</span>
         </figure>
 
@@ -35,8 +35,8 @@ export function Faixa() {
 
         <figure className={`${foto} h-[320px] w-[200px] bg-on-background`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/clientes/papinhas/almondegas-com-couve.jpg" alt="" loading="lazy" className="h-full w-full object-cover" />
-          <span className="absolute inset-x-3 bottom-3 rounded-full bg-white px-3 py-2 text-center text-[12px] text-on-background">orbibox.app/papinhas</span>
+          <img src="/clientes/vidaveg/20-homus-tradicional-100g.jpg" alt="" loading="lazy" className="h-full w-full object-cover" />
+          <span className="absolute inset-x-3 bottom-3 rounded-full bg-white px-3 py-2 text-center text-[12px] text-on-background">orbibox.app/vidaveg</span>
         </figure>
       </div>
       <div className="mt-6 flex justify-center gap-2 lg:hidden">
