@@ -98,8 +98,7 @@ export function SkillsAbas() {
         </div>
 
         <div key={s.id} className="lp-fade text-center lg:px-6">
-          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-surface-soft text-on-background"><Icone d={s.icone} className="h-6 w-6" /></span>
-          <p className="mt-5 text-[15px] text-text-tertiary">/{s.nome.toLowerCase()}</p>
+          <p className="text-[15px] text-text-tertiary">/{s.nome.toLowerCase()}</p>
           <h3 className="mx-auto mt-2 max-w-[420px] font-[family-name:var(--font-manrope)] text-[26px] font-normal leading-[1.15] tracking-[-0.02em] sm:text-[32px]">{s.texto}</h3>
         </div>
 
