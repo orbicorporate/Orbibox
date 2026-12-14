@@ -24,7 +24,7 @@ const CARDS = [
   { chip: "Vida Veg", titulo: "Shake VegProtein", url: "/clientes/vidaveg/51-shake-vegprotein-chocolate-250ml.jpg" },
   { chip: "PB&Cia", titulo: "Mini churros doce de leite", url: "https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/8ded5a0e-806c-4377-bb61-620267e24d37/pbecia-50-mini-churros-doce-de-leite.jpg" },
   { chip: "Melten", titulo: "Milk-shake", url: "https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/9bf040e8-3ecb-4d2b-b560-e57524cf2510/1792115948797-3y95nk.jpg" },
-  { chip: "Berna Moema", titulo: "Joelho defumado", url: "/clientes/bernamoema/defumados/joelho-dianteiro-cozido-e-defumado-650g.jpg" },
+  { chip: "Berna Moema", titulo: "Kassler", url: "/clientes/bernamoema/defumados/kassler.jpg" },
   { chip: "Dias D'Ávila", titulo: "Água 500 ml com gás", url: "/clientes/dias-davila/500ml-com-gas.webp" },
   { chip: "Jardineira Grill", titulo: "Buffet", url: "https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/b2cf5a8d-fac5-4bb2-a9d0-d1443078aa0b/1791454557676-rk8pst.jpg" },
 ];
