@@ -201,13 +201,13 @@ export function CenaDaFuncao({ id }: { id: string }) {
   }
 }
 
-/** Cartões que flutuam ao redor do celular no hero. */
+/** Cartões do app que flutuam sobre a foto do herói (telas grandes). */
 export function FlutuantesHero() {
   return (
     <>
-      <Flutua className="-left-4 top-8 hidden w-[200px] lg:block xl:-left-24" giro={-3}><CardChat /></Flutua>
-      <Flutua className="-right-3 top-[52%] hidden w-[190px] lg:block xl:-right-2" giro={3} atraso={1}><CardVoucher /></Flutua>
-      <Flutua className="-left-2 bottom-6 hidden w-[170px] lg:block xl:-left-16" giro={2} atraso={2}><CardProduto foto={FOTO.rosti} nome="Rösti com bacon" detalhe="400 g" preco="R$ 36,00" /></Flutua>
+      <Flutua className="left-8 top-[34%] hidden w-[210px] xl:block 2xl:left-16" giro={-3}><CardChat /></Flutua>
+      <Flutua className="right-8 top-[30%] hidden w-[210px] xl:block 2xl:right-16" giro={3} atraso={1}><CardVoucher /></Flutua>
+      <Flutua className="bottom-24 right-[22%] hidden w-[190px] 2xl:block" giro={-2} atraso={2}><CardNumeros /></Flutua>
     </>
   );
 }

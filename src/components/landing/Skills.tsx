@@ -1,8 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { OrbiOrb } from "@/components/orbi/OrbiOrb";
-import { CARTOES } from "./Palco3D";
 import { CenaDaFuncao } from "./Cenas";
 
 type Skill = { id: string; nome: string; curto: string; texto: string; icone: string[] };
@@ -25,14 +24,27 @@ function Icone({ d, className = "" }: { d: string[]; className?: string }) {
   );
 }
 
+
+/** Avança sozinho a cada poucos segundos, pausa com o mouse/foco e não anima com "reduzir movimento". */
+function useAutoplay(total: number, avancar: () => void, ms: number) {
+  const [pausa, setPausa] = useState(false);
+  useEffect(() => {
+    if (pausa || total < 2) return;
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(avancar, ms);
+    return () => clearInterval(t);
+  }, [pausa, total, avancar, ms]);
+  return { onMouseEnter: () => setPausa(true), onMouseLeave: () => setPausa(false), onFocus: () => setPausa(true), onBlur: () => setPausa(false) };
+}
+
 /** Abas com as funções e um cartão em arco que muda de cena, como nas referências. */
 export function SkillsAbas() {
   const [i, setI] = useState(0);
   const s = SKILLS[i];
-  const cartao = CARTOES.find((c) => c.id === s.id) ?? CARTOES[0];
   const ir = (n: number) => setI((n + SKILLS.length) % SKILLS.length);
+  const pausar = useAutoplay(SKILLS.length, () => setI((x) => (x + 1) % SKILLS.length), 6000);
   return (
-    <div className="grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">
+    <div className="grid gap-4 lg:grid-cols-[0.9fr_1.1fr]" {...pausar}>
       <div className="relative overflow-hidden rounded-[32px] p-4 text-white sm:p-6" style={{ background: "linear-gradient(165deg,#B7C4CE 0%,#D7DEE3 100%)" }}>
         <div key={s.id} className="lp-fade relative mx-auto block aspect-[4/5] w-full max-w-[420px] rounded-[999px] bg-white/10 ring-1 ring-white/70 sm:aspect-[5/6]">
           <CenaDaFuncao id={s.id} />
@@ -82,6 +94,7 @@ export function SkillsOrbita() {
   const s = SKILLS[i];
   const esq = SKILLS.slice(0, 3);
   const dir = SKILLS.slice(3);
+  const pausar = useAutoplay(SKILLS.length, () => setI((x) => (x + 1) % SKILLS.length), 3500);
   const Item = ({ k, lado }: { k: Skill; lado: "e" | "d" }) => {
     const n = SKILLS.indexOf(k);
     const ativo = n === i;
@@ -101,7 +114,7 @@ export function SkillsOrbita() {
     );
   };
   return (
-    <div className="grid items-center gap-8 lg:grid-cols-[1fr_auto_1fr]">
+    <div className="grid items-center gap-8 lg:grid-cols-[1fr_auto_1fr]" {...pausar}>
       <div className="order-2 grid grid-cols-2 gap-x-4 gap-y-3 lg:order-1 lg:flex lg:h-[420px] lg:flex-col lg:items-end lg:justify-between lg:py-10">
         {esq.map((k) => <Item key={k.id} k={k} lado="e" />)}
       </div>

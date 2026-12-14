@@ -1808,3 +1808,11 @@ html[data-embed] .embed-oculta { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .orbi-danca { animation: none; }
 }
+
+/* Landing: zoom lento da foto do herói e faixa de marcas */
+@keyframes lpZoom { from { transform: scale(1); } to { transform: scale(1.07); } }
+.lp-zoom { animation: lpZoom 26s ease-in-out infinite alternate; }
+@keyframes lpMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.lp-marquee { animation: lpMarquee 40s linear infinite; }
+.lp-marquee-pausa:hover .lp-marquee { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .lp-zoom, .lp-marquee { animation: none; } }

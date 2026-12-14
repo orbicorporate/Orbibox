@@ -1,11 +1,14 @@
 import { Escritorio } from "@/components/landing/Escritorio";
 import Link from "next/link";
+import Image from "next/image";
 import { redirect } from "next/navigation";
 import { getInspirePhotos } from "@/lib/inspirePhotos";
 import { PhoneDemo } from "@/components/landing/PhoneDemo";
 import { Mural } from "@/components/landing/Mural";
 import { OrbiChatDemo } from "@/components/landing/OrbiChatDemo";
 import { Faixa } from "@/components/landing/Faixa";
+import { FlutuantesHero } from "@/components/landing/Cenas";
+import { createClient } from "@/lib/supabase/server";
 import { Reveal } from "@/components/landing/Reveal";
 import { SkillsAbas, SkillsOrbita } from "@/components/landing/Skills";
 import { TEMAS_LANDING, type InspireLanding } from "@/components/landing/temas";
@@ -15,6 +18,26 @@ const PASSOS = [
   { n: "2", titulo: "A Orbi monta tudo", texto: "Cores, produtos, jeito de falar e a primeira oferta. Tudo em menos de um minuto.", visual: "cores" },
   { n: "3", titulo: "Divulgue e acompanhe", texto: "Coloque o link na bio, instale o app no celular e veja o que traz resultado.", visual: "link" },
 ];
+
+
+const MARCAS = ["Jardineira Grill", "Vabene", "Papinhas", "Berna Moema", "Água Dias D'Ávila", "Stuppendo", "Vida Veg", "PB&Cia", "Plantfort", "Melten"];
+
+const RECURSOS_PLANO: Record<string, string[]> = {
+  titanio: ["1 vitrine e 1 página de negócio", "Botões de WhatsApp, mapa e links", "QR Code da sua página", "Números de visitas"],
+  niobio: ["Tudo do Titânio", "Orbi atendendo 24h", "Vouchers e gift cards", "Radar de fãs e rede de negócios"],
+};
+
+const PERGUNTAS = [
+  { q: "Quanto custa para começar?", a: "Você começa com 7 dias grátis, sem cartão. Depois escolhe o plano que cabe no seu negócio." },
+  { q: "Preciso ter um site?", a: "Não. Pode mandar só o seu Instagram. A Orbi monta a partir do que existir." },
+  { q: "Como a Orbi conhece o meu negócio?", a: "Ela lê o seu site ou Instagram e usa seus produtos, preços e jeito de falar. Você revisa e ajusta quando quiser." },
+  { q: "Meus clientes precisam baixar um app?", a: "Não. A página abre no navegador e, se a pessoa quiser, adiciona o ícone à tela inicial do celular." },
+  { q: "Funciona para quem tem várias unidades?", a: "Sim. A rede de negócios reúne todas as unidades num painel só." },
+  { q: "Posso cancelar?", a: "Sim, quando quiser, direto no painel." },
+];
+
+type PlanoPreco = { id: string; name: string; monthly_price_cents: number };
+const brl = (c: number) => (c / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: c % 100 ? 2 : 0 });
 
 export default async function LandingPage({ searchParams }: { searchParams: Promise<{ code?: string; de?: string }> }) {
   // Se o Supabase mandar o link de confirmação pra raiz do site (Site URL),
@@ -32,13 +55,24 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
     inspire = {};
   }
 
+  // Preços reais dos planos (se o banco não responder, a seção simplesmente não aparece).
+  let planos: PlanoPreco[] = [];
+  try {
+    const supabase = await createClient();
+    const { data } = await supabase.from("plans").select("id, name, monthly_price_cents").order("monthly_price_cents");
+    planos = (data ?? []).filter((p) => p.id in RECURSOS_PLANO);
+  } catch {
+    planos = [];
+  }
+
   return (
     <main className="relative overflow-x-clip bg-[#EFEFEE]">
       {/* Herói: foto grande, título centralizado e pílulas flutuantes */}
       <section className="relative mx-2 mt-2 flex min-h-[620px] flex-col overflow-hidden rounded-[32px] text-white sm:mx-3 lg:min-h-[720px]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/clientes/bernamoema/acompanhamentos/batata-gratinada-500g.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <Image src="/clientes/bernamoema/acompanhamentos/batata-gratinada-500g.jpg" alt="" fill priority sizes="100vw" className="lp-zoom object-cover" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/25 to-black/55" />
+
+        <FlutuantesHero />
 
         <header className="relative flex items-center justify-between gap-2 px-3 pt-3 sm:px-5 sm:pt-4">
           <span className="flex min-h-[44px] items-center rounded-full bg-white px-5 font-[family-name:var(--font-manrope)] text-[15px] text-on-background">Orbibox</span>
@@ -73,6 +107,18 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
             <span className="text-[11px] leading-snug text-text-secondary">Orbibox no celular do seu cliente, como um app.</span>
           </div>
           <span className="hidden items-center rounded-full bg-white px-5 py-3 text-[13px] text-on-background sm:flex">orbibox.app</span>
+        </div>
+      </section>
+
+      {/* Marcas que já usam */}
+      <section aria-label="Marcas que já usam o Orbibox" className="relative mx-auto max-w-6xl px-5 pt-14">
+        <p className="text-center text-[14px] text-text-secondary">Marcas que já usam o Orbibox</p>
+        <div className="lp-marquee-pausa relative mt-5 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
+          <div className="lp-marquee flex w-max gap-3">
+            {[...MARCAS, ...MARCAS].map((m, i) => (
+              <span key={i} aria-hidden={i >= MARCAS.length} className="whitespace-nowrap rounded-full bg-white px-5 py-3 text-[15px] text-on-background/70 ring-1 ring-black/[0.05]">{m}</span>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -122,6 +168,23 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
           </div>
         </Reveal>
         <Reveal delay={120} className="mt-10"><Mural inspire={inspire} /></Reveal>
+      </section>
+
+      {/* Tipografia grande */}
+      <section aria-label="Vende, atende e fideliza" className="relative mx-auto max-w-6xl overflow-hidden px-5 pb-24">
+        <Reveal>
+          <p className="font-[family-name:var(--font-manrope)] text-[clamp(40px,9vw,132px)] font-normal leading-[0.92] tracking-[-0.055em]">
+            <span className="text-on-background">Vitrine.</span>{" "}
+            <span className="text-on-background/20">Atende.</span>{" "}
+            <span className="text-on-background">Fideliza.</span>
+          </p>
+          <div className="mt-8 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
+            <p className="max-w-[360px] text-[16px] leading-relaxed text-text-secondary">Uma marca que mostra o que vende, responde na hora e traz o cliente de volta.</p>
+            <div className="flex gap-3">
+              {["Vitrine", "Orbi", "Vouchers"].map((t) => <span key={t} className="rounded-full bg-white px-4 py-2 text-[13px] ring-1 ring-black/[0.05]">{t}</span>)}
+            </div>
+          </div>
+        </Reveal>
       </section>
 
       {/* Funções em abas */}
@@ -191,6 +254,53 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
           </Reveal>
           <Reveal delay={150} className="flex justify-center lg:justify-end"><OrbiChatDemo /></Reveal>
         </div>
+      </section>
+
+      {/* Preços */}
+      {planos.length > 0 && (
+        <section id="precos" className="relative mx-auto max-w-4xl scroll-mt-6 px-5 pb-24">
+          <Reveal>
+            <span className="block text-center text-[14px] text-text-secondary">preços<sup className="ml-0.5 text-[9px]">[5]</sup></span>
+            <h2 className="mx-auto mt-4 text-center font-[family-name:var(--font-manrope)] text-[34px] font-normal leading-[1.05] tracking-[-0.04em] sm:text-[56px]">Um plano para cada momento.</h2>
+            <p className="mt-3 text-center text-[15px] text-text-secondary">7 dias grátis, sem cartão. Cancele quando quiser.</p>
+          </Reveal>
+          <Reveal delay={100} className="mt-10 grid gap-4 sm:grid-cols-2">
+            {planos.map((pl, k) => {
+              const escuro = k === planos.length - 1;
+              return (
+                <div key={pl.id} className={`flex flex-col rounded-[28px] p-6 sm:p-8 ${escuro ? "bg-on-background text-white" : "bg-surface-white text-on-background ring-1 ring-black/[0.05]"}`}>
+                  <p className={`text-[15px] ${escuro ? "text-white/70" : "text-text-secondary"}`}>{pl.name}</p>
+                  <p className="mt-3 font-[family-name:var(--font-manrope)] text-[44px] leading-none tracking-[-0.04em]">{brl(pl.monthly_price_cents)}<span className={`ml-1 text-[15px] tracking-normal ${escuro ? "text-white/60" : "text-text-tertiary"}`}>/mês</span></p>
+                  <ul className="mt-6 flex-1 space-y-3 text-[15px]">
+                    {(RECURSOS_PLANO[pl.id] ?? []).map((r) => (
+                      <li key={r} className="flex items-start gap-3"><span aria-hidden className={`mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full ${escuro ? "bg-[#9DEBCB]" : "bg-on-background"}`} />{r}</li>
+                    ))}
+                  </ul>
+                  <Link href={cadastro} className={`mt-8 inline-flex min-h-[52px] items-center justify-center rounded-full text-[15px] ${escuro ? "bg-white text-on-background" : "bg-on-background text-white"}`}>Começar grátis</Link>
+                </div>
+              );
+            })}
+          </Reveal>
+        </section>
+      )}
+
+      {/* Perguntas */}
+      <section className="relative mx-auto max-w-3xl px-5 pb-24">
+        <Reveal>
+          <span className="block text-center text-[14px] text-text-secondary">perguntas<sup className="ml-0.5 text-[9px]">[6]</sup></span>
+          <h2 className="mx-auto mt-4 text-center font-[family-name:var(--font-manrope)] text-[34px] font-normal leading-[1.05] tracking-[-0.04em] sm:text-[56px]">Antes de começar.</h2>
+          <div className="mt-10 divide-y divide-black/10 border-y border-black/10">
+            {PERGUNTAS.map((p) => (
+              <details key={p.q} className="group py-1">
+                <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 text-[17px] [&::-webkit-details-marker]:hidden">
+                  {p.q}
+                  <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[18px] transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none">+</span>
+                </summary>
+                <p className="pb-5 pr-12 text-[15px] leading-relaxed text-text-secondary">{p.a}</p>
+              </details>
+            ))}
+          </div>
+        </Reveal>
       </section>
 
       {/* Chamada final */}
