@@ -166,7 +166,7 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
             <span className="text-on-background">Fideliza.</span>
           </p>
           <div className="mt-8 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
-            <p className="max-w-[460px] text-[17px] leading-[2.2] text-text-secondary">Sua marca <span className="rounded-full px-2.5 py-0.5 text-on-background ring-1 ring-on-background/50 [box-decoration-break:clone]">recebendo bem</span>, <span className="rounded-full px-2.5 py-0.5 text-on-background ring-1 ring-on-background/50 [box-decoration-break:clone]">respondendo na hora</span> e <span className="rounded-full px-2.5 py-0.5 text-on-background ring-1 ring-on-background/50 [box-decoration-break:clone]">trazendo os clientes de volta</span>.</p>
+            <p className="max-w-[460px] text-[17px] leading-[2.2] text-text-secondary">Sua marca <span style={{ animationDelay: "0ms" }} className="lp-tag rounded-full px-2.5 py-0.5 text-on-background [box-decoration-break:clone]">recebendo bem</span>, <span style={{ animationDelay: "1500ms" }} className="lp-tag rounded-full px-2.5 py-0.5 text-on-background [box-decoration-break:clone]">respondendo na hora</span> e <span style={{ animationDelay: "3000ms" }} className="lp-tag rounded-full px-2.5 py-0.5 text-on-background [box-decoration-break:clone]">trazendo os clientes de volta</span>.</p>
           </div>
         </Reveal>
       </section>
