@@ -130,13 +130,13 @@ export function SkillsOrbita() {
   };
   return (
     <div className="grid items-center gap-8 lg:grid-cols-[1fr_auto_1fr]" {...pausar}>
-      <div className="order-2 grid grid-cols-2 gap-x-4 gap-y-3 lg:order-1 lg:flex lg:h-[420px] lg:flex-col lg:items-end lg:justify-between lg:py-10">
+      <div className="order-2 grid grid-cols-2 gap-x-4 gap-y-3 lg:order-1 lg:flex lg:h-[560px] lg:flex-col lg:items-end lg:justify-between lg:py-10">
         {esq.map((k) => <Item key={k.id} k={k} lado="e" />)}
       </div>
 
       <div className="order-1 mx-auto lg:order-2">
-        <div className="relative flex h-[320px] w-[320px] items-center justify-center rounded-full ring-1 ring-black/15 sm:h-[420px] sm:w-[420px]">
-          <div className="relative flex h-[280px] w-[142px] flex-col items-center rounded-[28px] bg-on-background p-1.5 shadow-[0_30px_60px_-30px_rgba(17,19,24,0.7)] sm:h-[360px] sm:w-[182px] sm:rounded-[34px]">
+        <div className="relative flex h-[340px] w-[340px] items-center justify-center rounded-full ring-1 ring-black/15 sm:h-[560px] sm:w-[560px]">
+          <div className="relative flex h-[304px] w-[152px] flex-col items-center rounded-[28px] bg-on-background p-1.5 shadow-[0_30px_60px_-30px_rgba(17,19,24,0.7)] sm:h-[480px] sm:w-[242px] sm:rounded-[40px]">
             <div className="relative h-full w-full overflow-hidden rounded-[23px] bg-[#EEF1EA] sm:rounded-[28px]">
               <div className="absolute inset-x-0 top-0 z-10 bg-[#EEF1EA] px-3 pb-2 pt-5 text-center">
                 <p className="text-[11px] uppercase tracking-[0.16em] text-on-background/70">Vida Veg</p>
@@ -157,7 +157,7 @@ export function SkillsOrbita() {
         </div>
       </div>
 
-      <div className="order-3 grid grid-cols-2 gap-x-4 gap-y-3 lg:flex lg:h-[420px] lg:flex-col lg:justify-between lg:py-10">
+      <div className="order-3 grid grid-cols-2 gap-x-4 gap-y-3 lg:flex lg:h-[560px] lg:flex-col lg:justify-between lg:py-10">
         {dir.map((k) => <Item key={k.id} k={k} lado="d" />)}
       </div>
     </div>
