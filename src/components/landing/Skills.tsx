@@ -1,20 +1,30 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { OrbiOrb } from "@/components/orbi/OrbiOrb";
 import { CenaDaFuncao } from "./Cenas";
 
 type Skill = { id: string; nome: string; curto: string; texto: string; icone: string[] };
 
 /** As funções do Orbibox, na mesma ordem em todas as seções. */
 export const SKILLS: Skill[] = [
-  { id: "vitrine", nome: "Vitrine", curto: "Seus produtos e serviços", texto: "Cada item com foto, preço e página própria. Fácil de atualizar e bonito em qualquer celular.", icone: ["M4 4h7v7H4z", "M13 4h7v7h-7z", "M4 13h7v7H4z", "M13 13h7v7h-7z"] },
-  { id: "orbi", nome: "Orbi", curto: "Atende por você", texto: "Responde dúvidas na hora, a qualquer hora, e guarda o contato de quem se interessou.", icone: ["M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z", "M8.5 12h.01M12 12h.01M15.5 12h.01"] },
-  { id: "voucher", nome: "Vouchers", curto: "E gift cards", texto: "Crie ofertas com quantidade limitada e vales-presente. Seu cliente ganha um motivo para vir hoje.", icone: ["M3 9a2 2 0 0 0 0 6v3h18v-3a2 2 0 0 0 0-6V6H3Z", "M14 6v12"] },
-  { id: "numeros", nome: "Números", curto: "O que dá resultado", texto: "Veja quem visitou, clicou e pegou voucher. A Orbi sugere o que fazer a seguir.", icone: ["M5 20V11", "M12 20V5", "M19 20v-7"] },
-  { id: "app", nome: "App", curto: "No celular do cliente", texto: "Seu ícone na tela inicial, abrindo em tela cheia. Sem precisar baixar nada.", icone: ["M8 3h8a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 16 21H8a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 8 3Z", "M11 18h2"] },
-  { id: "radar", nome: "Cartão fidelidade", curto: "Gift card da sua marca", texto: "Cada visita vale um carimbo e o cliente volta para completar o cartão. Venda também gift cards com o nome da sua marca.", icone: ["M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10Z"] },
+  { id: "catalogo", nome: "Catálogo", curto: "Bonito em qualquer celular", texto: "Seus produtos com foto, preço e página própria. Um catálogo bonito e fácil de atualizar.", icone: ["M4 4h7v7H4z", "M13 4h7v7h-7z", "M4 13h7v7H4z", "M13 13h7v7h-7z"] },
+  { id: "reservas", nome: "Reservas", curto: "Calendário de reservas", texto: "Seu cliente escolhe dia e horário e reserva sozinho. Você vê tudo em um calendário.", icone: ["M5 5h14v15H5z", "M5 10h14", "M9 3v4", "M15 3v4"] },
+  { id: "rota", nome: "Rota rápida", curto: "Waze e Google Maps", texto: "Um toque e o cliente abre o caminho até você, no Waze ou no Google Maps.", icone: ["M12 21s-6-5.2-6-10a6 6 0 0 1 12 0c0 4.8-6 10-6 10Z", "M12 11.5h.01"] },
+  { id: "gift", nome: "Gift card", curto: "Da sua marca", texto: "Venda vales-presente com o nome da sua marca. Quem ganha usa na hora.", icone: ["M4 9h16v4H4z", "M5 13h14v7H5z", "M12 9v11"] },
+  { id: "qr", nome: "QR de cadastro", curto: "Registro de cliente", texto: "O cliente aponta a câmera no QR e entra na sua base de contatos em segundos.", icone: ["M4 4h6v6H4z", "M14 4h6v6h-6z", "M4 14h6v6H4z", "M14 14h2v2h-2z", "M18 18h2v2h-2z"] },
+  { id: "fidelidade", nome: "Cartão fidelidade", curto: "O cliente volta mais", texto: "Cada visita vale um carimbo, e no fim do cartão vem o prêmio.", icone: ["M3 7h18v10H3z", "M7 12h.01M11 12h.01M15 12h.01"] },
 ];
+
+const VIDA_VEG = [
+  "03-queijoveg-mucarela-de-castanha-de-caju-300g",
+  "20-homus-tradicional-100g",
+  "29-gregoveg-tradicional-150g",
+  "16-requeveg-defumado-180g",
+  "31-iogveg-coco-170g",
+  "39-bebida-de-amendoas-700g",
+  "44-veg-protein-cookies-cream-250g",
+  "56-vida-coffee-cafe-240ml-sabor-original",
+].map((n) => `/clientes/vidaveg/${n}.jpg`);
 
 function Icone({ d, className = "" }: { d: string[]; className?: string }) {
   return (
@@ -122,11 +132,20 @@ export function SkillsOrbita() {
       <div className="order-1 mx-auto lg:order-2">
         <div className="relative flex h-[320px] w-[320px] items-center justify-center rounded-full ring-1 ring-black/15 sm:h-[420px] sm:w-[420px]">
           <div className="relative flex h-[280px] w-[142px] flex-col items-center rounded-[28px] bg-on-background p-1.5 shadow-[0_30px_60px_-30px_rgba(17,19,24,0.7)] sm:h-[360px] sm:w-[182px] sm:rounded-[34px]">
-            <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-[23px] bg-gradient-to-br from-[#C9BBFF] via-[#A9D3FF] to-[#A6EFD2] px-4 text-center sm:rounded-[28px]">
-              <OrbiOrb size={56} />
-              <div key={s.id} className="lp-fade mt-4">
-                <p className="text-[18px] leading-tight text-on-background">{s.nome}</p>
-                <p className="mt-1 text-[12px] leading-snug text-on-background/70">{s.curto}</p>
+            <div className="relative h-full w-full overflow-hidden rounded-[23px] bg-[#EEF1EA] sm:rounded-[28px]">
+              <div className="absolute inset-x-0 top-0 z-10 bg-[#EEF1EA] px-3 pb-2 pt-5 text-center">
+                <p className="text-[11px] uppercase tracking-[0.16em] text-on-background/70">Vida Veg</p>
+                <p className="mt-0.5 text-[9px] leading-tight text-on-background/55">Alimentos 100% vegetais</p>
+              </div>
+              <div className="lp-feed grid grid-cols-2 gap-1.5 px-2 pt-[52px]" aria-hidden>
+                {[...VIDA_VEG, ...VIDA_VEG].map((f, k) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img key={k} src={f} alt="" loading="lazy" className="aspect-[4/5] w-full rounded-[12px] object-cover" />
+                ))}
+              </div>
+              <div key={s.id} className="lp-fade absolute inset-x-2 bottom-2 z-10 rounded-full bg-surface-white px-3 py-2 text-center shadow-[0_10px_24px_-12px_rgba(17,19,24,0.5)]">
+                <p className="text-[11px] leading-tight text-on-background">{s.nome}</p>
+                <p className="text-[9px] leading-tight text-on-background/60">{s.curto}</p>
               </div>
             </div>
           </div>

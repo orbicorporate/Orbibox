@@ -1816,3 +1816,8 @@ html[data-embed] .embed-oculta { display: none !important; }
 .lp-marquee { animation: lpMarquee 40s linear infinite; }
 .lp-marquee-pausa:hover .lp-marquee { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .lp-zoom, .lp-marquee { animation: none; } }
+
+/* Feed do celular da Vida Veg: sobe devagar e recomeça sem salto. */
+@keyframes lpFeed { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+.lp-feed { animation: lpFeed 36s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .lp-feed { animation: none; } }

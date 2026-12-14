@@ -79,6 +79,78 @@ export function CardGift({ className = "" }: { className?: string }) {
   );
 }
 
+export function CardReserva({ className = "" }: { className?: string }) {
+  const dias: [string, number][] = [["D", 14], ["S", 15], ["T", 16], ["Q", 17], ["Q", 18], ["S", 19], ["S", 20]];
+  return (
+    <div className={`w-full rounded-[24px] bg-surface-white p-4 text-on-background ring-1 ring-black/[0.05] ${SOMBRA} ${className}`}>
+      <div className="flex items-center justify-between">
+        <p className="text-[12px] text-text-secondary">Reservar mesa</p>
+        <span className="rounded-full bg-surface-soft px-2.5 py-1 text-[11px]">2 pessoas</span>
+      </div>
+      <div className="mt-3 grid grid-cols-7 gap-1 text-center" aria-hidden>
+        {dias.map(([l, n]) => (
+          <div key={n} className={`rounded-[12px] py-1.5 ${n === 18 ? "bg-on-background text-white" : "bg-surface-soft"}`}>
+            <p className={`text-[9.5px] ${n === 18 ? "text-white/70" : "text-text-tertiary"}`}>{l}</p>
+            <p className="text-[13px]">{n}</p>
+          </div>
+        ))}
+      </div>
+      <div className="mt-3 flex gap-2" aria-hidden>
+        {["19:00", "19:30", "20:00"].map((h) => <span key={h} className={`flex-1 rounded-full py-2 text-center text-[12px] ${h === "19:30" ? "ring-1 ring-on-background" : "bg-surface-soft text-text-secondary"}`}>{h}</span>)}
+      </div>
+      <div className="mt-3 rounded-full bg-on-background py-2.5 text-center text-[12.5px] text-white">Confirmar reserva</div>
+    </div>
+  );
+}
+
+export function CardRota({ className = "" }: { className?: string }) {
+  return (
+    <div className={`w-full rounded-[24px] bg-surface-white p-3 text-on-background ring-1 ring-black/[0.05] ${SOMBRA} ${className}`}>
+      <div className="relative h-24 overflow-hidden rounded-[16px] bg-surface-soft" aria-hidden>
+        <svg viewBox="0 0 200 96" className="absolute inset-0 h-full w-full" fill="none">
+          <path d="M-5 70 C40 70 50 30 95 36 S150 70 205 24" stroke="#FFFFFF" strokeWidth="9" strokeLinecap="round" />
+          <path d="M-5 70 C40 70 50 30 95 36 S150 70 205 24" stroke="#1C7ED6" strokeWidth="3" strokeLinecap="round" />
+          <circle cx="14" cy="70" r="5" fill="#111318" />
+        </svg>
+        <span className="absolute right-6 top-3 flex h-7 w-7 items-center justify-center rounded-full bg-[#E5383B] text-[12px] text-white">●</span>
+      </div>
+      <div className="flex items-center justify-between px-1 pt-3">
+        <p className="text-[13px]">Como chegar</p>
+        <span className="text-[11px] text-text-tertiary">8 min de carro</span>
+      </div>
+      <div className="mt-2.5 grid grid-cols-2 gap-2 text-center text-[12px]" aria-hidden>
+        <span className="rounded-full bg-[#33CCFF]/25 py-2.5">Waze</span>
+        <span className="rounded-full bg-on-background py-2.5 text-white">Google Maps</span>
+      </div>
+    </div>
+  );
+}
+
+const QR_BITS = "10110100110101011001101101001011010011101001011011010010110101001101";
+export function CardQR({ className = "" }: { className?: string }) {
+  const n = 11;
+  const dentroFinder = (x: number, y: number) => (x < 4 && y < 4) || (x > n - 5 && y < 4) || (x < 4 && y > n - 5);
+  const celulas: [number, number][] = [];
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!dentroFinder(x, y) && QR_BITS[(y * n + x) % QR_BITS.length] === "1") celulas.push([x, y]);
+  const finder = (x: number, y: number) => (
+    <g key={`${x}-${y}`}>
+      <rect x={x} y={y} width="3.6" height="3.6" rx="0.7" fill="#111318" />
+      <rect x={x + 0.7} y={y + 0.7} width="2.2" height="2.2" rx="0.4" fill="#FFFFFF" />
+      <rect x={x + 1.2} y={y + 1.2} width="1.2" height="1.2" rx="0.3" fill="#111318" />
+    </g>
+  );
+  return (
+    <div className={`w-full rounded-[24px] bg-surface-white p-4 text-center text-on-background ring-1 ring-black/[0.05] ${SOMBRA} ${className}`}>
+      <p className="text-[12px] text-text-secondary">Cadastro de cliente</p>
+      <svg viewBox={`-0.5 -0.5 ${n + 1} ${n + 1}`} className="mx-auto mt-3 w-[62%]" aria-hidden>
+        {celulas.map(([x, y]) => <rect key={`${x}-${y}`} x={x} y={y} width="0.88" height="0.88" rx="0.2" fill="#111318" />)}
+        {finder(0, 0)}{finder(n - 3.6, 0)}{finder(0, n - 3.6)}
+      </svg>
+      <p className="mt-3 text-[12px] text-text-secondary">Aponte a câmera e entre na lista</p>
+    </div>
+  );
+}
+
 export function CardChat({ className = "" }: { className?: string }) {
   return (
     <div className={`w-full rounded-[24px] bg-surface-white p-3 text-on-background ring-1 ring-black/[0.05] ${SOMBRA} ${className}`}>
@@ -156,39 +228,29 @@ export function CardApp({ className = "" }: { className?: string }) {
   );
 }
 
-/** Cena de cada função dentro do arco colorido das abas. */
+/** Cena de cada função dentro do arco das abas. */
 export function CenaDaFuncao({ id }: { id: string }) {
   switch (id) {
-    case "vitrine":
+    case "catalogo":
       return (
         <>
           <Flutua className="left-[7%] top-[9%] w-[56%]" giro={-4}><CardProduto foto={FOTO.moqueca} nome="Moqueca de peixe" detalhe="Com batata corada" preco="R$ 32,90" /></Flutua>
           <Flutua className="bottom-[12%] right-[2%] w-[52%]" giro={3} atraso={1.2}><CardProduto foto={FOTO.batata} nome="Batata gratinada" detalhe="Porção de 500 g" preco="R$ 28,00" /></Flutua>
         </>
       );
-    case "orbi":
-      return <Flutua className="left-[9%] top-[14%] w-[82%]" atraso={0.4}><CardChat /></Flutua>;
-    case "voucher":
+    case "reservas":
+      return <Flutua className="left-[9%] top-[16%] w-[82%]" giro={-2} atraso={0.3}><CardReserva /></Flutua>;
+    case "rota":
+      return <Flutua className="left-[10%] top-[16%] w-[80%]" giro={2} atraso={0.3}><CardRota /></Flutua>;
+    case "gift":
       return (
         <>
-          <Flutua className="left-[10%] top-[10%] w-[72%]" giro={-2}><CardVoucher /></Flutua>
-          <Flutua className="bottom-[9%] right-[8%] w-[46%]" giro={5} atraso={1.1}><CardGift /></Flutua>
+          <Flutua className="left-[12%] top-[14%] w-[76%]" giro={-4}><CardGift /></Flutua>
+          <Flutua className="bottom-[12%] right-[8%]" giro={3} atraso={1.2}><span className="flex items-center gap-2 rounded-full bg-surface-white px-3.5 py-2 text-[12px] text-on-background shadow-[0_14px_30px_-14px_rgba(17,19,24,0.45)]"><i className="h-2 w-2 rounded-full bg-[#2FBF8F]" />Presente enviado</span></Flutua>
         </>
       );
-    case "numeros":
-      return (
-        <>
-          <Flutua className="left-[10%] top-[14%] w-[78%]" atraso={0.3}><CardNumeros /></Flutua>
-          <Flutua className="bottom-[8%] left-[6%]" giro={-3} atraso={1.4}><span className="flex items-center gap-2 rounded-full bg-surface-white px-3.5 py-2 text-[12px] text-on-background shadow-[0_14px_30px_-14px_rgba(17,19,24,0.45)]"><i className="h-2 w-2 rounded-full bg-[#2FBF8F]" />Voucher pego agora</span></Flutua>
-        </>
-      );
-    case "app":
-      return (
-        <>
-          <Flutua className="left-[22%] top-[18%] w-[56%]" atraso={0.2}><CardApp /></Flutua>
-          <Flutua className="bottom-[10%] right-[6%]" giro={4} atraso={1.2}><span className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-[17px] bg-gradient-to-br from-[#C9BBFF] via-[#A9D3FF] to-[#A6EFD2] shadow-[0_14px_30px_-14px_rgba(17,19,24,0.5)]"><OrbiOrb size={38} /></span></Flutua>
-        </>
-      );
+    case "qr":
+      return <Flutua className="left-[19%] top-[12%] w-[62%]" giro={2} atraso={0.3}><CardQR /></Flutua>;
     default:
       return (
         <>
