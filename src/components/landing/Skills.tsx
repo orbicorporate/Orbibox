@@ -45,8 +45,8 @@ export function SkillsAbas() {
   const pausar = useAutoplay(SKILLS.length, () => setI((x) => (x + 1) % SKILLS.length), 6000);
   return (
     <div className="grid gap-4 lg:grid-cols-[0.9fr_1.1fr]" {...pausar}>
-      <div className="relative overflow-hidden rounded-[32px] p-4 text-white sm:p-6" style={{ background: "linear-gradient(165deg,#B7C4CE 0%,#D7DEE3 100%)" }}>
-        <div key={s.id} className="lp-fade relative mx-auto block aspect-[4/5] w-full max-w-[420px] rounded-[999px] bg-white/10 ring-1 ring-white/70 sm:aspect-[5/6]">
+      <div className="relative p-4 sm:p-6">
+        <div key={s.id} className="lp-fade relative mx-auto block aspect-[4/5] w-full max-w-[420px] rounded-[999px] ring-1 ring-black/[0.1] sm:aspect-[5/6]">
           <CenaDaFuncao id={s.id} />
         </div>
         <p className="mt-4 text-center text-[13px] text-on-background/60">orbibox.app/suamarca</p>
