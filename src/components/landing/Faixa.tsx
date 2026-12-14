@@ -18,8 +18,14 @@ export function Faixa() {
           <span className="absolute left-3 top-3 rounded-full bg-white/80 px-3 py-1.5 text-[11px] text-on-background backdrop-blur-md">Vitrine</span>
         </figure>
 
-        <div className="flex h-[250px] w-[240px] shrink-0 snap-start items-center justify-center overflow-hidden rounded-[28px] bg-[#DCD6FF] p-5">
-          <CardVoucher />
+        <div className="flex h-[250px] w-[240px] shrink-0 snap-start items-center justify-center p-1">
+          <div className="relative w-full">
+            <CardVoucher />
+            <span className="absolute -right-1.5 -top-1.5 flex h-4 w-4" aria-hidden>
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#E5383B] opacity-70 motion-reduce:animate-none" />
+              <span className="relative inline-flex h-4 w-4 rounded-full bg-[#E5383B] ring-2 ring-[#EFEFEE]" />
+            </span>
+          </div>
         </div>
 
         <figure className={`${foto} h-[300px] w-[230px]`}>
