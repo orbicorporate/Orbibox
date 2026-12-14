@@ -5,7 +5,7 @@ const NUMEROS = [
   { valor: "6.460", rotulo: "visitas na página" },
   { valor: "9.201", rotulo: "cliques no total" },
   { valor: "675", rotulo: "toques em Reservar" },
-  { valor: "261", rotulo: "reservas enviadas" },
+  { valor: "419", rotulo: "conversas com a Orbi" },
 ];
 
 const RANKING = [
