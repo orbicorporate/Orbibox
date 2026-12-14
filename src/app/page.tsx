@@ -201,7 +201,7 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
       {/* Como divulgar */}
       <section aria-label="Como divulgar" className="relative mx-auto max-w-6xl px-5 pb-24">
         <Reveal>
-          <h2 className="mt-4 max-w-3xl font-[family-name:var(--font-manrope)] text-[32px] font-normal leading-[1.05] tracking-[-0.035em] sm:text-[52px]">Divulgue que a sua marca agora tem inteligência artificial própria.</h2>
+          <h2 className="mt-4 max-w-3xl font-[family-name:var(--font-manrope)] text-[32px] font-normal leading-[1.05] tracking-[-0.035em] sm:text-[52px]">Divulgue que a sua marca agora tem <span className="font-semibold text-[#E5252A]">inteligência artificial própria</span>.</h2>
           <p className="mt-3 max-w-[520px] text-[16px] text-text-secondary">Um link só, cinco lugares para compartilhar.</p>
         </Reveal>
         <Reveal delay={100} className="mt-8"><Divulgar /></Reveal>
