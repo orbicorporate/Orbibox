@@ -33,10 +33,11 @@ export function SkillsAbas() {
   const ir = (n: number) => setI((n + SKILLS.length) % SKILLS.length);
   return (
     <div className="grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">
-      <div className="relative overflow-hidden rounded-[32px] p-4 text-white transition-[background] duration-500 motion-reduce:transition-none sm:p-6" style={{ background: cartao.fundo }}>
-        <div key={s.id} className="lp-fade relative mx-auto block aspect-[4/5] w-full max-w-[420px] rounded-[999px] bg-white/10 ring-1 ring-white/40 backdrop-blur-sm sm:aspect-[5/6]">
+      <div className="relative overflow-hidden rounded-[32px] p-4 text-white sm:p-6" style={{ background: "linear-gradient(165deg,#B7C4CE 0%,#D7DEE3 100%)" }}>
+        <div key={s.id} className="lp-fade relative mx-auto block aspect-[4/5] w-full max-w-[420px] rounded-[999px] bg-white/10 ring-1 ring-white/70 sm:aspect-[5/6]">
           <CenaDaFuncao id={s.id} />
         </div>
+        <p className="mt-4 text-center text-[13px] text-on-background/60">orbibox.app/suamarca</p>
       </div>
 
       <div className="flex flex-col justify-between gap-8 rounded-[32px] bg-surface-white p-5 ring-1 ring-black/[0.05] sm:p-8">

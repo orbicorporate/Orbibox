@@ -1,0 +1,48 @@
+"use client";
+
+import { useRef } from "react";
+import { CardVoucher } from "./Cenas";
+
+/** Faixa de cartões de formatos diferentes, com setas, como nas referências. */
+export function Faixa() {
+  const ref = useRef<HTMLDivElement>(null);
+  const rolar = (d: number) => ref.current?.scrollBy({ left: d * 280, behavior: "smooth" });
+  const foto = "relative shrink-0 snap-start overflow-hidden rounded-[28px] bg-surface-soft";
+  return (
+    <div>
+      <div ref={ref} className="-mx-5 flex snap-x items-end gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:justify-center lg:overflow-visible lg:px-0">
+        <figure className={`${foto} h-[290px] w-[210px]`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/clientes/papinhas/moqueca-de-peixe-com-batata-corada.jpg" alt="" loading="lazy" className="h-full w-full object-cover" />
+          <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-4 pt-14 text-[17px] leading-tight text-white">Vitrine com foto, preço e página própria.</figcaption>
+          <span className="absolute left-3 top-3 rounded-full bg-white/80 px-3 py-1.5 text-[11px] text-on-background backdrop-blur-md">Vitrine</span>
+        </figure>
+
+        <div className="flex h-[250px] w-[240px] shrink-0 snap-start items-center justify-center overflow-hidden rounded-[28px] bg-[#DCD6FF] p-5">
+          <CardVoucher />
+        </div>
+
+        <figure className={`${foto} h-[300px] w-[230px]`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/clientes/bernamoema/acompanhamentos/batata-gratinada-500g.jpg" alt="" loading="lazy" className="h-full w-full object-cover" />
+          <span className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-white text-[14px]" aria-hidden>↗</span>
+        </figure>
+
+        <div className="flex h-[200px] w-[250px] shrink-0 snap-start flex-col justify-between rounded-[28px] bg-[#A9BDB5] p-5 text-on-background">
+          <span className="w-fit rounded-full bg-white/60 px-3 py-1.5 text-[11px]">Vouchers</span>
+          <p className="text-[18px] leading-snug">Traga o cliente de volta hoje, com uma oferta de quantidade limitada.</p>
+        </div>
+
+        <figure className={`${foto} h-[320px] w-[200px] bg-on-background`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/clientes/papinhas/almondegas-com-couve.jpg" alt="" loading="lazy" className="h-full w-full object-cover" />
+          <span className="absolute inset-x-3 bottom-3 rounded-full bg-white px-3 py-2 text-center text-[12px] text-on-background">orbibox.app/papinhas</span>
+        </figure>
+      </div>
+      <div className="mt-6 flex justify-center gap-2 lg:hidden">
+        <button onClick={() => rolar(-1)} aria-label="Anterior" className="flex h-11 w-11 items-center justify-center rounded-full bg-surface-white text-on-background active:scale-95">←</button>
+        <button onClick={() => rolar(1)} aria-label="Próximo" className="flex h-11 w-11 items-center justify-center rounded-full bg-on-background text-white active:scale-95">→</button>
+      </div>
+    </div>
+  );
+}
