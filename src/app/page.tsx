@@ -307,7 +307,7 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
       <section className="relative mx-auto max-w-6xl px-5 pb-20 pt-4">
         <Reveal>
           <h2 className="mx-auto max-w-3xl text-center font-[family-name:var(--font-manrope)] text-[40px] font-normal leading-[1.05] tracking-[-0.04em] sm:text-[72px]">
-            Pronto para ter o seu <span className="mx-0.5 inline-flex h-[1.05em] w-[1.9em] translate-y-[0.14em] items-center justify-center overflow-hidden rounded-full bg-white align-baseline ring-1 ring-black/[0.05]">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/clientes/papinhas/moqueca-de-peixe-com-batata-corada.jpg" alt="" className="h-full w-full object-cover" /></span> Orbibox?
+            Pronto para ter o seu <span className="mx-0.5 inline-flex h-[1.05em] w-[1.9em] translate-y-[0.14em] items-center justify-center overflow-hidden rounded-full bg-white align-baseline ring-1 ring-black/[0.05]">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/b2cf5a8d-fac5-4bb2-a9d0-d1443078aa0b/1791454557676-rk8pst.jpg" alt="" className="h-full w-full object-cover" /></span> Orbibox?
           </h2>
           <div className="mx-auto mt-10 flex max-w-[460px] items-center justify-between border-b border-on-background/50 pb-3">
             <Link href={cadastro} className="text-[16px] text-on-background">Criar meu Orbibox grátis</Link>
