@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { PhoneDemo } from "@/components/landing/PhoneDemo";
 import { Mural } from "@/components/landing/Mural";
 import { CaseJardineira } from "@/components/landing/CaseJardineira";
+import { Divulgar } from "@/components/landing/Divulgar";
 import { OrbiChatDemo } from "@/components/landing/OrbiChatDemo";
 import { Faixa } from "@/components/landing/Faixa";
 import { FlutuantesHero } from "@/components/landing/Cenas";
@@ -117,8 +118,8 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
       <section className="relative mx-auto max-w-6xl px-5 pb-10 pt-24">
         <Reveal>
           <span className="block text-[14px] text-text-secondary">sobre<sup className="ml-0.5 text-[9px]">[1]</sup></span>
-          <h2 className="mx-auto mt-8 max-w-3xl text-center font-[family-name:var(--font-manrope)] text-[40px] font-normal leading-[1.05] tracking-[-0.04em] sm:text-[72px]">
-            Não improvise <span className="mx-0.5 inline-flex h-[1.05em] w-[1.5em] translate-y-[0.14em] items-center justify-center rounded-full bg-white align-baseline ring-1 ring-black/[0.05]"><span className="orbi-gradient h-[0.62em] w-[0.62em] rounded-full" aria-hidden /></span> a sua marca!
+          <h2 className="mx-auto mt-8 max-w-4xl text-center font-[family-name:var(--font-manrope)] text-[34px] font-normal leading-[1.08] tracking-[-0.04em] sm:text-[60px]">
+            Venda mais e fidelize com um <span className="whitespace-nowrap"><span className="mx-0.5 inline-flex h-[1.05em] w-[1.5em] translate-y-[0.14em] items-center justify-center rounded-full bg-white align-baseline ring-1 ring-black/[0.05]"><span className="orbi-gradient h-[0.62em] w-[0.62em] rounded-full" aria-hidden /></span> catálogo</span> inteligente, bonito e organizado.
           </h2>
           <p className="mx-auto mt-6 max-w-[420px] text-center text-[16px] leading-relaxed text-text-secondary">
             Seus clientes encontram, perguntam e voltam. Vitrine, atendimento e ofertas em um link só.
@@ -206,6 +207,16 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
           </h2>
         </Reveal>
         <Reveal delay={100} className="mt-12"><SkillsOrbita /></Reveal>
+      </section>
+
+      {/* Como divulgar */}
+      <section aria-label="Como divulgar" className="relative mx-auto max-w-6xl px-5 pb-24">
+        <Reveal>
+          <span className="text-[14px] text-text-secondary">divulgação</span>
+          <h2 className="mt-4 max-w-3xl font-[family-name:var(--font-manrope)] text-[32px] font-normal leading-[1.05] tracking-[-0.035em] sm:text-[52px]">Divulgue que a sua marca agora tem inteligência artificial própria.</h2>
+          <p className="mt-3 max-w-[520px] text-[16px] text-text-secondary">Um link só, quatro lugares para compartilhar.</p>
+        </Reveal>
+        <Reveal delay={100} className="mt-8"><Divulgar /></Reveal>
       </section>
 
       {/* Como começa */}
