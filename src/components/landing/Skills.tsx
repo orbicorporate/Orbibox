@@ -8,10 +8,14 @@ type Skill = { id: string; nome: string; curto: string; texto: string; icone: st
 /** As funções do Orbibox, na mesma ordem em todas as seções. */
 export const SKILLS: Skill[] = [
   { id: "catalogo", nome: "Catálogo", curto: "Bonito em qualquer celular", texto: "Seus produtos com foto, preço e página própria. Um catálogo bonito e fácil de atualizar.", icone: ["M4 4h7v7H4z", "M13 4h7v7h-7z", "M4 13h7v7H4z", "M13 13h7v7h-7z"] },
+  { id: "orbi", nome: "Orbi", curto: "Atende por você", texto: "Responde dúvidas na hora, a qualquer hora, e guarda o contato de quem se interessou.", icone: ["M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z", "M8.5 12h.01M12 12h.01M15.5 12h.01"] },
   { id: "reservas", nome: "Reservas", curto: "Calendário de reservas", texto: "Seu cliente escolhe dia e horário e reserva sozinho. Você vê tudo em um calendário.", icone: ["M5 5h14v15H5z", "M5 10h14", "M9 3v4", "M15 3v4"] },
+  { id: "voucher", nome: "Vouchers", curto: "Ofertas com limite", texto: "Crie ofertas com quantidade limitada. Seu cliente ganha um motivo para vir hoje.", icone: ["M3 9a2 2 0 0 0 0 6v3h18v-3a2 2 0 0 0 0-6V6H3Z", "M14 6v12"] },
   { id: "rota", nome: "Rota rápida", curto: "Waze e Google Maps", texto: "Um toque e o cliente abre o caminho até você, no Waze ou no Google Maps.", icone: ["M12 21s-6-5.2-6-10a6 6 0 0 1 12 0c0 4.8-6 10-6 10Z", "M12 11.5h.01"] },
   { id: "gift", nome: "Gift card", curto: "Da sua marca", texto: "Venda vales-presente com o nome da sua marca. Quem ganha usa na hora.", icone: ["M4 9h16v4H4z", "M5 13h14v7H5z", "M12 9v11"] },
+  { id: "numeros", nome: "Números", curto: "O que dá resultado", texto: "Veja quem visitou, clicou e pegou voucher. A Orbi sugere o que fazer a seguir.", icone: ["M5 20V11", "M12 20V5", "M19 20v-7"] },
   { id: "qr", nome: "QR de cadastro", curto: "Registro de cliente", texto: "O cliente aponta a câmera no QR e entra na sua base de contatos em segundos.", icone: ["M4 4h6v6H4z", "M14 4h6v6h-6z", "M4 14h6v6H4z", "M14 14h2v2h-2z", "M18 18h2v2h-2z"] },
+  { id: "app", nome: "App", curto: "No celular do cliente", texto: "Seu ícone na tela inicial, abrindo em tela cheia. Sem precisar baixar nada.", icone: ["M8 3h8a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 16 21H8a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 8 3Z", "M11 18h2"] },
   { id: "fidelidade", nome: "Cartão fidelidade", curto: "O cliente volta mais", texto: "Cada visita vale um carimbo, e no fim do cartão vem o prêmio.", icone: ["M3 7h18v10H3z", "M7 12h.01M11 12h.01M15 12h.01"] },
 ];
 
@@ -102,8 +106,9 @@ export function SkillsAbas() {
 export function SkillsOrbita() {
   const [i, setI] = useState(0);
   const s = SKILLS[i];
-  const esq = SKILLS.slice(0, 3);
-  const dir = SKILLS.slice(3);
+  const meio = Math.ceil(SKILLS.length / 2);
+  const esq = SKILLS.slice(0, meio);
+  const dir = SKILLS.slice(meio);
   const pausar = useAutoplay(SKILLS.length, () => setI((x) => (x + 1) % SKILLS.length), 3500);
   const Item = ({ k, lado }: { k: Skill; lado: "e" | "d" }) => {
     const n = SKILLS.indexOf(k);

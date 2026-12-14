@@ -6,9 +6,8 @@ import { OrbiOrb } from "@/components/orbi/OrbiOrb";
  * Sempre sólidos (não translúcidos), sem negrito, cantos bem arredondados.
  */
 const FOTO = {
-  moqueca: "/clientes/papinhas/moqueca-de-peixe-com-batata-corada.jpg",
-  almondegas: "/clientes/papinhas/almondegas-com-couve.jpg",
-  massa: "/clientes/papinhas/macarrao-a-bolonhesa.jpg",
+  homus: "/clientes/vidaveg/20-homus-tradicional-100g.jpg",
+  queijo: "/clientes/vidaveg/03-queijoveg-mucarela-de-castanha-de-caju-300g.jpg",
   batata: "/clientes/bernamoema/acompanhamentos/batata-gratinada-500g.jpg",
   rosti: "/clientes/bernamoema/acompanhamentos/rosti-com-bacon-400g.jpg",
   agua: "/clientes/dias-davila/500ml-sem-gas.webp",
@@ -50,7 +49,7 @@ export function CardVoucher({ className = "" }: { className?: string }) {
   return (
     <div className={`relative w-full overflow-hidden rounded-[22px] bg-surface-white text-on-background ring-1 ring-black/[0.05] ${SOMBRA} ${className}`}>
       <div className="relative flex items-center gap-3 p-3">
-        <Img src={FOTO.massa} className="h-14 w-14 shrink-0 rounded-[14px]" />
+        <Img src={FOTO.brigadeiro} className="h-14 w-14 shrink-0 rounded-[14px]" />
         <div className="min-w-0">
           <p className="text-[10.5px] uppercase tracking-[0.14em] text-text-tertiary">Voucher</p>
           <p className="truncate text-[15px] leading-tight">15% no primeiro pedido</p>
@@ -162,11 +161,11 @@ export function CardChat({ className = "" }: { className?: string }) {
         </div>
       </div>
       <div className="space-y-2">
-        <p className="ml-auto w-fit max-w-[80%] rounded-[16px] rounded-br-[6px] bg-on-background px-3 py-2 text-[12px] leading-snug text-white">Tem opção para criança?</p>
-        <p className="w-fit max-w-[88%] rounded-[16px] rounded-bl-[6px] bg-surface-soft px-3 py-2 text-[12px] leading-snug">Tem sim! As almôndegas com couve são das mais pedidas. Quer ver?</p>
+        <p className="ml-auto w-fit max-w-[80%] rounded-[16px] rounded-br-[6px] bg-on-background px-3 py-2 text-[12px] leading-snug text-white">Tem opção vegana?</p>
+        <p className="w-fit max-w-[88%] rounded-[16px] rounded-bl-[6px] bg-surface-soft px-3 py-2 text-[12px] leading-snug">Tem sim! O queijoveg de castanha é dos mais pedidos. Quer ver?</p>
         <div className="flex items-center gap-2 rounded-[16px] bg-surface-soft p-1.5">
-          <Img src={FOTO.almondegas} className="h-11 w-11 rounded-[12px]" />
-          <div className="min-w-0 leading-tight"><p className="truncate text-[12px]">Almôndegas com couve</p><p className="text-[11px] text-text-tertiary">R$ 24,90</p></div>
+          <Img src={FOTO.queijo} className="h-11 w-11 rounded-[12px]" />
+          <div className="min-w-0 leading-tight"><p className="truncate text-[12px]">Queijoveg muçarela</p><p className="text-[11px] text-text-tertiary">R$ 39,90</p></div>
         </div>
       </div>
     </div>
@@ -234,8 +233,31 @@ export function CenaDaFuncao({ id }: { id: string }) {
     case "catalogo":
       return (
         <>
-          <Flutua className="left-[7%] top-[9%] w-[56%]" giro={-4}><CardProduto foto={FOTO.moqueca} nome="Moqueca de peixe" detalhe="Com batata corada" preco="R$ 32,90" /></Flutua>
+          <Flutua className="left-[7%] top-[9%] w-[56%]" giro={-4}><CardProduto foto={FOTO.homus} nome="Homus tradicional" detalhe="Pote de 100 g" preco="R$ 18,90" /></Flutua>
           <Flutua className="bottom-[12%] right-[2%] w-[52%]" giro={3} atraso={1.2}><CardProduto foto={FOTO.batata} nome="Batata gratinada" detalhe="Porção de 500 g" preco="R$ 28,00" /></Flutua>
+        </>
+      );
+    case "orbi":
+      return <Flutua className="left-[9%] top-[14%] w-[82%]" atraso={0.4}><CardChat /></Flutua>;
+    case "voucher":
+      return (
+        <>
+          <Flutua className="left-[10%] top-[10%] w-[72%]" giro={-2}><CardVoucher /></Flutua>
+          <Flutua className="bottom-[9%] right-[8%] w-[46%]" giro={5} atraso={1.1}><CardGift /></Flutua>
+        </>
+      );
+    case "numeros":
+      return (
+        <>
+          <Flutua className="left-[10%] top-[14%] w-[78%]" atraso={0.3}><CardNumeros /></Flutua>
+          <Flutua className="bottom-[8%] left-[6%]" giro={-3} atraso={1.4}><span className="flex items-center gap-2 rounded-full bg-surface-white px-3.5 py-2 text-[12px] text-on-background shadow-[0_14px_30px_-14px_rgba(17,19,24,0.45)]"><i className="h-2 w-2 rounded-full bg-[#2FBF8F]" />Voucher pego agora</span></Flutua>
+        </>
+      );
+    case "app":
+      return (
+        <>
+          <Flutua className="left-[22%] top-[18%] w-[56%]" atraso={0.2}><CardApp /></Flutua>
+          <Flutua className="bottom-[10%] right-[6%]" giro={4} atraso={1.2}><span className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-[17px] bg-gradient-to-br from-[#C9BBFF] via-[#A9D3FF] to-[#A6EFD2] shadow-[0_14px_30px_-14px_rgba(17,19,24,0.5)]"><OrbiOrb size={38} /></span></Flutua>
         </>
       );
     case "reservas":
