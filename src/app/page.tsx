@@ -4,6 +4,7 @@ import Image from "next/image";
 import { redirect } from "next/navigation";
 import { PhoneDemo } from "@/components/landing/PhoneDemo";
 import { Mural } from "@/components/landing/Mural";
+import { CaseJardineira } from "@/components/landing/CaseJardineira";
 import { OrbiChatDemo } from "@/components/landing/OrbiChatDemo";
 import { Faixa } from "@/components/landing/Faixa";
 import { FlutuantesHero } from "@/components/landing/Cenas";
@@ -175,6 +176,16 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
             </div>
           </div>
         </Reveal>
+      </section>
+
+      {/* Case: números reais da Jardineira */}
+      <section aria-label="Case Jardineira Grill" className="relative mx-auto max-w-6xl px-5 pb-24">
+        <Reveal>
+          <span className="text-[14px] text-text-secondary">case</span>
+          <h2 className="mt-4 max-w-3xl font-[family-name:var(--font-manrope)] text-[32px] font-normal leading-[1.05] tracking-[-0.035em] sm:text-[52px]">Jardineira Grill em 10 semanas.</h2>
+          <p className="mt-3 max-w-[520px] text-[16px] text-text-secondary">Números reais do Orbibox deles, de 6 de outubro a 14 de dezembro de 2026.</p>
+        </Reveal>
+        <Reveal delay={100} className="mt-8"><CaseJardineira /></Reveal>
       </section>
 
       {/* Funções em abas */}
