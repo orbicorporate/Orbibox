@@ -97,7 +97,7 @@ function CartaoBase({
     const miolo = (
       <>
         {photo ? (
-        <div className="relative" style={{ ...(fotoInteira ? {} : { aspectRatio: RATIOS[ratio].value }), ...(colorido ? { backgroundImage: c.degrade ?? `linear-gradient(180deg, color-mix(in srgb, ${c.bg} 45%, white) 0%, ${c.bg} 100%)` } : {}) }}>
+        <div className={`relative ${item.title_placement !== "sobre" ? "m-2 overflow-hidden rounded-[18px]" : ""}`} style={{ ...(fotoInteira ? {} : { aspectRatio: RATIOS[ratio].value }), ...(colorido ? { backgroundImage: c.degrade ?? `linear-gradient(180deg, color-mix(in srgb, ${c.bg} 45%, white) 0%, ${c.bg} 100%)` } : {}) }}>
           {photo && (
             <>
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -119,7 +119,7 @@ function CartaoBase({
                   }
                 }}
               />
-              {!colorido && <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />}
+              {!colorido && item.title_placement === "sobre" && <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />}
               {item.title_placement === "sobre" && (
                 <div className={`pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-5 pt-12 ${curtir ? "pr-16" : ""}`}>
                   <p className="font-[family-name:var(--font-manrope)] font-semibold leading-[1.05] text-white" style={{ fontSize: titleFontSize(item.title, size) }}>
@@ -172,16 +172,21 @@ function CartaoBase({
           </div>
         )}
         {photo && item.title_placement !== "sobre" && (
-          <div className={`flex items-center justify-between gap-3 p-4 ${curtir ? "pr-16" : ""}`}>
-            <div className="min-w-0 flex-1">
-              <p className="truncate font-[family-name:var(--font-manrope)] text-[17px] font-medium leading-tight" style={fc ? { color: fc.fg } : undefined}>{item.title}</p>
-              {item.description?.trim() && (
-                <p className={`mt-0.5 line-clamp-1 text-[13px] leading-snug ${fc ? "" : "text-text-tertiary"}`} style={fc ? { color: fc.fg, opacity: 0.7 } : undefined}>{resumoCard(item.description)}</p>
-              )}
-              {priceLabel && (
-                <p className={`mt-0.5 font-[family-name:var(--font-manrope)] text-[15px] font-medium ${fc ? "" : "text-text-secondary"}`} style={fc ? { color: fc.fg, opacity: 0.85 } : undefined}>{priceLabel}</p>
-              )}
-            </div>
+          <div className={`px-4 pb-4 pt-2 ${curtir ? "pr-16" : ""}`}>
+            <p className="truncate font-[family-name:var(--font-manrope)] text-[17px] font-medium leading-tight" style={fc ? { color: fc.fg } : undefined}>{item.title}</p>
+            {item.description?.trim() && (
+              <p className={`mt-0.5 line-clamp-1 text-[13px] leading-snug ${fc ? "" : "text-text-tertiary"}`} style={fc ? { color: fc.fg, opacity: 0.7 } : undefined}>{resumoCard(item.description)}</p>
+            )}
+            {(priceLabel || (destino && !curtir)) && (
+              <div className="mt-3 flex items-center justify-between gap-3">
+                {priceLabel ? (
+                  <p className={`min-w-0 truncate font-[family-name:var(--font-manrope)] text-[15px] font-medium ${fc ? "" : "text-text-secondary"}`} style={fc ? { color: fc.fg, opacity: 0.85 } : undefined}>{priceLabel}</p>
+                ) : <span />}
+                {destino && !curtir && (
+                  <span className="shrink-0 rounded-full bg-on-background px-4 py-2 text-[13px] text-white" aria-hidden>{isExterno ? "Abrir" : "Ver item"}</span>
+                )}
+              </div>
+            )}
           </div>
         )}
       </>
