@@ -169,9 +169,6 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
           </p>
           <div className="mt-8 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
             <p className="max-w-[460px] text-[17px] leading-[2.2] text-text-secondary">Sua marca <span className="rounded-full px-2.5 py-0.5 text-on-background ring-1 ring-on-background/50 [box-decoration-break:clone]">recebendo bem</span>, <span className="rounded-full px-2.5 py-0.5 text-on-background ring-1 ring-on-background/50 [box-decoration-break:clone]">respondendo na hora</span> e <span className="rounded-full px-2.5 py-0.5 text-on-background ring-1 ring-on-background/50 [box-decoration-break:clone]">trazendo os clientes de volta</span>.</p>
-            <div className="flex gap-3">
-              {["Vitrine", "Orbi", "Vouchers"].map((t) => <span key={t} className="rounded-full bg-white px-4 py-2 text-[13px] ring-1 ring-black/[0.05]">{t}</span>)}
-            </div>
           </div>
         </Reveal>
       </section>
