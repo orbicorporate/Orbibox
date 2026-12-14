@@ -25,8 +25,17 @@ const openSans = Open_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
-  title: "Orbibox, Catálogo inteligente",
-  description: "Sua marca com catálogo inteligente",
+  title: "Orbibox: catálogo inteligente para a sua marca",
+  description: "Venda mais e fidelize com um catálogo inteligente, bonito e organizado.",
+  openGraph: {
+    title: "Orbibox: catálogo inteligente para a sua marca",
+    description: "Venda mais e fidelize com um catálogo inteligente, bonito e organizado.",
+    url: APP_URL,
+    siteName: "Orbibox",
+    locale: "pt_BR",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image" },
   manifest: "/manifest.json",
   icons: {
     icon: [
