@@ -51,7 +51,7 @@ export function PhoneDemo() {
   const [pausado, setPausado] = useState(false);
   useEffect(() => {
     if (pausado) return;
-    const t = window.setInterval(() => setI((v) => (v + 1) % MARCAS_LANDING.length), 4800);
+    const t = window.setInterval(() => setI((v) => (v + 1) % MARCAS_LANDING.length), 12000);
     return () => window.clearInterval(t);
   }, [pausado]);
 
@@ -72,7 +72,7 @@ export function PhoneDemo() {
     const t = [
       window.setTimeout(() => deslizar(l, "left", l.scrollWidth, 1700, anim), 900),
       window.setTimeout(() => deslizar(l, "left", 0, 1500, anim), 3000),
-      window.setTimeout(() => deslizar(p, "top", p.scrollHeight, 6500, anim), 4200),
+      window.setTimeout(() => deslizar(p, "top", p.scrollHeight, 7000, anim), 3800),
     ];
     return () => { t.forEach(window.clearTimeout); anim.forEach(window.cancelAnimationFrame); };
   }, [i, pausado]);
