@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { OrbiOrb } from "@/components/orbi/OrbiOrb";
 import { CARTOES } from "./Palco3D";
+import { CenaDaFuncao } from "./Cenas";
 
 type Skill = { id: string; nome: string; curto: string; texto: string; icone: string[] };
 
@@ -33,10 +34,9 @@ export function SkillsAbas() {
   return (
     <div className="grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">
       <div className="relative overflow-hidden rounded-[32px] p-4 text-white transition-[background] duration-500 motion-reduce:transition-none sm:p-6" style={{ background: cartao.fundo }}>
-        <div key={s.id} className="lp-fade relative mx-auto flex aspect-[4/5] w-full max-w-[420px] items-center justify-center overflow-hidden rounded-[999px] bg-white/10 ring-1 ring-white/40 backdrop-blur-sm sm:aspect-[5/6]">
-          <cartao.Cena />
+        <div key={s.id} className="lp-fade relative mx-auto block aspect-[4/5] w-full max-w-[420px] rounded-[999px] bg-white/10 ring-1 ring-white/40 backdrop-blur-sm sm:aspect-[5/6]">
+          <CenaDaFuncao id={s.id} />
         </div>
-        <span className="absolute left-6 top-5 text-[13px] text-white/80">funções<sup className="ml-0.5 text-[9px]">[{i + 1}]</sup></span>
       </div>
 
       <div className="flex flex-col justify-between gap-8 rounded-[32px] bg-surface-white p-5 ring-1 ring-black/[0.05] sm:p-8">

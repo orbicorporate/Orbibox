@@ -6,6 +6,7 @@ import { getInspirePhotos } from "@/lib/inspirePhotos";
 import { PhoneDemo } from "@/components/landing/PhoneDemo";
 import { Mural } from "@/components/landing/Mural";
 import { OrbiChatDemo } from "@/components/landing/OrbiChatDemo";
+import { FlutuantesHero } from "@/components/landing/Cenas";
 import { Reveal } from "@/components/landing/Reveal";
 import { SkillsAbas, SkillsOrbita } from "@/components/landing/Skills";
 import { TEMAS_LANDING, type InspireLanding } from "@/components/landing/temas";
@@ -68,8 +69,7 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
           </div>
           <div className="relative flex justify-center">
             <PhoneDemo />
-            <span className="lp-float absolute -left-1 top-10 hidden items-center gap-2 rounded-full bg-white/75 px-4 py-2 text-[13px] backdrop-blur-md sm:flex lg:-left-10">Orbi respondendo agora</span>
-            <span className="lp-float absolute -right-1 bottom-24 hidden items-center gap-2 rounded-full bg-white/75 px-4 py-2 text-[13px] backdrop-blur-md sm:flex lg:-right-6" style={{ animationDelay: "1.2s" }}>Voucher pegou!</span>
+            <FlutuantesHero />
           </div>
         </div>
       </section>
@@ -99,7 +99,7 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
       {/* Funções em abas */}
       <section className="relative mx-auto max-w-6xl px-5 pb-24">
         <Reveal>
-          <span className="text-[14px] text-text-secondary">funções<sup className="ml-0.5 text-[9px]">[2]</sup></span>
+          <span className="text-[14px] text-text-secondary">o que faz<sup className="ml-0.5 text-[9px]">[2]</sup></span>
           <h2 className="mt-4 font-[family-name:var(--font-manrope)] text-[32px] font-normal leading-[1.05] tracking-[-0.035em] sm:text-[52px]">O que o Orbibox faz pelo seu negócio.</h2>
         </Reveal>
         <Reveal delay={100} className="mt-8"><SkillsAbas /></Reveal>
