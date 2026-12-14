@@ -19,7 +19,7 @@ const CARDS = [
   { chip: "Melten", titulo: "Petit gâteau", url: "https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/9bf040e8-3ecb-4d2b-b560-e57524cf2510/1792115953021-uf0xnj.jpg" },
   { chip: "Dias D'Ávila", titulo: "Água 1,5 L sem gás", url: "/clientes/dias-davila/1500ml-sem-gas.webp" },
   { chip: "Vila Garden", titulo: "Carnes e churrasco", url: "https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/7b054082-f3e2-4bcf-8766-91b1a57fb5ec/1793395561641-prr383.webp" },
-  { chip: "Vabene", titulo: "Ball Mega crocante", url: "/catalogo-vabene/ball-01.webp" },
+  { chip: "Vabene", titulo: "Pasta de avelã", url: "/catalogo-vabene/pasta-02.webp" },
   { chip: "Jardineira Grill", titulo: "Ceia de Natal", url: "https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/b2cf5a8d-fac5-4bb2-a9d0-d1443078aa0b/1792547318424-72b5dx.jpg" },
   { chip: "Vida Veg", titulo: "Shake VegProtein", url: "/clientes/vidaveg/51-shake-vegprotein-chocolate-250ml.jpg" },
   { chip: "PB&Cia", titulo: "Mini churros doce de leite", url: "https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/8ded5a0e-806c-4377-bb61-620267e24d37/pbecia-50-mini-churros-doce-de-leite.jpg" },
