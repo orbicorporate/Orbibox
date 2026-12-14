@@ -1821,3 +1821,5 @@ html[data-embed] .embed-oculta { display: none !important; }
 @keyframes lpFeed { from { transform: translateY(0); } to { transform: translateY(-50%); } }
 .lp-feed { animation: lpFeed 36s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .lp-feed { animation: none; } }
+
+@keyframes caseRing { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(1.9); opacity: 0; } }

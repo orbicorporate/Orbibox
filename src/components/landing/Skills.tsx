@@ -19,6 +19,20 @@ export const SKILLS: Skill[] = [
   { id: "fidelidade", nome: "Cartão fidelidade", curto: "O cliente volta mais", texto: "Cada visita vale um carimbo, e no fim do cartão vem o prêmio.", icone: ["M3 7h18v10H3z", "M7 12h.01M11 12h.01M15 12h.01"] },
 ];
 
+/** Cor de cada função: fundo suave quando parada, cor cheia quando ativa. */
+const COR: Record<string, string> = {
+  catalogo: "#3B82F6",
+  orbi: "#8B5CF6",
+  reservas: "#0EA5A4",
+  voucher: "#E11D48",
+  rota: "#F97316",
+  gift: "#EC4899",
+  numeros: "#16A34A",
+  qr: "#475569",
+  app: "#6366F1",
+  fidelidade: "#D97706",
+};
+
 const VIDA_VEG = [
   "03-queijoveg-mucarela-de-castanha-de-caju-300g",
   "20-homus-tradicional-100g",
@@ -74,7 +88,8 @@ export function SkillsAbas() {
               role="tab"
               aria-selected={n === i}
               onClick={() => setI(n)}
-              className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3.5 text-[14px] transition-colors duration-200 motion-reduce:transition-none ${n === i ? "bg-on-background text-white" : "bg-surface-soft text-text-secondary hover:text-on-background"}`}
+              style={n === i ? { backgroundColor: COR[k.id], color: "#fff" } : { backgroundColor: `${COR[k.id]}1F`, color: COR[k.id] }}
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3.5 text-[14px] transition-colors duration-200 hover:brightness-95 motion-reduce:transition-none"
             >
               {k.nome}
               <Icone d={k.icone} className="h-4 w-4" />

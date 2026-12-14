@@ -197,7 +197,7 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
         <Reveal>
           <span className="block text-center text-[14px] text-text-secondary">seu app<sup className="ml-0.5 text-[9px]">[4]</sup></span>
           <h2 className="mx-auto mt-4 text-center font-[family-name:var(--font-manrope)] text-[34px] font-normal leading-[1.05] tracking-[-0.035em] sm:text-[60px]">
-            Sua marca no <span className="mx-0.5 inline-flex h-[1.05em] w-[1.5em] translate-y-[0.14em] items-center justify-center rounded-full bg-white align-baseline text-[0.5em] ring-1 ring-black/[0.05]" aria-hidden>↓</span> bolso do cliente.
+            Sua marca no bolso do cliente.
           </h2>
         </Reveal>
         <Reveal delay={100} className="mt-12"><SkillsOrbita /></Reveal>
@@ -208,7 +208,7 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
         <Reveal>
           <span className="text-[14px] text-text-secondary">divulgação</span>
           <h2 className="mt-4 max-w-3xl font-[family-name:var(--font-manrope)] text-[32px] font-normal leading-[1.05] tracking-[-0.035em] sm:text-[52px]">Divulgue que a sua marca agora tem inteligência artificial própria.</h2>
-          <p className="mt-3 max-w-[520px] text-[16px] text-text-secondary">Um link só, quatro lugares para compartilhar.</p>
+          <p className="mt-3 max-w-[520px] text-[16px] text-text-secondary">Um link só, cinco lugares para compartilhar.</p>
         </Reveal>
         <Reveal delay={100} className="mt-8"><Divulgar /></Reveal>
       </section>
