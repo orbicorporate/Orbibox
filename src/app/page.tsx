@@ -149,8 +149,8 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
       <section className="relative pb-24">
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-10 bottom-10 -z-0 bg-gradient-to-b from-transparent via-[#E6E0FF]/60 to-transparent" />
         <Reveal>
-          <div className="relative mx-auto max-w-3xl px-5 text-center">
-            <h2 className="font-[family-name:var(--font-manrope)] text-[32px] font-normal leading-[1.05] tracking-[-0.035em] sm:text-[52px]">Uma vitrine com a cara de cada negócio.</h2>
+          <div className="relative mx-auto max-w-4xl px-5 text-center">
+            <h2 className="font-[family-name:var(--font-manrope)] text-[32px] font-normal leading-[1.05] tracking-[-0.035em] sm:text-[52px]">Grandes marcas e restaurantes já estão se atualizando com Orbibox</h2>
             <p className="mx-auto mt-3 max-w-[480px] text-[16px] text-text-secondary">Restaurante, padaria, sorveteria, alimentos e bebidas. Vitrines reais de marcas que já usam o Orbibox.</p>
           </div>
         </Reveal>
