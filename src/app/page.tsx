@@ -117,7 +117,6 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
       {/* Apresentação */}
       <section className="relative mx-auto max-w-6xl px-5 pb-10 pt-24">
         <Reveal>
-          <span className="block text-[14px] text-text-secondary">sobre<sup className="ml-0.5 text-[9px]">[1]</sup></span>
           <h2 className="mx-auto mt-8 max-w-5xl text-center font-[family-name:var(--font-manrope)] text-[34px] font-normal leading-[1.2] tracking-[-0.04em] sm:text-[60px]">
             Venda mais e fidelize com um catálogo<br className="hidden sm:block" /> <span className="font-semibold text-[#B3122F]">inteligente</span>, <span className="font-semibold text-[#B3122F]">bonito</span> e <span className="font-semibold text-[#B3122F]">organizado</span>.
           </h2>
@@ -134,7 +133,6 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
       {/* O app de verdade */}
       <section className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 pb-24 lg:grid-cols-[1fr_auto] lg:gap-20">
         <Reveal>
-          <span className="text-[14px] text-text-secondary">na prática<sup className="ml-0.5 text-[9px]">[2]</sup></span>
           <h2 className="mt-4 max-w-xl font-[family-name:var(--font-manrope)] text-[34px] font-normal leading-[1.05] tracking-[-0.04em] sm:text-[56px]">
             Veja uma marca <span className="text-on-background/35">de verdade</span> no Orbibox.
           </h2>
@@ -176,7 +174,6 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
       {/* Case: números reais da Jardineira */}
       <section aria-label="Case Jardineira Grill" className="relative mx-auto max-w-6xl px-5 pb-24">
         <Reveal>
-          <span className="text-[14px] text-text-secondary">case</span>
           <h2 className="mt-4 max-w-3xl font-[family-name:var(--font-manrope)] text-[32px] font-normal leading-[1.05] tracking-[-0.035em] sm:text-[52px]">Jardineira Grill em 10 semanas.</h2>
           <p className="mt-3 max-w-[520px] text-[16px] text-text-secondary">Números reais do Orbibox deles, de 6 de outubro a 14 de dezembro de 2026.</p>
         </Reveal>
@@ -186,7 +183,6 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
       {/* Funções em abas */}
       <section id="funcoes" className="relative mx-auto max-w-6xl scroll-mt-6 px-5 pb-24">
         <Reveal>
-          <span className="text-[14px] text-text-secondary">serviços<sup className="ml-0.5 text-[9px]">[3]</sup></span>
           <h2 className="mt-4 font-[family-name:var(--font-manrope)] text-[32px] font-normal leading-[1.05] tracking-[-0.035em] sm:text-[52px]">O que o Orbibox faz pelo seu negócio.</h2>
         </Reveal>
         <Reveal delay={100} className="mt-8"><SkillsAbas /></Reveal>
@@ -195,7 +191,6 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
       {/* Funções ao redor do app */}
       <section className="relative mx-auto max-w-6xl px-5 pb-24">
         <Reveal>
-          <span className="block text-center text-[14px] text-text-secondary">seu app<sup className="ml-0.5 text-[9px]">[4]</sup></span>
           <h2 className="mx-auto mt-4 text-center font-[family-name:var(--font-manrope)] text-[34px] font-normal leading-[1.05] tracking-[-0.035em] sm:text-[60px]">
             Sua marca no bolso do cliente.
           </h2>
@@ -206,7 +201,6 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
       {/* Como divulgar */}
       <section aria-label="Como divulgar" className="relative mx-auto max-w-6xl px-5 pb-24">
         <Reveal>
-          <span className="text-[14px] text-text-secondary">divulgação</span>
           <h2 className="mt-4 max-w-3xl font-[family-name:var(--font-manrope)] text-[32px] font-normal leading-[1.05] tracking-[-0.035em] sm:text-[52px]">Divulgue que a sua marca agora tem inteligência artificial própria.</h2>
           <p className="mt-3 max-w-[520px] text-[16px] text-text-secondary">Um link só, cinco lugares para compartilhar.</p>
         </Reveal>
@@ -266,7 +260,6 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
       {planos.length > 0 && (
         <section id="precos" className="relative mx-auto max-w-4xl scroll-mt-6 px-5 pb-24">
           <Reveal>
-            <span className="block text-center text-[14px] text-text-secondary">preços<sup className="ml-0.5 text-[9px]">[5]</sup></span>
             <h2 className="mx-auto mt-4 text-center font-[family-name:var(--font-manrope)] text-[34px] font-normal leading-[1.05] tracking-[-0.04em] sm:text-[56px]">Um plano para cada momento.</h2>
             <p className="mt-3 text-center text-[15px] text-text-secondary">7 dias grátis, sem cartão. Cancele quando quiser.</p>
           </Reveal>
@@ -293,7 +286,6 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
       {/* Perguntas */}
       <section className="relative mx-auto max-w-3xl px-5 pb-24">
         <Reveal>
-          <span className="block text-center text-[14px] text-text-secondary">perguntas<sup className="ml-0.5 text-[9px]">[6]</sup></span>
           <h2 className="mx-auto mt-4 text-center font-[family-name:var(--font-manrope)] text-[34px] font-normal leading-[1.05] tracking-[-0.04em] sm:text-[56px]">Antes de começar.</h2>
           <div className="mt-10 divide-y divide-black/10 border-y border-black/10">
             {PERGUNTAS.map((p) => (

@@ -36,9 +36,9 @@ export function Faixa() {
         <figure className={`${foto} h-[300px] w-[230px]`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/9bf040e8-3ecb-4d2b-b560-e57524cf2510/1790630266976-c67s9t.jpg" alt="Sorvete da Melten" loading="lazy" className="h-full w-full object-cover" />
-          <a href="https://orbibox.app/melten-co" target="_blank" rel="noopener noreferrer" aria-label="Abrir o Orbibox da Melten" className="absolute right-3 top-3 flex h-12 w-12 items-center justify-center overflow-hidden rounded-full bg-white p-1.5 ring-2 ring-white">
+          <a href="https://orbibox.app/melten-co" target="_blank" rel="noopener noreferrer" aria-label="Abrir o Orbibox da Melten" className="absolute right-3 top-3 flex h-12 w-12 items-center justify-center overflow-hidden rounded-full bg-[#3B1D12]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/9bf040e8-3ecb-4d2b-b560-e57524cf2510/logo-1791598239291-w08ipd.png" alt="Melten" loading="lazy" className="h-full w-full object-contain" />
+            <img src="https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/9bf040e8-3ecb-4d2b-b560-e57524cf2510/logo-1791598239291-w08ipd.png" alt="Melten" loading="lazy" className="h-full w-full object-cover" />
           </a>
           <div className="absolute inset-x-3 bottom-3 rounded-[22px] bg-white p-3 text-on-background">
             <p className="text-[13px] leading-tight">Cartão fidelidade</p>
