@@ -2,7 +2,6 @@ import { Escritorio } from "@/components/landing/Escritorio";
 import Link from "next/link";
 import Image from "next/image";
 import { redirect } from "next/navigation";
-import { getInspirePhotos } from "@/lib/inspirePhotos";
 import { PhoneDemo } from "@/components/landing/PhoneDemo";
 import { Mural } from "@/components/landing/Mural";
 import { OrbiChatDemo } from "@/components/landing/OrbiChatDemo";
@@ -11,7 +10,6 @@ import { FlutuantesHero } from "@/components/landing/Cenas";
 import { createClient } from "@/lib/supabase/server";
 import { Reveal } from "@/components/landing/Reveal";
 import { SkillsAbas, SkillsOrbita } from "@/components/landing/Skills";
-import { TEMAS_LANDING, type InspireLanding } from "@/components/landing/temas";
 
 const PASSOS = [
   { n: "1", titulo: "Mande seu site ou Instagram", texto: "É só isso. Sem formulário longo.", visual: "campo" },
@@ -46,14 +44,6 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
   // Quem chegou pelo convite de uma marca mantém a origem até o cadastro.
   const cadastro = de ? `/signup?de=${encodeURIComponent(de.slice(0, 60))}` : "/signup";
   if (code) redirect(`/auth/callback?code=${encodeURIComponent(code)}`);
-
-  let inspire: InspireLanding = {};
-  try {
-    const tudo = await getInspirePhotos();
-    for (const t of TEMAS_LANDING) if (tudo[t.id]) inspire[t.id] = { photos: tudo[t.id].photos, titleStyle: tudo[t.id].titleStyle };
-  } catch {
-    inspire = {};
-  }
 
   // Preços reais dos planos (se o banco não responder, a seção simplesmente não aparece).
   let planos: PlanoPreco[] = [];
@@ -164,10 +154,10 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
         <Reveal>
           <div className="relative mx-auto max-w-3xl px-5 text-center">
             <h2 className="font-[family-name:var(--font-manrope)] text-[32px] font-normal leading-[1.05] tracking-[-0.035em] sm:text-[52px]">Uma vitrine com a cara de cada negócio.</h2>
-            <p className="mx-auto mt-3 max-w-[480px] text-[16px] text-text-secondary">Restaurante, moda, joias, doces, academia. Escolha uma inspiração e a Orbi adapta com as suas cores e os seus produtos.</p>
+            <p className="mx-auto mt-3 max-w-[480px] text-[16px] text-text-secondary">Restaurante, padaria, sorveteria, alimentos e bebidas. Vitrines reais de marcas que já usam o Orbibox.</p>
           </div>
         </Reveal>
-        <Reveal delay={120} className="mt-10"><Mural inspire={inspire} /></Reveal>
+        <Reveal delay={120} className="mt-10"><Mural /></Reveal>
       </section>
 
       {/* Tipografia grande */}

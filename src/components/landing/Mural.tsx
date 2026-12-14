@@ -1,11 +1,34 @@
-import { TEMAS_LANDING, type InspireLanding } from "./temas";
 
-/** Duas fileiras de vitrines passando em sentidos opostos, com fotos reais. */
-export function Mural({ inspire }: { inspire: InspireLanding }) {
-  const cards = TEMAS_LANDING.flatMap((t) =>
-    (inspire[t.id]?.photos ?? []).filter((p) => p.url).slice(0, 5).map((p) => ({ url: p.url, titulo: p.title || t.fotos, chip: t.chip })),
-  );
-  if (cards.length < 6) return null;
+/** Duas fileiras passando em sentidos opostos, só com fotos reais de comida e bebida de marcas que usam o Orbibox. */
+const CARDS = [
+  { chip: "Jardineira Grill", titulo: "Rodízio", url: "https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/b2cf5a8d-fac5-4bb2-a9d0-d1443078aa0b/1791454523691-dhp6d5.jpg" },
+  { chip: "Vida Veg", titulo: "Queijoveg muçarela", url: "/clientes/vidaveg/03-queijoveg-mucarela-de-castanha-de-caju-300g.jpg" },
+  { chip: "PB&Cia", titulo: "Coxinha de camarão", url: "https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/8ded5a0e-806c-4377-bb61-620267e24d37/pbecia-19-coxinha-de-camarao.jpg" },
+  { chip: "Melten", titulo: "Fondue chocolate ao leite", url: "https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/9bf040e8-3ecb-4d2b-b560-e57524cf2510/1790437081546-wsctel.jpg" },
+  { chip: "Dias D'Ávila", titulo: "Água 500 ml sem gás", url: "/clientes/dias-davila/500ml-sem-gas.webp" },
+  { chip: "Vila Garden", titulo: "Frutos do mar", url: "https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/7b054082-f3e2-4bcf-8766-91b1a57fb5ec/ig-1793387364905-v3itos.jpg" },
+  { chip: "Jardineira Grill", titulo: "Sobremesas", url: "https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/b2cf5a8d-fac5-4bb2-a9d0-d1443078aa0b/1791512707627-cl98ar.jpg" },
+  { chip: "Vida Veg", titulo: "Homus tradicional", url: "/clientes/vidaveg/20-homus-tradicional-100g.jpg" },
+  { chip: "PB&Cia", titulo: "Pão de batata 4 queijos", url: "https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/8ded5a0e-806c-4377-bb61-620267e24d37/pbecia-02-pao-de-batata-4-queijos.jpg" },
+  { chip: "Melten", titulo: "Açaí", url: "https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/9bf040e8-3ecb-4d2b-b560-e57524cf2510/1790524211599-1pbfhu.jpg" },
+  { chip: "Vila Garden", titulo: "Massas e especialidades", url: "https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/7b054082-f3e2-4bcf-8766-91b1a57fb5ec/1793736161700-m00sbz.webp" },
+  { chip: "Jardineira Grill", titulo: "Drinks com frutas da estação", url: "https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/b2cf5a8d-fac5-4bb2-a9d0-d1443078aa0b/1793910316509-55v7f1.jpg" },
+  { chip: "Vida Veg", titulo: "Grego Veg", url: "/clientes/vidaveg/29-gregoveg-tradicional-150g.jpg" },
+  { chip: "PB&Cia", titulo: "Quiche de espinafre", url: "https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/8ded5a0e-806c-4377-bb61-620267e24d37/pbecia-48-quiche-de-espinafre-com-creme-de-ricota.jpg" },
+  { chip: "Melten", titulo: "Petit gâteau", url: "https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/9bf040e8-3ecb-4d2b-b560-e57524cf2510/1792115953021-uf0xnj.jpg" },
+  { chip: "Dias D'Ávila", titulo: "Água 1,5 L sem gás", url: "/clientes/dias-davila/1500ml-sem-gas.webp" },
+  { chip: "Vila Garden", titulo: "Carnes e churrasco", url: "https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/7b054082-f3e2-4bcf-8766-91b1a57fb5ec/1793395561641-prr383.webp" },
+  { chip: "Jardineira Grill", titulo: "Ceia de Natal", url: "https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/b2cf5a8d-fac5-4bb2-a9d0-d1443078aa0b/1792547318424-72b5dx.jpg" },
+  { chip: "Vida Veg", titulo: "Shake VegProtein", url: "/clientes/vidaveg/51-shake-vegprotein-chocolate-250ml.jpg" },
+  { chip: "PB&Cia", titulo: "Mini churros doce de leite", url: "https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/8ded5a0e-806c-4377-bb61-620267e24d37/pbecia-50-mini-churros-doce-de-leite.jpg" },
+  { chip: "Melten", titulo: "Milk-shake", url: "https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/9bf040e8-3ecb-4d2b-b560-e57524cf2510/1792115948797-3y95nk.jpg" },
+  { chip: "Vila Garden", titulo: "Saladas", url: "https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/7b054082-f3e2-4bcf-8766-91b1a57fb5ec/1793726891327-9fh2mf.webp" },
+  { chip: "Dias D'Ávila", titulo: "Água 500 ml com gás", url: "/clientes/dias-davila/500ml-com-gas.webp" },
+  { chip: "Jardineira Grill", titulo: "Buffet", url: "https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/b2cf5a8d-fac5-4bb2-a9d0-d1443078aa0b/1791454557676-rk8pst.jpg" },
+];
+
+export function Mural() {
+  const cards = CARDS;
   const meio = Math.ceil(cards.length / 2);
   const fileiras = [cards.slice(0, meio), cards.slice(meio)];
   return (
