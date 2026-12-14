@@ -164,7 +164,7 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
       <section aria-label="Vende, atende e fideliza" className="relative mx-auto max-w-6xl overflow-hidden px-5 pb-24">
         <Reveal>
           <p className="font-[family-name:var(--font-manrope)] text-[clamp(40px,9vw,132px)] font-normal leading-[0.92] tracking-[-0.055em]">
-            <span className="text-on-background">Vitrine.</span>{" "}
+            <span className="text-on-background">Recebe.</span>{" "}
             <span className="text-on-background/20">Atende.</span>{" "}
             <span className="text-on-background">Fideliza.</span>
           </p>
