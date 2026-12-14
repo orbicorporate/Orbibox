@@ -123,7 +123,7 @@ export function SkillsOrbita() {
   const meio = Math.ceil(SKILLS.length / 2);
   const esq = SKILLS.slice(0, meio);
   const dir = SKILLS.slice(meio);
-  const pausar = useAutoplay(SKILLS.length, () => setI((x) => (x + 1) % SKILLS.length), 3500);
+  const pausar = useAutoplay(SKILLS.length, () => setI((x) => (x + 1) % SKILLS.length), 2000);
   const Item = ({ k, lado }: { k: Skill; lado: "e" | "d" }) => {
     const n = SKILLS.indexOf(k);
     const ativo = n === i;
@@ -132,9 +132,9 @@ export function SkillsOrbita() {
         onMouseEnter={() => setI(n)}
         onFocus={() => setI(n)}
         onClick={() => setI(n)}
-        className={`flex min-h-[44px] items-center gap-3 text-left transition-opacity duration-200 motion-reduce:transition-none ${lado === "e" ? "lg:flex-row-reverse lg:text-right" : ""} ${ativo ? "opacity-100" : "opacity-50 hover:opacity-80"}`}
+        className={`flex min-h-[44px] items-center gap-3 text-left transition-opacity duration-200 motion-reduce:transition-none ${lado === "e" ? "lg:flex-row-reverse lg:text-right" : ""} ${ativo ? "opacity-100" : "opacity-80 hover:opacity-100"}`}
       >
-        <span className={`h-2.5 w-2.5 shrink-0 rounded-full ring-1 ring-on-background/40 transition-colors duration-200 motion-reduce:transition-none ${ativo ? "bg-on-background" : "bg-transparent"}`} aria-hidden />
+        <span className={`h-2.5 w-2.5 shrink-0 rounded-full ring-1 ring-on-background/40 transition-colors duration-200 motion-reduce:transition-none ${ativo ? "bg-[#E5252A] ring-[#E5252A]" : "bg-transparent"}`} aria-hidden />
         <span>
           <span className="block text-[17px] text-on-background">{k.nome}</span>
           <span className="block text-[13px] text-text-secondary">{k.curto}</span>
