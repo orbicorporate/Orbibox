@@ -47,8 +47,8 @@ export function Faixa() {
           </div>
         </figure>
 
-        <div className="flex h-[200px] w-[250px] shrink-0 snap-start flex-col justify-between rounded-[28px] bg-[#A9BDB5] p-5 text-on-background">
-          <span className="w-fit rounded-full bg-white/60 px-3 py-1.5 text-[11px]">Vouchers</span>
+        <div className="flex h-[200px] w-[250px] shrink-0 snap-start flex-col justify-between rounded-[28px] bg-gradient-to-br from-[#5E0B20] via-[#9E1230] to-[#D63A55] p-5 text-white">
+          <span className="w-fit rounded-full bg-white px-3 py-1.5 text-[11px] text-on-background">Vouchers</span>
           <p className="text-[18px] leading-snug">Traga o cliente de volta hoje, com uma oferta de quantidade limitada.</p>
         </div>
 
