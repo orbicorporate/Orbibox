@@ -1832,3 +1832,17 @@ html[data-embed] .embed-oculta { display: none !important; }
   30% { box-shadow: 0 0 0 1px rgba(17, 19, 24, 0.5); background-color: transparent; color: inherit; }
 }
 @media (prefers-reduced-motion: reduce) { .lp-tag { animation: none; } }
+
+/* Funções do celular: a bolinha vermelha "pinga" no item e o título cresce ali. */
+.lp-pinga { animation: lpPinga 0.45s cubic-bezier(.34, 1.56, .64, 1) both; box-shadow: 0 0 0 0 rgba(229, 37, 42, 0.45); }
+@keyframes lpPinga {
+  0% { transform: translateY(-14px) scale(0.4); opacity: 0.2; box-shadow: 0 0 0 0 rgba(229, 37, 42, 0.5); }
+  60% { transform: translateY(0) scale(1.5); opacity: 1; }
+  100% { transform: translateY(0) scale(1.15); opacity: 1; box-shadow: 0 0 0 7px rgba(229, 37, 42, 0); }
+}
+.lp-cresce { animation: lpCresce 0.4s cubic-bezier(.34, 1.56, .64, 1) both; }
+@keyframes lpCresce { from { transform: scale(1); } to { transform: scale(1.22); } }
+@media (prefers-reduced-motion: reduce) {
+  .lp-pinga { animation: none; transform: scale(1.15); }
+  .lp-cresce { animation: none; transform: scale(1.12); }
+}
