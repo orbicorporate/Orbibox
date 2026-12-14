@@ -36,7 +36,15 @@ export function Faixa() {
         <figure className={`${foto} h-[300px] w-[230px]`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/9bf040e8-3ecb-4d2b-b560-e57524cf2510/1790437081546-wsctel.jpg" alt="" loading="lazy" className="h-full w-full object-cover" />
-          <span className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-white text-[14px]" aria-hidden>↗</span>
+          <div className="absolute inset-x-3 bottom-3 rounded-[22px] bg-white p-3 text-on-background">
+            <p className="text-[13px] leading-tight">Cartão fidelidade</p>
+            <div className="mt-2.5 flex items-center justify-between" aria-hidden>
+              {[0, 1, 2, 3].map((n) => (
+                <span key={n} className="flex h-8 w-8 items-center justify-center rounded-full bg-on-background text-[12px] text-white">✓</span>
+              ))}
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-surface-soft text-[12px] text-text-secondary">★</span>
+            </div>
+          </div>
         </figure>
 
         <div className="flex h-[200px] w-[250px] shrink-0 snap-start flex-col justify-between rounded-[28px] bg-[#A9BDB5] p-5 text-on-background">
