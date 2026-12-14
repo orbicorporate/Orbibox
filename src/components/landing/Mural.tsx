@@ -12,7 +12,7 @@ const CARDS = [
   { chip: "Vida Veg", titulo: "Homus tradicional", url: "/clientes/vidaveg/20-homus-tradicional-100g.jpg" },
   { chip: "PB&Cia", titulo: "Pão de batata 4 queijos", url: "https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/8ded5a0e-806c-4377-bb61-620267e24d37/pbecia-02-pao-de-batata-4-queijos.jpg" },
   { chip: "Melten", titulo: "Açaí", url: "https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/9bf040e8-3ecb-4d2b-b560-e57524cf2510/1790524211599-1pbfhu.jpg" },
-  { chip: "Vila Garden", titulo: "Massas e especialidades", url: "https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/7b054082-f3e2-4bcf-8766-91b1a57fb5ec/1793736161700-m00sbz.webp" },
+  { chip: "Berna Moema", titulo: "Wiener schnitzel", url: "/clientes/bernamoema/pratos-com-carne/wiener-schnitzel.jpg" },
   { chip: "Jardineira Grill", titulo: "Drinks com frutas da estação", url: "https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/b2cf5a8d-fac5-4bb2-a9d0-d1443078aa0b/1793910316509-55v7f1.jpg" },
   { chip: "Vida Veg", titulo: "Grego Veg", url: "/clientes/vidaveg/29-gregoveg-tradicional-150g.jpg" },
   { chip: "PB&Cia", titulo: "Quiche de espinafre", url: "https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/8ded5a0e-806c-4377-bb61-620267e24d37/pbecia-48-quiche-de-espinafre-com-creme-de-ricota.jpg" },
