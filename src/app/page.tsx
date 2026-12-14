@@ -11,9 +11,9 @@ import { SkillsAbas, SkillsOrbita } from "@/components/landing/Skills";
 import { TEMAS_LANDING, type InspireLanding } from "@/components/landing/temas";
 
 const PASSOS = [
-  { n: "1", titulo: "Mostre seu site ou Instagram", texto: "Só isso. Sem formulário longo.", visual: "campo" },
-  { n: "2", titulo: "A Orbi monta tudo", texto: "Cores, catálogo, jeito de falar e a primeira oferta, em menos de um minuto.", visual: "cores" },
-  { n: "3", titulo: "Divulgue e acompanhe", texto: "Cole o seu link na bio, instale o app no celular e veja o que dá resultado.", visual: "link" },
+  { n: "1", titulo: "Mande seu site ou Instagram", texto: "É só isso. Sem formulário longo.", visual: "campo" },
+  { n: "2", titulo: "A Orbi monta tudo", texto: "Cores, produtos, jeito de falar e a primeira oferta. Tudo em menos de um minuto.", visual: "cores" },
+  { n: "3", titulo: "Divulgue e acompanhe", texto: "Coloque o link na bio, instale o app no celular e veja o que traz resultado.", visual: "link" },
 ];
 
 export default async function LandingPage({ searchParams }: { searchParams: Promise<{ code?: string; de?: string }> }) {
@@ -55,7 +55,7 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
             </h1>
             <div className="mt-8 flex flex-col items-center gap-6 lg:items-start">
               <p className="max-w-[420px] text-[17px] leading-relaxed text-on-background/75 lg:text-[18px]">
-                Mostre seu site ou Instagram. A Orbi monta a vitrine, atende seus clientes e ajuda você a vender mais. Tudo em um único link.
+                Mande seu site ou Instagram. Em 1 minuto a Orbi monta sua vitrine, responde seus clientes e cria ofertas. Tudo em um link só.
               </p>
               <div className="flex flex-col items-center gap-2 sm:flex-row">
                 <Link href={cadastro} className="inline-flex min-h-[56px] items-center justify-center rounded-full bg-on-background px-8 text-[16px] text-white shadow-[0_16px_38px_-16px_rgba(17,19,24,0.6)] transition-transform active:scale-[0.98]">
@@ -64,11 +64,11 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
                 <Link href="/apresentacao" className="inline-flex min-h-[56px] items-center justify-center rounded-full px-5 text-[15px] text-on-background/75 underline underline-offset-4">Ver como funciona</Link>
               </div>
             </div>
-            <p className="mt-4 text-[13.5px] text-on-background/60">7 dias grátis, sem cartão.</p>
+            <p className="mt-4 text-[13.5px] text-on-background/60">7 dias grátis. Sem cartão.</p>
           </div>
           <div className="relative flex justify-center">
             <PhoneDemo />
-            <span className="lp-float absolute -left-1 top-10 hidden items-center gap-2 rounded-full bg-white/75 px-4 py-2 text-[13px] backdrop-blur-md sm:flex lg:-left-10">Orbi atende 24h</span>
+            <span className="lp-float absolute -left-1 top-10 hidden items-center gap-2 rounded-full bg-white/75 px-4 py-2 text-[13px] backdrop-blur-md sm:flex lg:-left-10">Orbi respondendo agora</span>
             <span className="lp-float absolute -right-1 bottom-24 hidden items-center gap-2 rounded-full bg-white/75 px-4 py-2 text-[13px] backdrop-blur-md sm:flex lg:-right-6" style={{ animationDelay: "1.2s" }}>Voucher pegou!</span>
           </div>
         </div>
@@ -79,7 +79,7 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
         <Reveal>
           <span className="block text-center text-[14px] text-text-secondary">funções<sup className="ml-0.5 text-[9px]">[1]</sup></span>
           <h2 className="mx-auto mt-6 max-w-4xl text-center font-[family-name:var(--font-manrope)] text-[36px] font-normal leading-[1.05] tracking-[-0.035em] sm:text-[64px]">
-            Tudo o que a marca precisa em <span className="text-on-background/35">um único link.</span>
+            Seus clientes encontram, perguntam e voltam. <span className="text-on-background/35">Tudo em um link.</span>
           </h2>
         </Reveal>
       </section>
@@ -89,8 +89,8 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-10 bottom-10 -z-0 bg-gradient-to-b from-transparent via-[#E6E0FF]/60 to-transparent" />
         <Reveal>
           <div className="relative mx-auto max-w-3xl px-5 text-center">
-            <h2 className="font-[family-name:var(--font-manrope)] text-[32px] font-normal leading-[1.05] tracking-[-0.035em] sm:text-[52px]">Cada negócio, uma vitrine que parece sua.</h2>
-            <p className="mx-auto mt-3 max-w-[480px] text-[16px] text-text-secondary">Restaurante, moda, joias, doces, arquitetura, academia. Escolha uma inspiração e a Orbi adapta para você.</p>
+            <h2 className="font-[family-name:var(--font-manrope)] text-[32px] font-normal leading-[1.05] tracking-[-0.035em] sm:text-[52px]">Uma vitrine com a cara de cada negócio.</h2>
+            <p className="mx-auto mt-3 max-w-[480px] text-[16px] text-text-secondary">Restaurante, moda, joias, doces, academia. Escolha uma inspiração e a Orbi adapta com as suas cores e os seus produtos.</p>
           </div>
         </Reveal>
         <Reveal delay={120} className="mt-10"><Mural inspire={inspire} /></Reveal>
@@ -99,8 +99,8 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
       {/* Funções em abas */}
       <section className="relative mx-auto max-w-6xl px-5 pb-24">
         <Reveal>
-          <span className="text-[14px] text-text-secondary">o que faz<sup className="ml-0.5 text-[9px]">[2]</sup></span>
-          <h2 className="mt-4 font-[family-name:var(--font-manrope)] text-[32px] font-normal leading-[1.05] tracking-[-0.035em] sm:text-[52px]">Escolha uma função e veja em ação.</h2>
+          <span className="text-[14px] text-text-secondary">funções<sup className="ml-0.5 text-[9px]">[2]</sup></span>
+          <h2 className="mt-4 font-[family-name:var(--font-manrope)] text-[32px] font-normal leading-[1.05] tracking-[-0.035em] sm:text-[52px]">O que o Orbibox faz pelo seu negócio.</h2>
         </Reveal>
         <Reveal delay={100} className="mt-8"><SkillsAbas /></Reveal>
       </section>
@@ -156,10 +156,10 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
       <section className="relative mx-auto max-w-6xl px-5 pb-24">
         <div className="grid items-center gap-12 rounded-[40px] bg-[#111318] px-6 py-14 text-white sm:px-12 lg:grid-cols-2">
           <Reveal>
-            <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-white/50">Atendimento que não dorme</p>
+            <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-white/50">Atendimento 24h</p>
             <h2 className="mt-3 font-[family-name:var(--font-manrope)] text-[30px] font-medium leading-[1.1] tracking-[-0.025em] sm:text-[40px]">Enquanto você trabalha, a Orbi atende.</h2>
-            <p className="mt-4 max-w-[440px] text-[16px] leading-relaxed text-white/70">Ela conhece seus produtos, preços e horários. Responde na hora, e quando alguém se interessa, o contato chega para você.</p>
-            <Link href={cadastro} className="orbi-gradient mt-8 inline-flex min-h-[52px] items-center justify-center rounded-full px-7 text-[15px] font-medium text-on-background active:scale-[0.98]">Quero uma Orbi para o meu negócio ✦</Link>
+            <p className="mt-4 max-w-[440px] text-[16px] leading-relaxed text-white/70">Ela conhece seus produtos, preços e horários. Responde na hora e, quando alguém se interessa, o contato chega para você.</p>
+            <Link href={cadastro} className="orbi-gradient mt-8 inline-flex min-h-[52px] items-center justify-center rounded-full px-7 text-[15px] font-medium text-on-background active:scale-[0.98]">Quero a Orbi no meu negócio ✦</Link>
           </Reveal>
           <Reveal delay={150} className="flex justify-center lg:justify-end"><OrbiChatDemo /></Reveal>
         </div>
@@ -172,9 +172,9 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
             <div aria-hidden className="absolute inset-0 bg-gradient-to-br from-[#C9BBFF] via-[#A9D3FF] to-[#A6EFD2] opacity-80" />
             <div className="relative flex flex-col items-center">
               <OrbiOrb size={72} className="mb-6" />
-              <h2 className="max-w-xl font-[family-name:var(--font-manrope)] text-[32px] font-medium leading-[1.08] tracking-[-0.03em] sm:text-[48px]">Sua marca com inteligência própria, aplicativo e muito mais.</h2>
+              <h2 className="max-w-xl font-[family-name:var(--font-manrope)] text-[32px] font-medium leading-[1.08] tracking-[-0.03em] sm:text-[48px]">Pronto para ter o seu Orbibox?</h2>
               <Link href={cadastro} className="mt-8 inline-flex min-h-[56px] items-center justify-center rounded-full bg-on-background px-8 text-[16px] font-medium text-white transition-transform active:scale-[0.98]">Criar meu Orbibox grátis ✦</Link>
-              <p className="mt-3 text-[13.5px] text-on-background/70">Tudo em um único link. 7 dias grátis, sem cartão.</p>
+              <p className="mt-3 text-[13.5px] text-on-background/70">Uma vitrine, uma Orbi, um link. 7 dias grátis, sem cartão.</p>
             </div>
           </div>
         </Reveal>
