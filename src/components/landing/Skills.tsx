@@ -8,12 +8,12 @@ type Skill = { id: string; nome: string; curto: string; texto: string; icone: st
 
 /** As funções do Orbibox, na mesma ordem em todas as seções. */
 export const SKILLS: Skill[] = [
-  { id: "vitrine", nome: "Vitrine", curto: "Produtos e serviços", texto: "Cards com foto, preço e página própria. Do jeito da sua marca.", icone: ["M4 4h7v7H4z", "M13 4h7v7h-7z", "M4 13h7v7H4z", "M13 13h7v7h-7z"] },
-  { id: "orbi", nome: "Orbi", curto: "Atende por você", texto: "Responde na hora, 24h por dia, e guarda o contato de quem se interessou.", icone: ["M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z", "M8.5 12h.01M12 12h.01M15.5 12h.01"] },
-  { id: "voucher", nome: "Vouchers", curto: "E gift cards", texto: "Promoção com limite de unidades e vale-presente. Um motivo para agir hoje.", icone: ["M3 9a2 2 0 0 0 0 6v3h18v-3a2 2 0 0 0 0-6V6H3Z", "M14 6v12"] },
-  { id: "numeros", nome: "Números", curto: "O que funciona", texto: "A Orbi mostra o que deu resultado e o que fazer a seguir.", icone: ["M5 20V11", "M12 20V5", "M19 20v-7"] },
-  { id: "app", nome: "App", curto: "Na tela inicial", texto: "Com o seu ícone, abre em tela cheia como um aplicativo.", icone: ["M8 3h8a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 16 21H8a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 8 3Z", "M11 18h2"] },
-  { id: "radar", nome: "Radar de fãs", curto: "Quem curte sua marca", texto: "Veja quem é fã e chame essas pessoas de volta.", icone: ["M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10Z"] },
+  { id: "vitrine", nome: "Vitrine", curto: "Seus produtos e serviços", texto: "Cada item com foto, preço e página própria. Fácil de atualizar e bonito em qualquer celular.", icone: ["M4 4h7v7H4z", "M13 4h7v7h-7z", "M4 13h7v7H4z", "M13 13h7v7h-7z"] },
+  { id: "orbi", nome: "Orbi", curto: "Atende por você", texto: "Responde dúvidas na hora, a qualquer hora, e guarda o contato de quem se interessou.", icone: ["M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z", "M8.5 12h.01M12 12h.01M15.5 12h.01"] },
+  { id: "voucher", nome: "Vouchers", curto: "E gift cards", texto: "Crie ofertas com quantidade limitada e vales-presente. Seu cliente ganha um motivo para vir hoje.", icone: ["M3 9a2 2 0 0 0 0 6v3h18v-3a2 2 0 0 0 0-6V6H3Z", "M14 6v12"] },
+  { id: "numeros", nome: "Números", curto: "O que dá resultado", texto: "Veja quem visitou, clicou e pegou voucher. A Orbi sugere o que fazer a seguir.", icone: ["M5 20V11", "M12 20V5", "M19 20v-7"] },
+  { id: "app", nome: "App", curto: "No celular do cliente", texto: "Seu ícone na tela inicial, abrindo em tela cheia. Sem precisar baixar nada.", icone: ["M8 3h8a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 16 21H8a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 8 3Z", "M11 18h2"] },
+  { id: "radar", nome: "Radar de fãs", curto: "Quem gosta da sua marca", texto: "Veja quem virou fã e chame essas pessoas de volta com uma novidade.", icone: ["M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10Z"] },
 ];
 
 function Icone({ d, className = "" }: { d: string[]; className?: string }) {

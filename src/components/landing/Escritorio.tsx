@@ -12,7 +12,7 @@ export function Escritorio() {
         <div className="mx-auto max-w-xl text-center">
           <h2 className="font-[family-name:var(--font-manrope)] text-[22px] font-medium leading-tight tracking-[-0.01em] sm:text-[26px]">Feito por gente de verdade.</h2>
           <p className="mt-2 text-[14.5px] leading-relaxed text-text-secondary">
-            O Orbibox nasce na Nume{LOCAL_ESCRITORIO ? `, em ${LOCAL_ESCRITORIO}` : ""}. Se precisar, tem uma equipe do outro lado.
+            O Orbibox nasce na Nume{LOCAL_ESCRITORIO ? `, em ${LOCAL_ESCRITORIO}` : ""}. Quando precisar, tem uma equipe de verdade do outro lado.
           </p>
         </div>
       </Reveal>
