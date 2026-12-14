@@ -13,9 +13,14 @@ export function Faixa() {
       <div ref={ref} className="-mx-5 flex snap-x items-end gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:justify-center lg:overflow-visible lg:px-0">
         <figure className={`${foto} h-[290px] w-[210px]`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/b2cf5a8d-fac5-4bb2-a9d0-d1443078aa0b/1791454523691-dhp6d5.jpg" alt="" loading="lazy" className="h-full w-full object-cover" />
-          <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-4 pt-14 text-[17px] leading-tight text-white">Cardápio digital</figcaption>
+          <img src="https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/b2cf5a8d-fac5-4bb2-a9d0-d1443078aa0b/1792239973642-1em2rp.jpg" alt="Camarão grande ao bafo" loading="lazy" className="h-full w-full object-cover" />
+          <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-4 pb-[60px] pt-14 text-[17px] leading-tight text-white">Cardápio digital</figcaption>
           <span className="absolute left-3 top-3 rounded-full bg-white/80 px-3 py-1.5 text-[11px] text-on-background backdrop-blur-md">Vitrine</span>
+          <a href="https://orbibox.app/jardineira-grill" target="_blank" rel="noopener noreferrer" aria-label="Abrir o Orbibox da Jardineira Grill" className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-white ring-2 ring-white">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/b2cf5a8d-fac5-4bb2-a9d0-d1443078aa0b/logo-1792546852685-debkr0.png" alt="Jardineira Grill" loading="lazy" className="h-full w-full object-cover" />
+          </a>
+          <a href="https://orbibox.app/jardineira-grill" target="_blank" rel="noopener noreferrer" className="absolute inset-x-3 bottom-3 rounded-full bg-white px-3 py-2 text-center text-[12px] text-on-background">orbibox.app/jardineira-grill</a>
         </figure>
 
         <div className="flex h-[250px] w-[240px] shrink-0 snap-start items-center justify-center p-1">
