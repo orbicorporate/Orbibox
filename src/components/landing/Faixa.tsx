@@ -14,7 +14,7 @@ export function Faixa() {
         <figure className={`${foto} h-[290px] w-[210px]`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public/box-images/b2cf5a8d-fac5-4bb2-a9d0-d1443078aa0b/1791454523691-dhp6d5.jpg" alt="" loading="lazy" className="h-full w-full object-cover" />
-          <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-4 pt-14 text-[17px] leading-tight text-white">Vitrine com foto, preço e página própria.</figcaption>
+          <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-4 pt-14 text-[17px] leading-tight text-white">Cardápio digital</figcaption>
           <span className="absolute left-3 top-3 rounded-full bg-white/80 px-3 py-1.5 text-[11px] text-on-background backdrop-blur-md">Vitrine</span>
         </figure>
 
