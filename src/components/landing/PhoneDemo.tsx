@@ -80,11 +80,7 @@ export function PhoneDemo() {
   return (
     <div className="flex flex-col items-center">
       <div className="relative">
-        <div aria-hidden className="absolute -inset-10 rounded-full opacity-40 blur-3xl transition-colors duration-700" style={{ background: m.cor }} />
-        <div className="relative w-[286px] rounded-[44px] border-[7px] border-[#16171a] shadow-[0_40px_80px_-30px_rgba(17,19,24,0.55)] transition-colors duration-700 sm:w-[310px]" style={{ background: m.fundo }}>
-          <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-[37px]">
-            <div className="absolute -bottom-24 left-1/2 h-[300px] w-[300px] -translate-x-1/2 rounded-full opacity-30 blur-[60px] transition-all duration-700" style={{ backgroundImage: `linear-gradient(135deg, ${m.halo[0]}, ${m.halo[1]})` }} />
-          </div>
+        <div className="relative w-[286px] rounded-[44px] border-[7px] border-[#16171a] transition-colors duration-700 sm:w-[310px]" style={{ background: m.fundo }}>
           <div className="absolute left-1/2 top-2 z-10 h-[18px] w-[84px] -translate-x-1/2 rounded-full bg-[#16171a]" aria-hidden />
           <div key={m.id} ref={pagina} onPointerDown={() => setPausado(true)} className="lp-fade relative z-[1] h-[560px] overflow-y-auto overscroll-contain rounded-[36px] px-4 pb-6 pt-14 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:h-[600px]">
             <div className="flex flex-col items-center text-center">
