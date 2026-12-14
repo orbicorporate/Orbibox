@@ -41,7 +41,7 @@ export function Faixa() {
 
         <figure className={`${foto} h-[320px] w-[200px] bg-on-background`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/clientes/vidaveg/20-homus-tradicional-100g.jpg" alt="" loading="lazy" className="h-full w-full object-cover" />
+          <img src="/clientes/vidaveg/42-bebida-de-chocolate-700g.jpg" alt="" loading="lazy" className="h-full w-full object-cover" />
           <span className="absolute inset-x-3 bottom-3 rounded-full bg-white px-3 py-2 text-center text-[12px] text-on-background">orbibox.app/vidaveg</span>
         </figure>
       </div>
