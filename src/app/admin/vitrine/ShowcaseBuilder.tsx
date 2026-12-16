@@ -24,7 +24,7 @@ import { InspireModal } from "./InspireModal";
 import { VITRINE_THEMES } from "@/lib/vitrineThemes";
 import type { InspireThemeData } from "@/lib/inspirePhotos";
 import { useDialogs } from "@/hooks/useDialogs";
-import { whatsappLink } from "@/lib/track";
+import { vimPeloOrbibox, whatsappLink } from "@/lib/track";
 import { OrbiInsightCard, OrbiInsightHeader, OrbiInsightMessage, OrbiSparkleMini, orbiInsightCtaClass } from "@/components/orbi/OrbiInsightCard";
 import { OrbiSimbolo } from "@/components/orbi/OrbiSimbolo";
 import { TrazerItens } from "@/components/ui/TrazerItens";
@@ -1215,6 +1215,7 @@ export function ShowcaseBuilder({
               {sec.items.map((item) => (
                 <ItemCard
                   key={item.id}
+                  businessName={businessName}
                   item={item}
                   editing={editingId === item.id}
                   onToggleEdit={() => setEditingId(editingId === item.id ? null : item.id)}
@@ -1620,6 +1621,7 @@ function PaletteChip({ label, cores, loading, onClick }: { label: string; cores:
 
 function ItemCard({
   item,
+  businessName,
   editing,
   onToggleEdit,
   onTogglePublish,
@@ -1648,6 +1650,7 @@ function ItemCard({
   arrasto,
 }: {
   item: Item;
+  businessName: string;
   arrasto?: { ref: (el: HTMLElement | null) => void; props: Record<string, unknown>; pegado: boolean };
   editing: boolean;
   onToggleEdit: () => void;
@@ -2418,7 +2421,7 @@ function ItemCard({
                   />
                   {whatsapp && (
                     <button
-                      onClick={() => save(item.id, { target_url: whatsappLink(whatsapp, `Olá, eu vim pelo seu Orbibox e quero saber mais sobre "${item.title}".`) })}
+                      onClick={() => save(item.id, { target_url: whatsappLink(whatsapp, vimPeloOrbibox(businessName, ` e quero saber mais sobre "${item.title}"`)) })}
                       className="self-start rounded-full border border-[#25D366] px-3 py-1.5 text-[13px] font-medium text-on-background"
                     >
                       ☎ Usar o WhatsApp da empresa

@@ -43,7 +43,7 @@ import { ChecklistDivulgarHost } from "@/components/compartilhar/ChecklistDivulg
 import { formatPrice, groupByCategory, sizeOf, youtubeId, instagramReelId } from "@/lib/showcase";
 import { BOX_DEFAULT_DESCRIPTION } from "@/lib/boxDefaults";
 import { heroBackground } from "@/lib/heroStyle";
-import { desligarRastreio, trackClick, whatsappLink } from "@/lib/track";
+import { desligarRastreio, trackClick, vimPeloOrbibox, whatsappLink } from "@/lib/track";
 import { OrbiInsightCard, OrbiInsightHeader, OrbiInsightMessage, OrbiSparkleMini, orbiInsightCtaClass } from "@/components/orbi/OrbiInsightCard";
 import { COR_DA_REDE, FUNDO_DA_REDE, IconeRede, nomeDaRede, redeDoLink, type Rede } from "@/lib/redesSociais";
 import { homeCardShellClass, homeCardShellStyle, HomeOptionCardContent } from "@/components/orbi/HomeOptionCard";
@@ -394,7 +394,7 @@ export function VisitorExperience({
             // link (wa.me/... ). Se não for um link http, monta via whatsappLink.
             const raw = cfg.url?.trim() || business.contact_whatsapp || "";
             const link = raw
-              ? (/^https?:\/\//i.test(raw) ? raw : whatsappLink(raw, "Olá, eu vim pelo seu Orbibox."))
+              ? (/^https?:\/\//i.test(raw) ? raw : whatsappLink(raw, vimPeloOrbibox(business.name)))
               : null;
             if (link) { trackClick({ businessId: business.id, kind: "whatsapp", sessionId }); window.open(link, "_blank"); }
           } else if (cfg.action === "avaliar") {
@@ -631,7 +631,7 @@ export function VisitorExperience({
   // WhatsApp sempre à mão na tela inicial: se o dono tem número mas não ligou
   // um botão de WhatsApp, aparece um atalho discreto embaixo dos botões.
   const temBotaoWhats = boxList.some((b) => b.is_active && b.box_type === "custom" && ((b.config ?? {}) as CustomConfig).action === "whatsapp");
-  const whatsAtalho = !temBotaoWhats && business.contact_whatsapp ? whatsappLink(business.contact_whatsapp, "Olá, eu vim pelo seu Orbibox.") : null;
+  const whatsAtalho = !temBotaoWhats && business.contact_whatsapp ? whatsappLink(business.contact_whatsapp, vimPeloOrbibox(business.name)) : null;
 
   // Home em estilo Vitrine: bolinhas com nome (WhatsApp, endereço, redes, site,
   // voucher), um botão principal e o resto em pílulas discretas.
@@ -1814,7 +1814,7 @@ export function VisitorExperience({
 
             {hasAiChat && content.length >= 3 && (
               <div className="mt-6 w-full">
-                <CuradoriaOrbi businessId={business.id} slug={business.slug} orbiColors={orbiColors} logoUrl={logoAtual} heroAvatar={heroAvatar} products={content} agentName={agentName} onAskOrbi={hasAiChat ? (q) => chooseIntent("duvida", q) : undefined} onGift={giftEnabled ? () => chooseIntent("presentear") : undefined} />
+                <CuradoriaOrbi businessId={business.id} businessName={business.name} slug={business.slug} orbiColors={orbiColors} logoUrl={logoAtual} heroAvatar={heroAvatar} products={content} agentName={agentName} onAskOrbi={hasAiChat ? (q) => chooseIntent("duvida", q) : undefined} onGift={giftEnabled ? () => chooseIntent("presentear") : undefined} />
               </div>
             )}
           </div>
@@ -1907,7 +1907,7 @@ export function VisitorExperience({
         )}
 
         {intent === "duvida" && (
-          <OrbiChat businessId={business.id} slug={business.slug} sessionId={sessionId} agentName={agentName} orbiColors={orbiColors} logoUrl={logoAtual} heroAvatar={heroAvatar} heroGradient={heroGradient} content={content} whatsapp={business.contact_whatsapp} address={business.address ?? null} suggestedQuestions={suggestedQuestions} initialInput={orbiPrefill} enviarAoAbrir={orbiEnviarAuto} onBack={voltarAoInicio} />
+          <OrbiChat businessId={business.id} businessName={business.name} slug={business.slug} sessionId={sessionId} agentName={agentName} orbiColors={orbiColors} logoUrl={logoAtual} heroAvatar={heroAvatar} heroGradient={heroGradient} content={content} whatsapp={business.contact_whatsapp} address={business.address ?? null} suggestedQuestions={suggestedQuestions} initialInput={orbiPrefill} enviarAoAbrir={orbiEnviarAuto} onBack={voltarAoInicio} />
         )}
 
         {intent === "materiais" && (() => {
@@ -2603,7 +2603,7 @@ function StoryView({
         </button>
         {business.contact_whatsapp && (
           <a
-            href={whatsappLink(business.contact_whatsapp, "Olá, eu vim pelo seu Orbibox.")}
+            href={whatsappLink(business.contact_whatsapp, vimPeloOrbibox(business.name))}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackClick({ businessId: business.id, kind: "whatsapp", sessionId })}
@@ -2721,6 +2721,7 @@ function formatInline(text: string) {
 
 function OrbiChat({
   businessId,
+  businessName,
   slug,
   sessionId,
   agentName,
@@ -2737,6 +2738,7 @@ function OrbiChat({
   onBack,
 }: {
   businessId: string;
+  businessName: string;
   slug: string;
   sessionId: string | null;
   agentName: string;
@@ -3058,7 +3060,7 @@ function OrbiChat({
                       <>
                         <p className="mb-2.5 text-[13.5px] font-medium text-text-secondary">Quer falar agora? A equipe atende direto no WhatsApp.</p>
                         <a
-                          href={whatsappLink(whatsapp, "Oi! Eu vim pelo Orbibox.")}
+                          href={whatsappLink(whatsapp, vimPeloOrbibox(businessName))}
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={() => trackClick({ businessId, kind: "whatsapp", sessionId })}
@@ -3091,7 +3093,7 @@ function OrbiChat({
             )}
             {whatsapp && !sending && (
               <a
-                href={whatsappLink(whatsapp, "Oi! Eu vim pelo Orbibox.")}
+                href={whatsappLink(whatsapp, vimPeloOrbibox(businessName))}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackClick({ businessId, kind: "whatsapp", sessionId })}
@@ -3116,7 +3118,7 @@ function OrbiChat({
             <p className="font-[family-name:var(--font-manrope)] text-[20px] font-semibold leading-tight tracking-[-0.01em]">{whatsapp ? "Quer continuar no WhatsApp?" : "Quer receber novidades?"}</p>
             {whatsapp && (
               <a
-                href={whatsappLink(whatsapp, "Oi! Eu vim pelo Orbibox.")}
+                href={whatsappLink(whatsapp, vimPeloOrbibox(businessName))}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackClick({ businessId, kind: "whatsapp", sessionId })}
@@ -3238,7 +3240,7 @@ function BarraContato({ business, sessionId, onOrbi }: { business: Business; ses
       )}
       {business.contact_whatsapp && (
         <a
-          href={whatsappLink(business.contact_whatsapp, "Olá, eu vim pelo seu Orbibox.")}
+          href={whatsappLink(business.contact_whatsapp, vimPeloOrbibox(business.name))}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackClick({ businessId: business.id, kind: "whatsapp", sessionId })}

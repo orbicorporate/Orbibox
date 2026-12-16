@@ -60,6 +60,12 @@ export async function trackClick(params: {
   }
 }
 
+/** Frase pronta que o visitante manda ao chegar pelo Orbibox, já com o nome da empresa. */
+export function vimPeloOrbibox(nomeNegocio?: string | null, complemento = "") {
+  const nome = nomeNegocio?.trim();
+  return `Olá, eu vim pelo Orbibox${nome ? ` da ${nome}` : ""}${complemento}.`;
+}
+
 /** Monta o link do WhatsApp a partir do número cadastrado. */
 export function whatsappLink(numero: string, mensagem?: string) {
   const comPais = numeroWa(numero);
