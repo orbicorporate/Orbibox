@@ -43,6 +43,7 @@ export function GiftManager({ negocioNome, businessId, initialSettings, initialG
   const [minValue, setMinValue] = useState(String((initialSettings?.min_value_cents ?? 2000) / 100));
   const [gifts, setGifts] = useState(initialGifts);
   const [saved, setSaved] = useState(false);
+  const [adicionandoFoto, setAdicionandoFoto] = useState(false);
   const [liberarCodigo, setLiberarCodigo] = useState<string | null>(null);
   const [aviso, setAviso] = useState<{ gift: Gift; negocio: string } | null>(null);
 
@@ -129,60 +130,86 @@ export function GiftManager({ negocioNome, businessId, initialSettings, initialG
 
       {enabled && (
         <>
-          {/* Arte */}
+          {/* Arte: prévia, foto principal, mais fotos, cores e valor mínimo, nessa ordem. */}
           <div className="rounded-[24px] border border-divider bg-surface-white p-5">
-            <p className="text-[15px] font-semibold">Arte do gift card</p>
+            <p className="text-[15px] font-semibold">Como o gift aparece para o cliente</p>
             <p className="mt-0.5 text-[13px] leading-relaxed text-text-secondary">
-              Escolha um degradê e, se quiser, uma foto do seu produto. Ela entra no fim do card, se misturando com o degradê.
+              A prévia muda na hora. O cliente escolhe a foto e a cor na hora de montar o presente.
             </p>
             <div className="mt-4">
               <GiftArt valorCents={10000} paraQuem="Maria" deQuem="João" mensagem="Feliz aniversário!" negocio="Seu negócio" codigo="GIFT-EXEMPL" artUrl={artUrl} artTheme={artTheme} bloqueado={false} />
             </div>
+
+            <p className="mt-6 text-[13px] font-semibold">Foto principal</p>
+            <p className="mt-0.5 text-[12.5px] leading-snug text-text-secondary">Já vem escolhida para o cliente. A foto entra quadrada, no fim do card.</p>
             <div className="mt-3">
               <ImageUpload value={artUrl} onChange={(url) => { setArtUrl(url); salvar({ art_url: url }); }} businessId={businessId} lockedRatio="quadrado" lockedReason="No gift a foto entra quadrada, no fim do card, se misturando com o degradê." />
             </div>
 
-            <p className="mt-5 text-[13px] font-semibold">Outras fotos para o cliente escolher</p>
-            <p className="mt-0.5 text-[12.5px] leading-snug text-text-secondary">Quem presenteia escolhe a foto e também a cor, as duas combinam.</p>
-            {artUrls.length > 0 && (
-              <div className="mt-2 flex flex-wrap gap-2.5">
-                {artUrls.map((u) => (
-                  <div key={u} className="relative h-16 w-16">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={u} alt="" className="h-full w-full rounded-2xl object-cover ring-1 ring-divider" />
-                    <button
-                      type="button"
-                      aria-label="Tirar esta foto"
-                      onClick={() => { const n = artUrls.filter((x) => x !== u); setArtUrls(n); salvar({ art_urls: n }); }}
-                      className="absolute -right-1.5 -top-1.5 grid h-6 w-6 place-items-center rounded-full bg-on-background text-[13px] leading-none text-white"
-                    >×</button>
+            <div className="mt-6 border-t border-divider pt-5">
+              <p className="text-[13px] font-semibold">Mais fotos para o cliente escolher</p>
+              <p className="mt-0.5 text-[12.5px] leading-snug text-text-secondary">
+                Opcional. O cliente vê a foto principal e estas, e pode também escolher ficar sem foto.
+              </p>
+              {artUrls.length > 0 && (
+                <div className="mt-3 flex flex-wrap gap-2.5">
+                  {artUrls.map((u) => (
+                    <div key={u} className="relative h-[72px] w-[72px]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={u} alt="" className="h-full w-full rounded-2xl object-cover ring-1 ring-divider" />
+                      <button
+                        type="button"
+                        aria-label="Tirar esta foto"
+                        onClick={() => { const n = artUrls.filter((x) => x !== u); setArtUrls(n); salvar({ art_urls: n }); }}
+                        className="absolute -right-1.5 -top-1.5 grid h-6 w-6 place-items-center rounded-full bg-on-background text-[13px] leading-none text-white"
+                      >×</button>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {artUrls.length < 5 && !adicionandoFoto && (
+                <button type="button" onClick={() => setAdicionandoFoto(true)} className="mt-3 flex min-h-[44px] items-center gap-2 rounded-full border border-divider bg-surface-white px-5 text-[14px] font-medium active:scale-[0.98]">
+                  <span aria-hidden className="text-[18px] leading-none">+</span> Adicionar outra foto
+                </button>
+              )}
+              {artUrls.length >= 5 && <p className="mt-3 text-[12px] text-text-tertiary">Limite de 5 fotos extras. Toque no × de uma para trocar.</p>}
+              {adicionandoFoto && (
+                <div className="mt-3 rounded-[20px] bg-surface-soft p-3.5">
+                  <div className="flex items-center justify-between">
+                    <p className="text-[13px] font-medium">Nova foto</p>
+                    <button type="button" onClick={() => setAdicionandoFoto(false)} className="text-[13px] text-text-secondary underline-offset-2 hover:underline">Fechar</button>
                   </div>
-                ))}
-              </div>
-            )}
-            {artUrls.length < 5 && (
-              <div className="mt-2">
-                <ImageUpload value={null} onChange={(url) => { if (!url || artUrls.includes(url)) return; const n = [...artUrls, url]; setArtUrls(n); salvar({ art_urls: n }); }} businessId={businessId} lockedRatio="quadrado" lockedReason="No gift a foto entra quadrada, no fim do card." />
-              </div>
-            )}
-
-            <p className="mt-5 text-[13px] font-semibold">Degradê</p>
-            <div className="mt-2 flex gap-2.5">
-              {(Object.keys(GIFT_THEMES) as GiftTheme[]).map((t) => (
-                <button
-                  key={t}
-                  onClick={() => mudarTema(t)}
-                  aria-label={GIFT_THEMES[t].label}
-                  className={`h-11 w-11 shrink-0 rounded-full transition-shadow ${artTheme === t ? "ring-2 ring-offset-2 ring-on-background" : ""}`}
-                  style={{ background: GIFT_THEMES[t].swatch }}
-                />
-              ))}
+                  <div className="mt-3">
+                    <ImageUpload value={null} onChange={(url) => { if (!url) return; if (!artUrls.includes(url)) { const n = [...artUrls, url]; setArtUrls(n); salvar({ art_urls: n }); } setAdicionandoFoto(false); }} businessId={businessId} lockedRatio="quadrado" lockedReason="No gift a foto entra quadrada, no fim do card." />
+                  </div>
+                </div>
+              )}
             </div>
 
-            <p className="mt-5 text-[13px] font-semibold">Valor mínimo</p>
-            <div className="mt-1.5 flex items-center gap-2">
-              <span className="text-[14px] text-text-tertiary">R$</span>
-              <input value={minValue} onChange={(e) => setMinValue(e.target.value.replace(/\D/g, ""))} onBlur={() => salvar({})} inputMode="numeric" className="w-20 rounded-full border border-divider bg-surface-white px-3 py-2 text-[14px] outline-none focus:border-on-background" />
+            <div className="mt-6 border-t border-divider pt-5">
+              <p className="text-[13px] font-semibold">Cores</p>
+              <p className="mt-0.5 text-[12.5px] leading-snug text-text-secondary">A cor que vem escolhida. O cliente pode trocar por outra.</p>
+              <div className="mt-3 flex flex-wrap gap-2.5">
+                {(Object.keys(GIFT_THEMES) as GiftTheme[]).map((t) => (
+                  <button
+                    key={t}
+                    onClick={() => mudarTema(t)}
+                    aria-label={GIFT_THEMES[t].label}
+                    aria-pressed={artTheme === t}
+                    className={`h-11 w-11 shrink-0 rounded-full transition-shadow ${artTheme === t ? "ring-2 ring-offset-2 ring-on-background" : ""}`}
+                    style={{ background: GIFT_THEMES[t].swatch }}
+                  />
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-6 border-t border-divider pt-5">
+              <p className="text-[13px] font-semibold">Valor mínimo</p>
+              <p className="mt-0.5 text-[12.5px] leading-snug text-text-secondary">O cliente não consegue montar um gift abaixo desse valor.</p>
+              <div className="mt-2.5 flex items-center gap-2">
+                <span className="text-[14px] text-text-tertiary">R$</span>
+                <input value={minValue} onChange={(e) => setMinValue(e.target.value.replace(/\D/g, ""))} onBlur={() => salvar({})} inputMode="numeric" className="w-24 rounded-full border border-divider bg-surface-white px-4 py-2 text-[14px] outline-none focus:border-on-background" />
+              </div>
             </div>
           </div>
 
