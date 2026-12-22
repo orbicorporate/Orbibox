@@ -5,7 +5,7 @@ import { giftTheme } from "@/lib/giftThemes";
 const size = { width: 1200, height: 630 };
 
 /** Baixa a foto e embute no SVG: dentro de um SVG a imagem precisa estar em data URI. */
-async function fotoEmDataUri(url: string): Promise<string | null> {
+export async function fotoEmDataUri(url: string): Promise<string | null> {
   try {
     const r = await fetch(url, { signal: AbortSignal.timeout(5000) });
     if (!r.ok) return null;

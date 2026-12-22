@@ -131,7 +131,7 @@ export function GiftArt({
           {!artUrl && <span className="text-[11px] font-medium opacity-90">{negocio}</span>}
         </div>
 
-        <div className={artUrl ? "max-w-[56%]" : undefined}>
+        <div className={artUrl ? "max-w-[56%]" : "max-w-[64%]"}>
           {artUrl && <p className="mb-1 text-[11px] font-medium opacity-90">{negocio}</p>}
           {paraQuem && <p className="text-[12px] opacity-85">Para {paraQuem}</p>}
           <p className="font-[family-name:var(--font-manrope)] text-[38px] font-semibold leading-none tracking-[-0.02em] [text-shadow:0_1px_12px_rgba(0,0,0,.18)]">{valor}</p>
