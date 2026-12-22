@@ -86,6 +86,13 @@ export function GiftReveal({ gift, voltar, compradorPeloLink = false }: { voltar
           >
             <span>Compartilhar</span>
           </BotaoCompartilhar>}
+          <a
+            href={`/gift/${gift.code}/pdf`}
+            download
+            className="mx-auto mt-3 flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-surface-soft px-7 text-[15px] font-medium text-on-background ring-1 ring-divider transition-transform active:scale-95"
+          >
+            Imprimir gift (baixar PDF)
+          </a>
           {zap && (
             <a
               href={`https://wa.me/${zap}?text=${encodeURIComponent(`Olá! ${comprador ? "Quero validar meu gift card" : "Ganhei um gift card e quero usar. Código"} ${curto} de ${valorTxt}. Pode conferir e dar baixa?`)}`}
