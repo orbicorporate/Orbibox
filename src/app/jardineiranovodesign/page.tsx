@@ -5,7 +5,11 @@ import { lerPdfs, lerSecoes } from "@/lib/cardapio";
 import { nomeFeriado } from "@/lib/feriados";
 import { capaDoItem, isVideoUrl } from "@/lib/showcase";
 import { filterLive } from "@/lib/scheduling";
-import { VitrineNova, type Dados } from "./VitrineNova";
+import { createServiceClient } from "@/lib/supabase/service";
+import { appPorId, appsAtivos, linkDoApp } from "@/lib/delivery";
+import { lerMateriais } from "@/lib/materiais";
+import type { Dados } from "./base";
+import { VitrineNova } from "./VitrineNova";
 
 export const metadata: Metadata = {
   title: "Jardineira Grill · novo design",
@@ -18,6 +22,8 @@ const FOTOS = `https://bzuajbbwueptvkngtsoy.supabase.co/storage/v1/object/public
 const FOTO_CAIPIRINHA = `${FOTOS}/1792418342491-dnr7oq.jpg`;
 /** Capa do Rodízio no formato deitado, a mesma usada no case da página inicial do Orbibox. */
 const FOTO_RODIZIO = `${FOTOS}/1791454523691-dhp6d5.jpg`;
+
+const PAGAMENTO: Record<string, string> = { credito: "Crédito", debito: "débito", pix: "Pix", dinheiro: "dinheiro", boleto: "boleto", parcelado: "parcelado" };
 
 /** Horário da casa: segunda a sábado 12h às 23h, domingos e feriados 12h às 22h. */
 function situacao() {
@@ -36,26 +42,50 @@ const jaPassou = (titulo: string, dia: string) => /natal/i.test(titulo) && dia.s
 /** Página de teste do novo visual. Só lê os dados reais da Jardineira; nenhum fluxo daqui grava nada. */
 export default async function JardineiraNovoDesign() {
   const sb = await createClient();
-  const [neg, itens, botoes, vouchers, gift, reserva] = await Promise.all([
-    sb.from("businesses").select("name, slug, logo_url, address, contact_whatsapp, about_business").eq("id", NEGOCIO).maybeSingle(),
+  // As funções do clube ainda não estão nos tipos gerados do banco.
+  const rpc = (nome: string, args: Record<string, string>) => (sb.rpc as unknown as (n: string, a: Record<string, string>) => PromiseLike<{ data: unknown }>).call(sb, nome, args);
+  const [neg, itens, botoes, vouchers, gift, reserva, orbi, resumo, avaliacoes] = await Promise.all([
+    sb.from("businesses").select("name, slug, logo_url, address, contact_whatsapp, contact_phone, contact_site, about_business, differentials_cards, payment_methods").eq("id", NEGOCIO).maybeSingle(),
     sb.from("content_items").select("id, title, description, price, image_url, gallery_urls, starts_at, ends_at").eq("business_id", NEGOCIO).eq("status", "published").order("position", { ascending: true }),
     sb.from("smart_boxes").select("config").eq("business_id", NEGOCIO).eq("is_active", true),
     sb.from("vouchers").select("id, title, description, image_url, expires_hours, quantity_total, quantity_claimed").eq("business_id", NEGOCIO).eq("is_active", true).eq("privado", false).order("created_at", { ascending: false }),
     sb.from("gift_settings").select("enabled, art_url, min_value_cents").eq("business_id", NEGOCIO).maybeSingle(),
     sb.from("reservas_config").select("dias, abre, fecha, intervalo_min, max_pessoas, dias_a_frente, antecedencia_min, aviso, datas_fechadas, fechar_feriados").eq("business_id", NEGOCIO).maybeSingle(),
+    // Só membros leem agent_configs; a página pública usa apenas as perguntas sugeridas, como na vitrine atual.
+    createServiceClient().from("agent_configs").select("suggested_questions").eq("business_id", NEGOCIO).maybeSingle(),
+    rpc("clube_resumo", { p_business: NEGOCIO }),
+    rpc("clube_avaliacoes", { p_business: NEGOCIO }),
   ]);
   if (!neg.data) notFound();
 
   const agora = situacao();
-  const cardapio = (botoes.data ?? []).map((b) => b.config).find((c) => (c as { action?: string } | null)?.action === "cardapio");
+  const botao = (acao: string) => (botoes.data ?? []).map((b) => b.config).find((c) => (c as { action?: string } | null)?.action === acao);
+  const cardapio = botao("cardapio");
+  const r = resumo.data as { fas?: number; avaliacoes?: number; nota?: number | string | null } | null;
+  const fone = (neg.data.contact_phone ?? "").replace(/\D/g, "");
 
   const dados: Dados = {
+    id: NEGOCIO,
     nome: neg.data.name,
     slug: neg.data.slug,
     logo: neg.data.logo_url,
     endereco: neg.data.address,
     whatsapp: neg.data.contact_whatsapp,
     instagram: (botoes.data ?? []).map((b) => (b.config as { url?: string } | null)?.url ?? "").find((u) => /^https:\/\/(www\.)?instagram\.com\//.test(u)) ?? null,
+    site: neg.data.contact_site ? (/^https?:/i.test(neg.data.contact_site) ? neg.data.contact_site : `https://${neg.data.contact_site}`) : null,
+    telefone: fone.length >= 10 ? `+${fone.length <= 11 ? "55" : ""}${fone}` : null,
+    sobre: neg.data.about_business?.trim() || null,
+    diferenciais: ((Array.isArray(neg.data.differentials_cards) ? neg.data.differentials_cards : []) as { title?: string; description?: string }[]).filter((c) => c?.title?.trim()).map((c) => ({ titulo: c.title!.trim(), texto: c.description?.trim() || null })),
+    pagamentos: ((neg.data.payment_methods ?? []) as string[]).map((p) => PAGAMENTO[p] ?? p),
+    perguntas: ((orbi.data?.suggested_questions ?? []) as string[]).slice(0, 4),
+    nota: r?.nota == null || !r.avaliacoes ? null : Number(r.nota),
+    avaliacoes: r?.avaliacoes ?? 0,
+    fas: r?.fas ?? 0,
+    depoimentos: ((avaliacoes.data ?? []) as { id: string; nome: string | null; nota: number; comentario: string | null }[]).filter((a) => a.comentario?.trim()).map((a) => ({ id: a.id, nome: a.nome ?? "Cliente", nota: a.nota, texto: a.comentario!.trim() })),
+    delivery: appsAtivos((botao("delivery") as { apps?: unknown } | undefined)?.apps).map((a) => ({ id: a.id, nome: appPorId(a.id)!.nome, url: linkDoApp(a)! })),
+    materiais: lerMateriais(botao("materiais")).map((m) => ({ id: m.id, titulo: m.titulo, descricao: m.descricao, url: m.url, contato: m.acesso === "contato" })),
+    // Exemplo de design: o clube e os pontos ainda não são abertos ao público na Jardineira.
+    clube: { nome: "Clube 2 por 1", usos: 4 },
     aberto: agora.aberto,
     horario: agora.texto,
     itens: filterLive(itens.data ?? [])
