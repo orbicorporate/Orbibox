@@ -110,7 +110,7 @@
 
 .folha { position: fixed; z-index: 40; inset: 0; display: flex; justify-content: center; align-items: flex-end; }
 .fundo { position: absolute; inset: 0; background: rgba(0, 0, 0, .5); width: 100%; animation: aparece .2s linear; }
-.painel { position: relative; width: 100%; max-width: 440px; max-height: 94dvh; overflow-y: auto; overscroll-behavior: contain; background: #f2f2f2; border-radius: 36px 36px 0 0; animation: sobe .34s var(--curva); outline: none; }
+.painel { position: relative; opacity: .999; width: 100%; max-width: 440px; max-height: 94dvh; overflow-y: auto; overscroll-behavior: contain; background: #f2f2f2; border-radius: 36px 36px 0 0; animation: sobe .34s var(--curva); outline: none; }
 .painelCheio { height: 94dvh; display: flex; flex-direction: column; }
 .painelCorpo { padding: 22px 20px calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 18px; }
 .fechar { position: absolute; z-index: 3; right: 14px; top: 14px; }
@@ -144,3 +144,16 @@
 @media (prefers-reduced-motion: reduce) { .palco *, .palco *::before, .palco *::after { animation: none !important; transition: none !important; } }
 .valores { display: grid; grid-template-columns: repeat(4, auto); gap: 8px; }
 .valores > * { justify-content: center; padding: 0 8px; }
+.bolinhas { display: flex; gap: 6px; overflow-x: auto; margin: 0 -20px; padding: 2px 14px; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding: 0 14px; }
+.bolinhas::-webkit-scrollbar { display: none; }
+.bolinhas > * { flex: 0 0 78px; min-width: 0; scroll-snap-align: start; }
+.bolinhas .redondo { width: 64px; height: 64px; overflow: hidden; } .bolinhas img { width: 100%; height: 100%; object-fit: cover; }
+.bolinhas .editar { background: #e4e4e4; }
+.atalhoNome { max-width: 100%; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ordem { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.ordem li { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 32px; min-height: 60px; padding: 0 8px 0 16px; cursor: grab; transition: transform .16s var(--curva), box-shadow .16s; }
+.ordem .levantado { transform: scale(1.02); box-shadow: 0 12px 28px rgba(0, 0, 0, .18); }
+.ordemNome { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mini { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; } .mini:disabled { opacity: .25; } .mini + .mini { margin-left: -8px; }
+.destaques { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.destaques li { display: flex; gap: 10px; font-size: 15px; line-height: 1.4; }

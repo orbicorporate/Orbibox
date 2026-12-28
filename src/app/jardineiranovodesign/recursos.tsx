@@ -3,12 +3,13 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { VoucherQRCode } from "@/components/mobile/VoucherQRCode";
+import { useArrastarOrdem } from "@/lib/useArrastarOrdem";
 import { consultaMapa } from "@/lib/enderecoMapa";
-import { abrir, Brilho, Check, fecharFolha, Folha, guardar, Ic, ir, lerGuardado, mascaraTel, reais, SEM_CONTATO, telOk, Teste, trocar, useGuardado, zap, type Contato, type Dados, type Item, type NomeIcone, type Voucher } from "./base";
+import { abrir, Brilho, CardFoto, Check, fecharFolha, Folha, guardar, Ic, ir, lembrarRolagem, lerGuardado, mascaraTel, reais, semAcento, SEM_CONTATO, telOk, Teste, trocar, useGuardado, zap, type Contato, type Dados, type Item, type NomeIcone, type Voucher } from "./base";
 import s from "./vitrine.module.css";
 
 /* ---------- tudo o que o Orbibox oferece, em uma lista só ---------- */
-export type Acao = { id: string; nome: string; icone: NomeIcone; busca: string; url?: string; fazer?: () => void };
+export type Acao = { id: string; nome: string; icone: NomeIcone; busca: string; url?: string; fazer?: () => void; foto?: string };
 /** Só entra o que o negócio tem ligado. Serve o botão flutuante, os atalhos e a busca. */
 export function acoesDe(d: Dados): Acao[] {
   const l: (Acao | false)[] = [
@@ -25,9 +26,56 @@ export function acoesDe(d: Dados): Acao[] {
     { id: "novidades", nome: "Novidades", icone: "sino", busca: "novidades cadastro aniversario", fazer: () => abrir("cadastro") },
     d.materiais.length > 0 && { id: "materiais", nome: "Materiais", icone: "arquivo", busca: "materiais baixar guia pdf", fazer: () => abrir("materiais") },
     !!d.instagram && { id: "instagram", nome: "Instagram", icone: "instagram", busca: "instagram fotos", url: d.instagram },
+    { id: "casa", nome: "A casa", icone: "casa", busca: "casa sobre historia horario pagamento", fazer: () => ir("casa") },
     !!d.site && { id: "site", nome: "Site", icone: "site", busca: "site", url: d.site },
   ];
-  return l.filter((a): a is Acao => !!a);
+  return [...l.filter((a): a is Acao => !!a), ...d.links.map((x): Acao => ({ id: x.id, nome: x.nome, icone: "link", busca: semAcento(x.nome), url: x.url }))];
+}
+/** Bolinhas da página inicial: as ações e também qualquer item do catálogo, com a foto dele. */
+export function bolinhasDe(d: Dados): Acao[] {
+  return [...acoesDe(d), ...d.itens.map((i): Acao => ({ id: `item:${i.id}`, nome: i.titulo, icone: "cardapio", busca: "", foto: i.fotos[0], fazer: () => abrir("item", i.id) }))];
+}
+const CURTO: Record<string, string> = { reservar: "Reservar", rota: "Rota" };
+export function Bolinhas({ d }: { d: Dados }) {
+  const ids = useGuardado<string[]>("bolinhas", d.bolinhas);
+  const todas = bolinhasDe(d);
+  const lista = ids.map((i) => todas.find((a) => a.id === i)).filter((a): a is Acao => !!a);
+  return (
+    <div className={s.bolinhas} role="group" aria-label="Atalhos">
+      {lista.map((a) => <BotaoAcao key={a.id} a={a} className={s.atalho}><span className={s.redondo}>{a.foto ? <Image src={a.foto} alt="" width={128} height={128} /> : <Ic n={a.icone} t={24} />}</span><span className={s.atalhoNome}>{CURTO[a.id] ?? a.nome}</span></BotaoAcao>)}
+      <button type="button" className={s.atalho} onClick={() => abrir("bolinhas")}><span className={`${s.redondo} ${s.editar}`}><Ic n="ajuste" t={24} /></span><span className={s.atalhoNome} style={{ color: "var(--suave)" }}>Editar</span></button>
+    </div>
+  );
+}
+export function FolhaBolinhas({ d }: { d: Dados }) {
+  const ids = useGuardado<string[]>("bolinhas", d.bolinhas);
+  const todas = bolinhasDe(d);
+  const usadas = ids.map((i) => todas.find((a) => a.id === i)).filter((a): a is Acao => !!a);
+  const chaves = usadas.map((a) => a.id);
+  const salvar = (l: string[]) => guardar("bolinhas", l);
+  const arrastar = useArrastarOrdem(chaves, salvar, "bolinhas");
+  const fora = todas.filter((a) => !chaves.includes(a.id));
+  const subir = (n: number) => { const l = [...chaves]; [l[n - 1], l[n]] = [l[n], l[n - 1]]; salvar(l); };
+  const Rosto = ({ a }: { a: Acao }) => <span className={s.bolinha} style={{ background: "#f0f0f0", display: "flex", alignItems: "center", justifyContent: "center" }}>{a.foto ? <Image src={a.foto} alt="" fill sizes="40px" /> : <Ic n={a.icone} t={20} />}</span>;
+  return (
+    <Folha rotulo="Bolinhas da página inicial">
+      <div className={s.painelCorpo} style={{ paddingTop: 28 }}>
+        <div style={{ paddingRight: 56 }}><h2 className={s.tituloFolha}>Bolinhas</h2><p className={s.apoio} style={{ marginTop: 6 }}>Segure e arraste para mudar a ordem.</p></div>
+        <ul className={s.ordem}>
+          {arrastar.ordenar(usadas, (a) => a.id).map((a, n) => (
+            <li key={a.id} {...arrastar.alvo(a.id)} {...arrastar.alca(a.id)} className={arrastar.arrastando === a.id ? s.levantado : ""}>
+              <span style={{ color: "#8a8a8a", display: "flex" }}><Ic n="alca" t={20} /></span><Rosto a={a} /><span className={s.ordemNome}>{a.nome}</span>
+              <button type="button" data-sem-arrastar className={s.mini} disabled={n === 0} aria-label={`Subir ${a.nome}`} onClick={() => subir(n)}><Ic n="subir" t={18} /></button>
+              <button type="button" data-sem-arrastar className={s.mini} aria-label={`Tirar ${a.nome}`} onClick={() => salvar(chaves.filter((x) => x !== a.id))}><Ic n="fechar" t={18} /></button>
+            </li>
+          ))}
+        </ul>
+        {fora.length > 0 && <div><h3 style={{ margin: "4px 0 12px", fontSize: 15, fontWeight: 700 }}>Adicionar</h3><div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>{fora.map((a) => <button key={a.id} type="button" className={`${s.pilula} ${s.pilulaFoto}`} style={{ maxWidth: "100%" }} aria-label={`Adicionar ${a.nome}`} onClick={() => salvar([...chaves, a.id])}><Rosto a={a} /><span className={s.ordemNome}>{a.nome}</span><Ic n="mais" t={16} /></button>)}</div></div>}
+        <button type="button" className={s.link} style={{ alignSelf: "center" }} onClick={() => salvar(d.bolinhas)}>Voltar à ordem do painel</button>
+      </div>
+      <div className={s.rodape}><button type="button" className={s.botaoGrande} onClick={fecharFolha}>Pronto</button></div>
+    </Folha>
+  );
 }
 export function BotaoAcao({ a, className, children, depois, ...resto }: { a: Acao; className?: string; children: ReactNode; depois?: () => void; role?: string }) {
   if (a.url) return <a {...resto} className={className} href={a.url} {...(a.url.startsWith("tel:") ? {} : { target: "_blank", rel: "noopener noreferrer" })} onClick={depois}>{children}</a>;
@@ -108,15 +156,19 @@ export function FolhaBotao({ d }: { d: Dados }) {
 /* ---------- item ---------- */
 const ehOrcamento = (t: string) => /evento|pacote/i.test(t);
 const NENHUMA: string[] = [];
-export function FolhaItem({ d, item, prato, reservar }: { d: Dados; item: Item; prato: boolean; reservar: (motivo: string | null) => void }) {
+export function FolhaItem({ d, item, prato, pai, reservar }: { d: Dados; item: Item; prato: boolean; pai?: Item; reservar: (motivo: string | null) => void }) {
   const [foto, setFoto] = useState(0);
   const [copiado, setCopiado] = useState(false);
   const curtidas = useGuardado<string[]>("curtidas", NENHUMA);
   const curtiu = curtidas.includes(item.id);
   const outros = prato ? [] : d.itens.filter((i) => i.id !== item.id && i.fotos[0]).slice(0, 5);
-  const orcamento = ehOrcamento(item.titulo);
+  const orcamento = ehOrcamento(pai?.titulo ?? item.titulo);
   const conversa = zap(d, `Olá, eu vim pelo Orbibox da ${d.nome}. Quero saber mais sobre ${item.titulo}.`);
-  const motivo = prato || /rod[ií]zio|buffet/i.test(item.titulo) ? null : item.preco != null ? item.titulo : null;
+  // A reserva só leva um motivo quando é uma data especial com preço (Ano Novo), não um prato do dia a dia.
+  const base = pai ?? item;
+  const motivo = (prato && !pai) || base.preco == null ? null : base.titulo;
+  const comFoto = item.lista?.itens.filter((x) => x.fotos[0]) ?? [];
+  const semFoto = item.lista?.itens.filter((x) => !x.fotos[0]) ?? [];
   const zapPrincipal = (orcamento || !d.reserva) && !!d.whatsapp;
 
   async function compartilhar() {
@@ -126,7 +178,7 @@ export function FolhaItem({ d, item, prato, reservar }: { d: Dados; item: Item; 
     } catch { /* a pessoa fechou o compartilhar */ }
   }
   return (
-    <Folha rotulo={item.titulo}>
+    <Folha rotulo={item.titulo} memoria={item.id}>
       {item.fotos.length > 0 && (
         <div style={{ position: "relative" }}>
           <div className={s.galeria} onScroll={(e) => setFoto(Math.round(e.currentTarget.scrollLeft / Math.max(1, e.currentTarget.clientWidth)))}>
@@ -139,12 +191,22 @@ export function FolhaItem({ d, item, prato, reservar }: { d: Dados; item: Item; 
         <div style={{ display: "flex", gap: 8, alignItems: "flex-start" }}>
           <div style={{ flex: 1, minWidth: 0 }}>
             <h2 className={s.tituloFolha} style={{ paddingTop: 6 }}>{item.titulo}</h2>
+            {pai && <p className={s.apoio} style={{ marginTop: 4 }}>{pai.titulo}</p>}
             {item.preco != null && <p style={{ margin: "8px 0 0", fontSize: 20, fontWeight: 600 }}>{reais(item.preco)}</p>}
           </div>
           <button type="button" className={s.redondo} aria-pressed={curtiu} aria-label={curtiu ? "Descurtir" : "Curtir"} style={{ color: curtiu ? "#c4202f" : undefined }} onClick={() => guardar("curtidas", curtiu ? curtidas.filter((x) => x !== item.id) : [...curtidas, item.id])}><Ic n="coracao" cheio={curtiu} /></button>
           <button type="button" className={s.redondo} aria-label={copiado ? "Link copiado" : "Compartilhar"} onClick={compartilhar}><Ic n={copiado ? "certo" : "compartilhar"} /></button>
         </div>
         {item.descricao && <p style={{ margin: 0, fontSize: 16, lineHeight: 1.55, color: "#3f3f3f", whiteSpace: "pre-line" }}>{item.descricao}</p>}
+        {!!item.destaques?.length && <ul className={s.destaques}>{item.destaques.map((x) => <li key={x}><Ic n="certo" t={18} />{x}</li>)}</ul>}
+        {item.anexos?.map((a) => <a key={a.url} className={s.pilula} style={{ alignSelf: "flex-start" }} href={a.url} target="_blank" rel="noopener noreferrer"><Ic n="arquivo" t={20} />{a.nome}</a>)}
+        {item.lista && (
+          <section aria-label={item.lista.titulo}>
+            <div className={s.linhaTitulo} style={{ marginBottom: 10 }}><h3 className={s.h2}>{item.lista.titulo}</h3><span style={{ fontSize: 14, color: "var(--suave)" }}>{item.lista.itens.length}</span></div>
+            <div className={s.grade}>{comFoto.map((x, n) => { const largo = comFoto.length % 2 === 1 && n === 0; return <CardFoto key={x.id} nome={x.nome} sub={x.esgotado ? "Esgotado" : x.preco != null ? reais(x.preco) : null} foto={x.fotos[0]} largo={largo} alto={largo ? 210 : 176} onClick={(e) => { lembrarRolagem(item.id, e.currentTarget); abrir("opcao", `${item.id}~${x.id}`); }} />; })}</div>
+            {semFoto.length > 0 && <p className={s.apoio} style={{ marginTop: comFoto.length ? 12 : 0, fontSize: 15 }}>{comFoto.length ? "Também tem " : ""}{semFoto.map((x) => x.preco != null ? `${x.nome} (${reais(x.preco)})` : x.nome).join(", ")}.</p>}
+          </section>
+        )}
         {outros.length > 0 && (
           <div>
             <h3 style={{ margin: "4px 0 12px", fontSize: 15, fontWeight: 700 }}>Veja também</h3>
@@ -355,6 +417,7 @@ export function Casa({ d }: { d: Dados }) {
 
       {acoes.length > 0 && <div className={s.atalhos} style={{ gridTemplateColumns: `repeat(${acoes.length}, 1fr)` }}>{acoes.map((a) => <BotaoAcao key={a.id} a={a} className={s.atalho}><span className={s.redondo}><Ic n={a.icone} /></span>{a.nome}</BotaoAcao>)}</div>}
 
+      <Linha icone="alca" titulo="Escolher as bolinhas" sub="Ajuste do painel, aqui para teste" onClick={() => abrir("bolinhas")} />
       <Linha icone="ajuste" titulo="Escolher o botão flutuante" sub="Ajuste do painel, aqui para teste" onClick={() => abrir("botao")} />
       <Rodape d={d} />
     </div>

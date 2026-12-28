@@ -1,11 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
 import { numeroWa } from "@/lib/whatsapp";
 import s from "./vitrine.module.css";
 
-export type Item = { id: string; titulo: string; descricao: string | null; preco: number | null; fotos: string[] };
+export type Item = { id: string; titulo: string; descricao: string | null; preco: number | null; fotos: string[]; destaques?: string[]; anexos?: { url: string; nome: string }[]; lista?: { titulo: string; itens: SubItem[] } | null };
+/** Opção dentro de um item (os cortes do Rodízio, os pratos do Ano Novo). */
+export type SubItem = { id: string; nome: string; descricao: string | null; preco: number | null; fotos: string[]; esgotado: boolean };
 export type Prato = { id: string; nome: string; descricao: string | null; foto: string | null; preco: number | null };
 export type Voucher = { id: string; titulo: string; descricao: string | null; foto: string | null; dias: number | null; total: number | null; restam: number | null };
 export type Dados = {
@@ -13,6 +15,8 @@ export type Dados = {
   nome: string; slug: string; logo: string | null; endereco: string | null; whatsapp: string | null; instagram: string | null; site: string | null; telefone: string | null; aberto: boolean; horario: string;
   sobre: string | null; diferenciais: { titulo: string; texto: string | null }[]; pagamentos: string[]; perguntas: string[];
   nota: number | null; avaliacoes: number; fas: number; depoimentos: { id: string; nome: string; nota: number; texto: string }[];
+  /** Bolinhas da página inicial, na ordem do painel. */
+  bolinhas: string[]; links: { id: string; nome: string; url: string }[];
   delivery: { id: string; nome: string; url: string }[]; materiais: { id: string; titulo: string; descricao: string; url: string; contato: boolean }[];
   itens: Item[]; secoes: { id: string; nome: string; pratos: Prato[] }[]; pdf: string | null; vouchers: Voucher[];
   clube: { nome: string; usos: number } | null;
@@ -52,6 +56,9 @@ const I = {
   whats: "M4 20l1.3-4A8 8 0 1 1 8.200 18.900zM9.300 8.600c-.5 2.900 2.900 6.500 6 6.100.7-.1 1.100-.9.9-1.500l-1.700-.8-1 .9c-1.100-.4-2-1.300-2.400-2.400l.9-1-.8-1.700c-.7-.2-1.700-.2-1.900.4z",
   rota: "M20 4 4 10.800l6.700 2.500L13.200 20z",
   ajuste: "M4 8h9M17 8h3M4 16h3M11 16h9M15 10.200a2.200 2.200 0 1 0 0-4.400 2.200 2.200 0 0 0 0 4.400zM9 18.200a2.200 2.200 0 1 0 0-4.400 2.200 2.200 0 0 0 0 4.400z",
+  subir: "M12 19V5.500M6.500 11 12 5.500l5.500 5.500",
+  link: "M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1",
+  alca: "M5 9h14M5 15h14",
   certo: "M5.500 12.500l4.300 4.300 8.700-9.300",
   copiar: "M9 9h10v10H9zM5 15V5h10",
   instagram: "M8.5 4h7A4.5 4.5 0 0 1 20 8.5v7a4.5 4.5 0 0 1-4.5 4.5h-7A4.5 4.5 0 0 1 4 15.5v-7A4.5 4.5 0 0 1 8.5 4zM12 15.4a3.4 3.4 0 1 0 0-6.8 3.4 3.4 0 0 0 0 6.8zM16.7 7.3h.01",
@@ -79,6 +86,8 @@ export const assinar = (f: () => void) => {
   window.addEventListener(AVISO, f);
   return () => { window.removeEventListener("popstate", f); window.removeEventListener(AVISO, f); };
 };
+/** Rolagem de cada folha de item, guardada ao entrar em uma opção de dentro dela. */
+const rolagens = new Map<string, number>();
 /** Quantos passos e folhas há atrás desta posição. Fica no histórico, então o voltar do celular nunca descompassa. */
 type Marca = { p: number; f: number };
 const marca = (): Marca => (window.history.state as { jnd?: Marca } | null)?.jnd ?? { p: 0, f: 0 };
@@ -93,6 +102,7 @@ export function ir(tela: string) {
 }
 /** Abre uma folha por cima da tela atual (item, voucher, chat...). */
 export function abrir(tipo: string, id = "1") {
+  if (tipo === "item") rolagens.delete(id);
   const m = marca();
   window.history.pushState({ jnd: { p: m.p + 1, f: m.f + 1 } }, "", `#${partes()[0]}/${tipo}/${encodeURIComponent(id)}`);
   avisar();
@@ -125,7 +135,7 @@ export const SEM_CONTATO: Contato = { nome: "", tel: "" };
 export const telOk = (t: string) => t.replace(/\D/g, "").length >= 10;
 
 /* ---------- peças ---------- */
-export function CardFoto({ nome, sub, foto, largo, alto = 196, onClick }: { nome: string; sub?: string | null; foto: string | null; largo?: boolean; alto?: number; onClick: () => void }) {
+export function CardFoto({ nome, sub, foto, largo, alto = 196, onClick }: { nome: string; sub?: string | null; foto: string | null; largo?: boolean; alto?: number; onClick: (e: MouseEvent<HTMLButtonElement>) => void }) {
   return (
     <button type="button" className={`${s.foto} ${s.sombra} ${s.toque}`} style={{ height: alto, borderRadius: 28, gridColumn: largo ? "1 / -1" : undefined }} onClick={onClick}>
       {foto && <Image src={foto} alt="" fill sizes={largo ? "440px" : "220px"} />}
@@ -137,13 +147,17 @@ export function CardFoto({ nome, sub, foto, largo, alto = 196, onClick }: { nome
   );
 }
 
-export function Folha({ rotulo, cheia, children }: { rotulo: string; cheia?: boolean; children: ReactNode }) {
+/** Onde a folha estava rolada antes de abrir uma opção de dentro dela; ao voltar, retoma dali. */
+export function lembrarRolagem(chave: string, el: Element) { rolagens.set(chave, el.closest("[role=dialog]")?.scrollTop ?? 0); }
+
+export function Folha({ rotulo, cheia, memoria, children }: { rotulo: string; cheia?: boolean; memoria?: string; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const antes = document.activeElement as HTMLElement | null;
     const rolagem = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     ref.current?.focus({ preventScroll: true });
+    if (memoria && rolagens.has(memoria) && ref.current) { ref.current.scrollTop = rolagens.get(memoria) ?? 0; rolagens.delete(memoria); }
     const tecla = (e: KeyboardEvent) => {
       if (e.key === "Escape") fecharFolha();
       if (e.key !== "Tab" || !ref.current) return;
@@ -154,7 +168,7 @@ export function Folha({ rotulo, cheia, children }: { rotulo: string; cheia?: boo
     };
     window.addEventListener("keydown", tecla);
     return () => { window.removeEventListener("keydown", tecla); document.body.style.overflow = rolagem; antes?.focus?.({ preventScroll: true }); };
-  }, []);
+  }, [memoria]);
   return (
     <div className={s.folha}>
       <button type="button" className={s.fundo} aria-label="Fechar" tabIndex={-1} onClick={fecharFolha} />

@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { abrir, assinar, Brilho, CardFoto, Ic, ir, reais, semAcento, type Dados, type Item, type NomeIcone } from "./base";
 import { Cardapio, Presente, Reservar } from "./fluxos";
-import { acoesDe, BotaoAcao, Casa, Flutuante, FolhaAvaliar, FolhaBotao, FolhaCadastro, FolhaCartao, FolhaDelivery, FolhaItem, FolhaMateriais, FolhaOrbi, FolhaRota, FolhaVoucher, Rodape, Vantagens, type Acao, type Fala } from "./recursos";
+import { acoesDe, Bolinhas, BotaoAcao, Casa, Flutuante, FolhaAvaliar, FolhaBolinhas, FolhaBotao, FolhaCadastro, FolhaCartao, FolhaDelivery, FolhaItem, FolhaMateriais, FolhaOrbi, FolhaRota, FolhaVoucher, Rodape, Vantagens, type Acao, type Fala } from "./recursos";
 import s from "./vitrine.module.css";
 
 const ABAS: { id: string; nome: string; icone: NomeIcone }[] = [
@@ -50,7 +50,10 @@ export function VitrineNova({ d }: { d: Dados }) {
 
   const pratos = d.secoes.flatMap((x) => x.pratos);
   const prato = tipo === "prato" ? pratos.find((p) => p.id === id) : undefined;
-  const item: Item | undefined = tipo === "item" ? d.itens.find((i) => i.id === id)
+  const [idPai, idOpcao] = tipo === "opcao" ? id.split("~") : [];
+  const pai = idPai ? d.itens.find((i) => i.id === idPai) : undefined;
+  const opcao = pai?.lista?.itens.find((x) => x.id === idOpcao);
+  const item: Item | undefined = opcao ? { ...opcao, titulo: opcao.nome } : tipo === "item" ? d.itens.find((i) => i.id === id)
     : prato ? { id: prato.id, titulo: prato.nome, descricao: prato.descricao, preco: prato.preco, fotos: prato.foto ? [prato.foto] : [] } : undefined;
   const voucher = tipo === "voucher" ? d.vouchers.find((v) => v.id === id) : undefined;
   const fluxo = tela === "reservar" || tela === "presente";
@@ -72,7 +75,7 @@ export function VitrineNova({ d }: { d: Dados }) {
         {/* Reservar e Presente têm o próprio botão principal, então o flutuante sai da frente. */}
         {!fluxo && <Flutuante d={d} />}
       </div>
-      {item && <FolhaItem key={item.id} d={d} item={item} prato={!!prato} reservar={reservar} />}
+      {item && <FolhaItem key={item.id} d={d} item={item} prato={!!prato || !!opcao} pai={opcao ? pai : undefined} reservar={reservar} />}
       {voucher && <FolhaVoucher key={voucher.id} d={d} v={voucher} reservar={reservar} />}
       {tipo === "orbi" && <FolhaOrbi d={d} falas={falas} pensando={pensando} perguntar={perguntar} />}
       {tipo === "rota" && d.endereco && <FolhaRota endereco={d.endereco} />}
@@ -81,6 +84,7 @@ export function VitrineNova({ d }: { d: Dados }) {
       {tipo === "cartao" && d.clube && <FolhaCartao clube={d.clube} />}
       {tipo === "delivery" && d.delivery.length > 0 && <FolhaDelivery d={d} />}
       {tipo === "materiais" && d.materiais.length > 0 && <FolhaMateriais d={d} />}
+      {tipo === "bolinhas" && <FolhaBolinhas d={d} />}
       {tipo === "botao" && <FolhaBotao d={d} />}
     </div>
   );
@@ -94,8 +98,6 @@ function Inicio({ d, perguntar }: { d: Dados; perguntar: (t: string) => void }) 
   const pilulas = [achar(/rodizio/), achar(/buffet/), achar(/drink/), achar(/sobremesa/), achar(/adega/)].filter((i): i is Item => !!i);
   const ocasioes = [achar(/natal/), achar(/ano novo/), achar(/pacote/), achar(/evento/)].filter((i): i is Item => !!i);
   const acoes = useMemo(() => acoesDe(d), [d]);
-  // O menu, a busca e o botão flutuante já cobrem estes; os atalhos mostram o resto.
-  const atalhos = acoes.filter((a) => !["orbi", "cardapio", "voucher", "novidades"].includes(a.id));
 
   const q = semAcento(busca.trim());
   const resultados = useMemo(() => {
@@ -105,6 +107,8 @@ function Inicio({ d, perguntar }: { d: Dados; perguntar: (t: string) => void }) 
     const nova = (id: string, nome: string, t: string): Acao => ({ id, nome, icone: "cardapio", busca: "", fazer: () => abrir(t, id) });
     for (const i of d.itens) if (semAcento(`${i.titulo} ${i.descricao ?? ""}`).includes(q)) r.push({ chave: i.id, nome: i.titulo, sub: null, foto: i.fotos[0] ?? null, acao: nova(i.id, i.titulo, "item") });
     for (const x of d.secoes) for (const p of x.pratos) if (semAcento(`${p.nome} ${p.descricao ?? ""} ${x.nome}`).includes(q)) r.push({ chave: p.id, nome: p.nome, sub: x.nome, foto: p.foto, acao: nova(p.id, p.nome, "prato") });
+    // Opções de dentro dos itens (leitão, chopp...), sem repetir o que o cardápio já achou.
+    for (const i of d.itens) for (const x of i.lista?.itens ?? []) if (semAcento(`${x.nome} ${x.descricao ?? ""}`).includes(q) && !r.some((y) => semAcento(y.nome) === semAcento(x.nome))) r.push({ chave: `${i.id}~${x.id}`, nome: x.nome, sub: i.titulo, foto: x.fotos[0] ?? null, acao: nova(`${i.id}~${x.id}`, x.nome, "opcao") });
     return r.slice(0, 6);
   }, [q, d, acoes]);
 
@@ -168,7 +172,7 @@ function Inicio({ d, perguntar }: { d: Dados; perguntar: (t: string) => void }) 
         </button>
       )}
 
-      <div className={s.atalhos}>{atalhos.map((a) => <BotaoAcao key={a.id} a={a} className={s.atalho}><span className={s.redondo}><Ic n={a.icone} /></span>{a.nome.replace("Reservar mesa", "Reservar").replace("Como chegar", "Rota")}</BotaoAcao>)}</div>
+      <Bolinhas d={d} />
 
       {ocasioes.length > 0 && (
         <section>
