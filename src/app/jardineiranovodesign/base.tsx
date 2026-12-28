@@ -15,8 +15,8 @@ export type Dados = {
   nome: string; slug: string; logo: string | null; endereco: string | null; whatsapp: string | null; instagram: string | null; site: string | null; telefone: string | null; aberto: boolean; horario: string;
   sobre: string | null; diferenciais: { titulo: string; texto: string | null }[]; pagamentos: string[]; perguntas: string[];
   nota: number | null; avaliacoes: number; fas: number; depoimentos: { id: string; nome: string; nota: number; texto: string }[];
-  /** Bolinhas da página inicial, na ordem do painel. */
-  bolinhas: string[]; links: { id: string; nome: string; url: string }[];
+  /** Botões de link próprios do painel (sem contar Instagram e site). */
+  links: { id: string; nome: string; url: string }[];
   delivery: { id: string; nome: string; url: string }[]; materiais: { id: string; titulo: string; descricao: string; url: string; contato: boolean }[];
   itens: Item[]; secoes: { id: string; nome: string; pratos: Prato[] }[]; pdf: string | null; vouchers: Voucher[];
   clube: { nome: string; usos: number } | null;

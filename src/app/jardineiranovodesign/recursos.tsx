@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { VoucherQRCode } from "@/components/mobile/VoucherQRCode";
 import { useArrastarOrdem } from "@/lib/useArrastarOrdem";
 import { consultaMapa } from "@/lib/enderecoMapa";
@@ -19,6 +19,7 @@ export function acoesDe(d: Dados): Acao[] {
     d.secoes.length > 0 && { id: "cardapio", nome: "Cardápio", icone: "cardapio", busca: "cardapio menu pratos", fazer: () => ir("cardapio") },
     d.delivery.length > 0 && { id: "delivery", nome: "Delivery", icone: "moto", busca: "delivery entrega ifood rappi pedir", fazer: () => abrir("delivery") },
     d.vouchers.length > 0 && { id: "voucher", nome: "Vouchers", icone: "oferta", busca: "voucher oferta desconto cortesia promocao", fazer: () => ir("vouchers") },
+    !!d.clube && { id: "fidelidade", nome: "Fidelidade", icone: "coroa", busca: "fidelidade clube pontos cartao", fazer: () => abrir("cartao") },
     !!d.gift && { id: "presente", nome: "Presentear", icone: "presente", busca: "presente presentear gift card vale", fazer: () => ir("presente") },
     !!d.endereco && { id: "rota", nome: "Como chegar", icone: "mapa", busca: "endereco mapa como chegar rota waze estacionamento", fazer: () => abrir("rota") },
     !!d.telefone && { id: "ligar", nome: "Ligar", icone: "telefone", busca: "ligar telefone", url: `tel:${d.telefone}` },
@@ -31,59 +32,83 @@ export function acoesDe(d: Dados): Acao[] {
   ];
   return [...l.filter((a): a is Acao => !!a), ...d.links.map((x): Acao => ({ id: x.id, nome: x.nome, icone: "link", busca: semAcento(x.nome), url: x.url }))];
 }
-/** Bolinhas da página inicial: as ações e também qualquer item do catálogo, com a foto dele. */
-export function bolinhasDe(d: Dados): Acao[] {
+/** O que pode virar tag: as ações e também qualquer item do catálogo, com a foto dele. */
+function opcoesDeTag(d: Dados): Acao[] {
   return [...acoesDe(d), ...d.itens.map((i): Acao => ({ id: `item:${i.id}`, nome: i.titulo, icone: "cardapio", busca: "", foto: i.fotos[0], fazer: () => abrir("item", i.id) }))];
 }
-const CURTO: Record<string, string> = { reservar: "Reservar", rota: "Rota" };
-export function Bolinhas({ d }: { d: Dados }) {
-  const ids = useGuardado<string[]>("bolinhas", d.bolinhas);
-  const todas = bolinhasDe(d);
-  const lista = ids.map((i) => todas.find((a) => a.id === i)).filter((a): a is Acao => !!a);
+
+/* ---------- tags da página inicial: compridas, de cor cheia, nunca repetem o botão flutuante ---------- */
+const CORES = [
+  { hex: "#9b1b30", nome: "Cereja" }, { hex: "#1e5a43", nome: "Verde" }, { hex: "#111111", nome: "Preto" },
+  { hex: "#1e4e8c", nome: "Azul" }, { hex: "#8a4b08", nome: "Âmbar" }, { hex: "#6a1fb8", nome: "Roxo" },
+];
+type Tag = { id: string; cor: string };
+/** Começa com voucher e fidelidade, mais o que o negócio tem e não caberia em outro lugar (delivery, materiais, links próprios). */
+function useTags(d: Dados) {
+  const padrao = useMemo(() => ["voucher", "fidelidade", "delivery", "materiais", ...d.links.map((l) => l.id)].map((id, n): Tag => ({ id, cor: CORES[n % CORES.length].hex })), [d]);
+  const salvas = useGuardado<Tag[]>("tags", padrao);
+  const flutuante = useGuardado<string[]>("flutuante", FLUTUANTE_PADRAO);
+  const opcoes = opcoesDeTag(d);
+  const tags = salvas.flatMap((t) => { const a = opcoes.find((o) => o.id === t.id); return a && !flutuante.includes(t.id) ? [{ ...t, a }] : []; });
+  const livres = opcoes.filter((o) => !flutuante.includes(o.id) && !tags.some((t) => t.id === o.id));
+  return { tags, livres, padrao };
+}
+function detalhe(d: Dados, id: string): string | null {
+  if (id === "voucher") return d.vouchers.length === 1 ? d.vouchers[0].titulo : `${d.vouchers.length} para você`;
+  if (id === "fidelidade") return "Meu cartão";
+  if (id === "delivery") return d.delivery.map((x) => x.nome).slice(0, 2).join(", ");
+  return null;
+}
+export function Tags({ d }: { d: Dados }) {
+  const { tags } = useTags(d);
+  if (tags.length === 0) return null;
   return (
-    <div className={s.bolinhas} role="group" aria-label="Atalhos">
-      {lista.map((a) => <BotaoAcao key={a.id} a={a} className={s.atalho}><span className={s.redondo}>{a.foto ? <Image src={a.foto} alt="" width={128} height={128} /> : <Ic n={a.icone} t={24} />}</span><span className={s.atalhoNome}>{CURTO[a.id] ?? a.nome}</span></BotaoAcao>)}
-      <button type="button" className={s.atalho} onClick={() => abrir("bolinhas")}><span className={`${s.redondo} ${s.editar}`}><Ic n="ajuste" t={24} /></span><span className={s.atalhoNome} style={{ color: "var(--suave)" }}>Editar</span></button>
+    <div className={`${s.tags} ${tags.length > 2 ? s.tagsRolam : ""}`} role="group" aria-label="Destaques">
+      {tags.map(({ id, cor, a }) => {
+        const sub = detalhe(d, id);
+        return <BotaoAcao key={id} a={a} cor={cor} className={s.tag}><span className={s.tagIcone}>{a.foto ? <Image src={a.foto} alt="" width={96} height={96} /> : <Ic n={a.icone} t={24} />}</span><span className={s.tagTexto}><b>{a.nome}</b>{sub && <span>{sub}</span>}</span></BotaoAcao>;
+      })}
     </div>
   );
 }
-export function FolhaBolinhas({ d }: { d: Dados }) {
-  const ids = useGuardado<string[]>("bolinhas", d.bolinhas);
-  const todas = bolinhasDe(d);
-  const usadas = ids.map((i) => todas.find((a) => a.id === i)).filter((a): a is Acao => !!a);
-  const chaves = usadas.map((a) => a.id);
-  const salvar = (l: string[]) => guardar("bolinhas", l);
-  const arrastar = useArrastarOrdem(chaves, salvar, "bolinhas");
-  const fora = todas.filter((a) => !chaves.includes(a.id));
-  const subir = (n: number) => { const l = [...chaves]; [l[n - 1], l[n]] = [l[n], l[n - 1]]; salvar(l); };
-  const Rosto = ({ a }: { a: Acao }) => <span className={s.bolinha} style={{ background: "#f0f0f0", display: "flex", alignItems: "center", justifyContent: "center" }}>{a.foto ? <Image src={a.foto} alt="" fill sizes="40px" /> : <Ic n={a.icone} t={20} />}</span>;
+export function FolhaTags({ d }: { d: Dados }) {
+  const { tags, livres, padrao } = useTags(d);
+  const salvar = (l: Tag[]) => guardar("tags", l.map(({ id, cor }) => ({ id, cor })));
+  const chaves = tags.map((t) => t.id);
+  const arrastar = useArrastarOrdem(chaves, (l) => salvar(l.flatMap((id) => tags.filter((t) => t.id === id))), "tags");
+  const subir = (n: number) => { const l = [...tags]; [l[n - 1], l[n]] = [l[n], l[n - 1]]; salvar(l); };
+  const nomeCor = (hex: string) => CORES.find((c) => c.hex === hex)?.nome ?? "Preto";
+  const proxima = (hex: string) => CORES[(CORES.findIndex((c) => c.hex === hex) + 1) % CORES.length].hex;
   return (
-    <Folha rotulo="Bolinhas da página inicial">
+    <Folha rotulo="Tags da página inicial">
       <div className={s.painelCorpo} style={{ paddingTop: 28 }}>
-        <div style={{ paddingRight: 56 }}><h2 className={s.tituloFolha}>Bolinhas</h2><p className={s.apoio} style={{ marginTop: 6 }}>Segure e arraste para mudar a ordem.</p></div>
-        <ul className={s.ordem}>
-          {arrastar.ordenar(usadas, (a) => a.id).map((a, n) => (
-            <li key={a.id} {...arrastar.alvo(a.id)} {...arrastar.alca(a.id)} className={arrastar.arrastando === a.id ? s.levantado : ""}>
-              <span style={{ color: "#8a8a8a", display: "flex" }}><Ic n="alca" t={20} /></span><Rosto a={a} /><span className={s.ordemNome}>{a.nome}</span>
-              <button type="button" data-sem-arrastar className={s.mini} disabled={n === 0} aria-label={`Subir ${a.nome}`} onClick={() => subir(n)}><Ic n="subir" t={18} /></button>
-              <button type="button" data-sem-arrastar className={s.mini} aria-label={`Tirar ${a.nome}`} onClick={() => salvar(chaves.filter((x) => x !== a.id))}><Ic n="fechar" t={18} /></button>
+        <div style={{ paddingRight: 56 }}><h2 className={s.tituloFolha}>Tags de destaque</h2><p className={s.apoio} style={{ marginTop: 6 }}>Toque na cor para trocar. Segure e arraste para ordenar.</p></div>
+        {tags.length > 0 && <ul className={s.ordem}>
+          {arrastar.ordenar(tags, (t) => t.id).map((t, n) => (
+            <li key={t.id} {...arrastar.alvo(t.id)} {...arrastar.alca(t.id)} className={arrastar.arrastando === t.id ? s.levantado : ""}>
+              <span style={{ color: "#8a8a8a", display: "flex" }}><Ic n="alca" t={20} /></span>
+              <button type="button" data-sem-arrastar className={s.corTag} style={{ background: t.cor }} aria-label={`Cor de ${t.a.nome}: ${nomeCor(t.cor)}. Trocar`} onClick={() => salvar(tags.map((x) => x.id === t.id ? { ...x, cor: proxima(x.cor) } : x))}><Ic n={t.a.icone} t={20} /></button>
+              <span className={s.ordemNome}>{t.a.nome}</span>
+              <button type="button" data-sem-arrastar className={s.mini} disabled={n === 0} aria-label={`Subir ${t.a.nome}`} onClick={() => subir(n)}><Ic n="subir" t={18} /></button>
+              <button type="button" data-sem-arrastar className={s.mini} aria-label={`Tirar ${t.a.nome}`} onClick={() => salvar(tags.filter((x) => x.id !== t.id))}><Ic n="fechar" t={18} /></button>
             </li>
           ))}
-        </ul>
-        {fora.length > 0 && <div><h3 style={{ margin: "4px 0 12px", fontSize: 15, fontWeight: 700 }}>Adicionar</h3><div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>{fora.map((a) => <button key={a.id} type="button" className={`${s.pilula} ${s.pilulaFoto}`} style={{ maxWidth: "100%" }} aria-label={`Adicionar ${a.nome}`} onClick={() => salvar([...chaves, a.id])}><Rosto a={a} /><span className={s.ordemNome}>{a.nome}</span><Ic n="mais" t={16} /></button>)}</div></div>}
-        <button type="button" className={s.link} style={{ alignSelf: "center" }} onClick={() => salvar(d.bolinhas)}>Voltar à ordem do painel</button>
+        </ul>}
+        {livres.length > 0 && <div><h3 style={{ margin: "4px 0 12px", fontSize: 15, fontWeight: 700 }}>Adicionar</h3><div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>{livres.map((a) => <button key={a.id} type="button" className={`${s.pilula} ${s.pilulaFoto}`} style={{ maxWidth: "100%" }} aria-label={`Adicionar ${a.nome}`} onClick={() => salvar([...tags, { id: a.id, cor: CORES[tags.length % CORES.length].hex }])}><span className={s.bolinha} style={{ background: "#f0f0f0", display: "flex", alignItems: "center", justifyContent: "center" }}>{a.foto ? <Image src={a.foto} alt="" fill sizes="40px" /> : <Ic n={a.icone} t={20} />}</span><span className={s.ordemNome}>{a.nome}</span><Ic n="mais" t={16} /></button>)}</div></div>}
+        <p className={s.apoio}>O que já está no botão flutuante não aparece aqui, para não repetir.</p>
+        <button type="button" className={s.link} style={{ alignSelf: "center" }} onClick={() => salvar(padrao)}>Voltar ao padrão</button>
       </div>
       <div className={s.rodape}><button type="button" className={s.botaoGrande} onClick={fecharFolha}>Pronto</button></div>
     </Folha>
   );
 }
-export function BotaoAcao({ a, className, children, depois, ...resto }: { a: Acao; className?: string; children: ReactNode; depois?: () => void; role?: string }) {
-  if (a.url) return <a {...resto} className={className} href={a.url} {...(a.url.startsWith("tel:") ? {} : { target: "_blank", rel: "noopener noreferrer" })} onClick={depois}>{children}</a>;
-  return <button {...resto} type="button" className={className} onClick={() => { depois?.(); a.fazer?.(); }}>{children}</button>;
+export function BotaoAcao({ a, className, cor, children, depois, ...resto }: { a: Acao; className?: string; cor?: string; children: ReactNode; depois?: () => void; role?: string }) {
+  if (a.url) return <a {...resto} style={cor ? { background: cor } : undefined} className={className} href={a.url} {...(a.url.startsWith("tel:") ? {} : { target: "_blank", rel: "noopener noreferrer" })} onClick={depois}>{children}</a>;
+  return <button {...resto} type="button" style={cor ? { background: cor } : undefined} className={className} onClick={() => { depois?.(); a.fazer?.(); }}>{children}</button>;
 }
 
 /* ---------- botão flutuante: quem cuida do Orbibox escolhe o que ele faz ---------- */
-export const FLUTUANTE_PADRAO = ["reservar", "orbi", "whatsapp", "presente"];
+export const FLUTUANTE_PADRAO = ["reservar", "orbi", "whatsapp", "presente", "rota"];
 const MAX_FLUTUANTE = 5;
 export function Flutuante({ d }: { d: Dados }) {
   const ids = useGuardado<string[]>("flutuante", FLUTUANTE_PADRAO);
@@ -417,7 +442,7 @@ export function Casa({ d }: { d: Dados }) {
 
       {acoes.length > 0 && <div className={s.atalhos} style={{ gridTemplateColumns: `repeat(${acoes.length}, 1fr)` }}>{acoes.map((a) => <BotaoAcao key={a.id} a={a} className={s.atalho}><span className={s.redondo}><Ic n={a.icone} /></span>{a.nome}</BotaoAcao>)}</div>}
 
-      <Linha icone="alca" titulo="Escolher as bolinhas" sub="Ajuste do painel, aqui para teste" onClick={() => abrir("bolinhas")} />
+      <Linha icone="alca" titulo="Escolher as tags" sub="Ajuste do painel, aqui para teste" onClick={() => abrir("tags")} />
       <Linha icone="ajuste" titulo="Escolher o botão flutuante" sub="Ajuste do painel, aqui para teste" onClick={() => abrir("botao")} />
       <Rodape d={d} />
     </div>

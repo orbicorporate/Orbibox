@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { abrir, assinar, Brilho, CardFoto, Ic, ir, reais, semAcento, type Dados, type Item, type NomeIcone } from "./base";
 import { Cardapio, Presente, Reservar } from "./fluxos";
-import { acoesDe, Bolinhas, BotaoAcao, Casa, Flutuante, FolhaAvaliar, FolhaBolinhas, FolhaBotao, FolhaCadastro, FolhaCartao, FolhaDelivery, FolhaItem, FolhaMateriais, FolhaOrbi, FolhaRota, FolhaVoucher, Rodape, Vouchers, type Acao, type Fala } from "./recursos";
+import { acoesDe, BotaoAcao, Casa, Flutuante, FolhaAvaliar, FolhaBotao, FolhaCadastro, FolhaCartao, FolhaDelivery, FolhaItem, FolhaMateriais, FolhaOrbi, FolhaRota, FolhaTags, FolhaVoucher, Rodape, Tags, Vouchers, type Acao, type Fala } from "./recursos";
 import s from "./vitrine.module.css";
 
 const ABAS: { id: string; nome: string; icone: NomeIcone }[] = [
@@ -84,7 +84,7 @@ export function VitrineNova({ d }: { d: Dados }) {
       {tipo === "cartao" && d.clube && <FolhaCartao clube={d.clube} />}
       {tipo === "delivery" && d.delivery.length > 0 && <FolhaDelivery d={d} />}
       {tipo === "materiais" && d.materiais.length > 0 && <FolhaMateriais d={d} />}
-      {tipo === "bolinhas" && <FolhaBolinhas d={d} />}
+      {tipo === "tags" && <FolhaTags d={d} />}
       {tipo === "botao" && <FolhaBotao d={d} />}
     </div>
   );
@@ -156,9 +156,7 @@ function Inicio({ d, perguntar }: { d: Dados; perguntar: (t: string) => void }) 
         </div>
       )}
 
-      <div className={s.pilulas}>
-        {pilulas.map((i) => <button key={i.id} type="button" className={`${s.pilula} ${s.pilulaFoto}`} onClick={() => abrir("item", i.id)}><span className={s.bolinha}>{i.fotos[0] && <Image src={i.fotos[0]} alt="" fill sizes="40px" />}</span>{i.titulo.split(" ")[0]}</button>)}
-      </div>
+      <Tags d={d} />
 
       {principal && (
         <button type="button" className={`${s.foto} ${s.sombra} ${s.toque}`} style={{ height: 330, borderRadius: 36 }} onClick={() => abrir("item", principal.id)}>
@@ -172,7 +170,9 @@ function Inicio({ d, perguntar }: { d: Dados; perguntar: (t: string) => void }) 
         </button>
       )}
 
-      <Bolinhas d={d} />
+      <div className={s.pilulas}>
+        {pilulas.map((i) => <button key={i.id} type="button" className={`${s.pilula} ${s.pilulaFoto}`} onClick={() => abrir("item", i.id)}><span className={s.bolinha}>{i.fotos[0] && <Image src={i.fotos[0]} alt="" fill sizes="40px" />}</span>{i.titulo.split(" ")[0]}</button>)}
+      </div>
 
       {ocasioes.length > 0 && (
         <section>
@@ -181,13 +181,6 @@ function Inicio({ d, perguntar }: { d: Dados; perguntar: (t: string) => void }) 
         </section>
       )}
 
-      {d.vouchers[0] && (
-        <button type="button" className={`${s.card} ${s.toque} ${s.linha}`} onClick={() => abrir("voucher", d.vouchers[0].id)}>
-          <span className={s.bolinha} style={{ width: 60, height: 60 }}>{d.vouchers[0].foto && <Image src={d.vouchers[0].foto} alt="" fill sizes="60px" />}</span>
-          <span style={{ flex: 1, lineHeight: 1.3 }}><span style={{ display: "block", fontSize: 13, color: "var(--suave)" }}>Voucher cortesia</span><span style={{ fontSize: 17, fontWeight: 700 }}>{d.vouchers[0].titulo}</span></span>
-          <Ic n="avancar" />
-        </button>
-      )}
       <Rodape d={d} />
     </div>
   );

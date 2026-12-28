@@ -46,23 +46,13 @@ function listaDe(raw: unknown): Dados["itens"][number]["lista"] {
   const itens = (l?.itens ?? []).filter((x) => x.nome.trim()).map((x) => ({ id: x.id, nome: x.nome.trim(), descricao: x.descricao?.trim() || null, preco: x.preco ?? null, fotos: fotosDoItem(x), esgotado: !!x.esgotado }));
   return l && itens.length ? { titulo: l.titulo.trim() || "Opções", itens } : null;
 }
-const DO_BOTAO: Record<string, string> = { reserva: "reservar", whatsapp: "whatsapp", cupom: "voucher", gift: "presente", endereco: "rota", cardapio: "cardapio", delivery: "delivery", materiais: "materiais", avaliar: "avaliar", zara: "orbi" };
-const DA_CAIXA: Record<string, string> = { agent: "orbi", campaign: "presente", content: "casa" };
-/** Os botões ligados no painel, na ordem de lá, viram as bolinhas da página inicial. */
-function bolinhasDoPainel(caixas: { id: string; box_type: string; title: string | null; config: unknown }[]): Pick<Dados, "bolinhas" | "links"> {
-  const bolinhas: string[] = [], links: Dados["links"] = [];
-  let temSite = false;
-  for (const b of caixas) {
+/** Links próprios que o dono criou no painel, na ordem de lá. Instagram e site já têm lugar na tela A casa. */
+function linksDoPainel(caixas: { id: string; title: string | null; config: unknown }[]): Dados["links"] {
+  return caixas.flatMap((b) => {
     const c = (b.config ?? {}) as { action?: string; url?: string; label?: string };
-    let id = b.box_type === "custom" ? DO_BOTAO[c.action ?? ""] : DA_CAIXA[b.box_type];
-    if (b.box_type === "custom" && c.action === "link" && c.url) {
-      if (/^https:\/\/(www\.)?instagram\.com\//.test(c.url)) id = "instagram";
-      else if (!temSite && /site/i.test(c.label ?? "")) { id = "site"; temSite = true; }
-      else { id = `link:${b.id}`; links.push({ id, nome: c.label?.trim() || b.title?.trim() || "Link", url: /^https?:/i.test(c.url) ? c.url : `https://${c.url}` }); }
-    }
-    if (id && !bolinhas.includes(id)) bolinhas.push(id);
-  }
-  return { bolinhas, links };
+    if (c.action !== "link" || !c.url || /instagram\.com\//.test(c.url) || /site/i.test(c.label ?? "")) return [];
+    return [{ id: `link:${b.id}`, nome: c.label?.trim() || b.title?.trim() || "Link", url: /^https?:/i.test(c.url) ? c.url : `https://${c.url}` }];
+  });
 }
 
 /** Página de teste do novo visual. Só lê os dados reais da Jardineira; nenhum fluxo daqui grava nada. */
@@ -73,7 +63,7 @@ export default async function JardineiraNovoDesign() {
   const [neg, itens, botoes, vouchers, gift, reserva, orbi, resumo, avaliacoes] = await Promise.all([
     sb.from("businesses").select("name, slug, logo_url, address, contact_whatsapp, contact_phone, contact_site, about_business, differentials_cards, payment_methods").eq("id", NEGOCIO).maybeSingle(),
     sb.from("content_items").select("id, title, description, price, image_url, gallery_urls, starts_at, ends_at, lista, highlights, images").eq("business_id", NEGOCIO).eq("status", "published").order("position", { ascending: true }),
-    sb.from("smart_boxes").select("id, box_type, title, config").eq("business_id", NEGOCIO).eq("is_active", true).order("position", { ascending: true }),
+    sb.from("smart_boxes").select("id, title, config").eq("business_id", NEGOCIO).eq("is_active", true).order("position", { ascending: true }),
     sb.from("vouchers").select("id, title, description, image_url, expires_hours, quantity_total, quantity_claimed").eq("business_id", NEGOCIO).eq("is_active", true).eq("privado", false).order("created_at", { ascending: false }),
     sb.from("gift_settings").select("enabled, art_url, min_value_cents").eq("business_id", NEGOCIO).maybeSingle(),
     sb.from("reservas_config").select("dias, abre, fecha, intervalo_min, max_pessoas, dias_a_frente, antecedencia_min, aviso, datas_fechadas, fechar_feriados").eq("business_id", NEGOCIO).maybeSingle(),
@@ -108,7 +98,7 @@ export default async function JardineiraNovoDesign() {
     avaliacoes: r?.avaliacoes ?? 0,
     fas: r?.fas ?? 0,
     depoimentos: ((avaliacoes.data ?? []) as { id: string; nome: string | null; nota: number; comentario: string | null }[]).filter((a) => a.comentario?.trim()).map((a) => ({ id: a.id, nome: a.nome ?? "Cliente", nota: a.nota, texto: a.comentario!.trim() })),
-    ...bolinhasDoPainel(botoes.data ?? []),
+    links: linksDoPainel(botoes.data ?? []),
     delivery: appsAtivos((botao("delivery") as { apps?: unknown } | undefined)?.apps).map((a) => ({ id: a.id, nome: appPorId(a.id)!.nome, url: linkDoApp(a)! })),
     materiais: lerMateriais(botao("materiais")).map((m) => ({ id: m.id, titulo: m.titulo, descricao: m.descricao, url: m.url, contato: m.acesso === "contato" })),
     // Exemplo de design: o clube e os pontos ainda não são abertos ao público na Jardineira.
