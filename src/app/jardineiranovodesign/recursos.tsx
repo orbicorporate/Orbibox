@@ -18,7 +18,7 @@ export function acoesDe(d: Dados): Acao[] {
     !!d.whatsapp && { id: "whatsapp", nome: "WhatsApp", icone: "whats", busca: "whatsapp zap mensagem contato", url: zap(d, `Olá, eu vim pelo Orbibox da ${d.nome}`) },
     d.secoes.length > 0 && { id: "cardapio", nome: "Cardápio", icone: "cardapio", busca: "cardapio menu pratos", fazer: () => ir("cardapio") },
     d.delivery.length > 0 && { id: "delivery", nome: "Delivery", icone: "moto", busca: "delivery entrega ifood rappi pedir", fazer: () => abrir("delivery") },
-    d.vouchers.length > 0 && { id: "voucher", nome: "Vouchers", icone: "oferta", busca: "voucher oferta desconto cortesia promocao", fazer: () => ir("vantagens") },
+    d.vouchers.length > 0 && { id: "voucher", nome: "Vouchers", icone: "oferta", busca: "voucher oferta desconto cortesia promocao", fazer: () => ir("vouchers") },
     !!d.gift && { id: "presente", nome: "Presentear", icone: "presente", busca: "presente presentear gift card vale", fazer: () => ir("presente") },
     !!d.endereco && { id: "rota", nome: "Como chegar", icone: "mapa", busca: "endereco mapa como chegar rota waze estacionamento", fazer: () => abrir("rota") },
     !!d.telefone && { id: "ligar", nome: "Ligar", icone: "telefone", busca: "ligar telefone", url: `tel:${d.telefone}` },
@@ -223,7 +223,7 @@ export function FolhaItem({ d, item, prato, pai, reservar }: { d: Dados; item: I
   );
 }
 
-/* ---------- vantagens: vouchers, clube, pontos, presente e novidades ---------- */
+/* ---------- vouchers, clube, pontos, presente e novidades ---------- */
 type Pego = { id: string; titulo: string; ate: string | null };
 const SEM_VOUCHER: Pego[] = [];
 const valido = (p: Pego, agora: number) => !p.ate || new Date(p.ate).getTime() > agora;
@@ -239,12 +239,12 @@ function Linha({ icone, titulo, sub, onClick }: { icone: NomeIcone; titulo: stri
   );
 }
 
-export function Vantagens({ d }: { d: Dados }) {
+export function Vouchers({ d }: { d: Dados }) {
   const pegos = useGuardado<Pego[]>("vouchers", SEM_VOUCHER);
   const [agora] = useState(() => Date.now());
   return (
     <div className={s.tela}>
-      <h1 className={s.h1}>Vantagens para <b>voltar sempre</b></h1>
+      <h1 className={s.h1}>Vouchers para <b>voltar sempre</b></h1>
       {d.vouchers.map((v) => {
         const meu = pegos.find((p) => p.id === v.id && valido(p, agora));
         const fim = !meu && v.restam === 0;

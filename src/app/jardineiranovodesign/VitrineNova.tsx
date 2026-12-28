@@ -4,13 +4,13 @@ import Image from "next/image";
 import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { abrir, assinar, Brilho, CardFoto, Ic, ir, reais, semAcento, type Dados, type Item, type NomeIcone } from "./base";
 import { Cardapio, Presente, Reservar } from "./fluxos";
-import { acoesDe, Bolinhas, BotaoAcao, Casa, Flutuante, FolhaAvaliar, FolhaBolinhas, FolhaBotao, FolhaCadastro, FolhaCartao, FolhaDelivery, FolhaItem, FolhaMateriais, FolhaOrbi, FolhaRota, FolhaVoucher, Rodape, Vantagens, type Acao, type Fala } from "./recursos";
+import { acoesDe, Bolinhas, BotaoAcao, Casa, Flutuante, FolhaAvaliar, FolhaBolinhas, FolhaBotao, FolhaCadastro, FolhaCartao, FolhaDelivery, FolhaItem, FolhaMateriais, FolhaOrbi, FolhaRota, FolhaVoucher, Rodape, Vouchers, type Acao, type Fala } from "./recursos";
 import s from "./vitrine.module.css";
 
 const ABAS: { id: string; nome: string; icone: NomeIcone }[] = [
   { id: "", nome: "Início", icone: "inicio" },
   { id: "cardapio", nome: "Cardápio", icone: "cardapio" },
-  { id: "vantagens", nome: "Vantagens", icone: "oferta" },
+  { id: "vouchers", nome: "Vouchers", icone: "oferta" },
   { id: "casa", nome: "A casa", icone: "casa" },
 ];
 
@@ -20,7 +20,7 @@ export function VitrineNova({ d }: { d: Dados }) {
   let id = bruto;
   try { id = decodeURIComponent(bruto); } catch { /* endereço quebrado: usa como veio */ }
   // Endereço de tela que não existe (ou de recurso desligado) cai no início.
-  const existe: Record<string, boolean> = { cardapio: d.secoes.length > 0, vantagens: true, casa: true, reservar: !!d.reserva, presente: !!d.gift };
+  const existe: Record<string, boolean> = { cardapio: d.secoes.length > 0, vouchers: true, casa: true, reservar: !!d.reserva, presente: !!d.gift };
   const tela = existe[pedida] ? pedida : "";
   const abas = ABAS.filter((a) => a.id === "" || existe[a.id]);
 
@@ -62,7 +62,7 @@ export function VitrineNova({ d }: { d: Dados }) {
     <div className={s.palco}>
       <main className={s.coluna}>
         {tela === "cardapio" ? <Cardapio d={d} />
-          : tela === "vantagens" ? <Vantagens d={d} />
+          : tela === "vouchers" ? <Vouchers d={d} />
           : tela === "casa" ? <Casa d={d} />
           : tela === "presente" && d.gift ? <Presente d={d} gift={d.gift} />
           : tela === "reservar" && d.reserva ? <Reservar d={d} cfg={d.reserva} motivo={motivo} tirarMotivo={() => setMotivo(null)} />

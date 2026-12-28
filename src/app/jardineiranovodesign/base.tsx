@@ -93,7 +93,7 @@ type Marca = { p: number; f: number };
 const marca = (): Marca => (window.history.state as { jnd?: Marca } | null)?.jnd ?? { p: 0, f: 0 };
 const partes = () => window.location.hash.slice(1).split("/");
 const avisar = () => window.dispatchEvent(new Event(AVISO));
-/** Vai para uma tela: "" (início), cardapio, vantagens, casa, reservar, presente. */
+/** Vai para uma tela: "" (início), cardapio, vouchers, casa, reservar, presente. */
 export function ir(tela: string) {
   if (partes()[0] === tela && !partes()[1]) { window.scrollTo(0, 0); return; }
   window.history.pushState({ jnd: { p: marca().p + 1, f: 0 } }, "", tela ? `#${tela}` : window.location.pathname);
