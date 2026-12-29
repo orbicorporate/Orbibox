@@ -37,16 +37,17 @@ function opcoesDeTag(d: Dados): Acao[] {
   return [...acoesDe(d), ...d.itens.map((i): Acao => ({ id: `item:${i.id}`, nome: i.titulo, icone: "cardapio", busca: "", foto: i.fotos[0], fazer: () => abrir("item", i.id) }))];
 }
 
-/* ---------- tags da página inicial: compridas, de cor cheia, nunca repetem o botão flutuante ---------- */
+/* ---------- tags da página inicial: compridas, com a cor que o dono escolher, nunca repetem o botão flutuante ---------- */
+const SEM_COR = "#ffffff";
 const CORES = [
-  { hex: "#9b1b30", nome: "Cereja" }, { hex: "#1e5a43", nome: "Verde" }, { hex: "#111111", nome: "Preto" },
-  { hex: "#1e4e8c", nome: "Azul" }, { hex: "#8a4b08", nome: "Âmbar" }, { hex: "#6a1fb8", nome: "Roxo" },
+  { hex: "linear-gradient(135deg, #9a52ee, #5f18ad)", nome: "Roxo degradê" }, { hex: SEM_COR, nome: "Sem cor" }, { hex: "#111111", nome: "Preto" },
+  { hex: "#9b1b30", nome: "Cereja" }, { hex: "#1e5a43", nome: "Verde" }, { hex: "#1e4e8c", nome: "Azul" }, { hex: "#8a4b08", nome: "Âmbar" },
 ];
 type Tag = { id: string; cor: string };
 /** Começa com voucher e fidelidade, mais o que o negócio tem e não caberia em outro lugar (delivery, materiais, links próprios). */
 function useTags(d: Dados) {
   const padrao = useMemo(() => ["voucher", "fidelidade", "delivery", "materiais", ...d.links.map((l) => l.id)].map((id, n): Tag => ({ id, cor: CORES[n % CORES.length].hex })), [d]);
-  const salvas = useGuardado<Tag[]>("tags", padrao);
+  const salvas = useGuardado<Tag[]>("tags2", padrao);
   const flutuante = useGuardado<string[]>("flutuante", FLUTUANTE_PADRAO);
   const opcoes = opcoesDeTag(d);
   const tags = salvas.flatMap((t) => { const a = opcoes.find((o) => o.id === t.id); return a && !flutuante.includes(t.id) ? [{ ...t, a }] : []; });
@@ -66,14 +67,14 @@ export function Tags({ d }: { d: Dados }) {
     <div className={`${s.tags} ${tags.length > 2 ? s.tagsRolam : ""}`} role="group" aria-label="Destaques">
       {tags.map(({ id, cor, a }) => {
         const sub = detalhe(d, id);
-        return <BotaoAcao key={id} a={a} cor={cor} className={s.tag}><span className={s.tagIcone}>{a.foto ? <Image src={a.foto} alt="" width={96} height={96} /> : <Ic n={a.icone} t={24} />}</span><span className={s.tagTexto}><b>{a.nome}</b>{sub && <span>{sub}</span>}</span></BotaoAcao>;
+        return <BotaoAcao key={id} a={a} cor={cor} className={`${s.tag} ${cor === SEM_COR ? s.tagClara : ""}`}><span className={s.tagIcone}>{a.foto ? <Image src={a.foto} alt="" width={96} height={96} /> : <Ic n={a.icone} t={24} />}</span><span className={s.tagTexto}><b>{a.nome}</b>{sub && <span>{sub}</span>}</span></BotaoAcao>;
       })}
     </div>
   );
 }
 export function FolhaTags({ d }: { d: Dados }) {
   const { tags, livres, padrao } = useTags(d);
-  const salvar = (l: Tag[]) => guardar("tags", l.map(({ id, cor }) => ({ id, cor })));
+  const salvar = (l: Tag[]) => guardar("tags2", l.map(({ id, cor }) => ({ id, cor })));
   const chaves = tags.map((t) => t.id);
   const arrastar = useArrastarOrdem(chaves, (l) => salvar(l.flatMap((id) => tags.filter((t) => t.id === id))), "tags");
   const subir = (n: number) => { const l = [...tags]; [l[n - 1], l[n]] = [l[n], l[n - 1]]; salvar(l); };
@@ -87,7 +88,7 @@ export function FolhaTags({ d }: { d: Dados }) {
           {arrastar.ordenar(tags, (t) => t.id).map((t, n) => (
             <li key={t.id} {...arrastar.alvo(t.id)} {...arrastar.alca(t.id)} className={arrastar.arrastando === t.id ? s.levantado : ""}>
               <span style={{ color: "#8a8a8a", display: "flex" }}><Ic n="alca" t={20} /></span>
-              <button type="button" data-sem-arrastar className={s.corTag} style={{ background: t.cor }} aria-label={`Cor de ${t.a.nome}: ${nomeCor(t.cor)}. Trocar`} onClick={() => salvar(tags.map((x) => x.id === t.id ? { ...x, cor: proxima(x.cor) } : x))}><Ic n={t.a.icone} t={20} /></button>
+              <button type="button" data-sem-arrastar className={`${s.corTag} ${t.cor === SEM_COR ? s.corClara : ""}`} style={{ background: t.cor }} aria-label={`Cor de ${t.a.nome}: ${nomeCor(t.cor)}. Trocar`} onClick={() => salvar(tags.map((x) => x.id === t.id ? { ...x, cor: proxima(x.cor) } : x))}><Ic n={t.a.icone} t={20} /></button>
               <span className={s.ordemNome}>{t.a.nome}</span>
               <button type="button" data-sem-arrastar className={s.mini} disabled={n === 0} aria-label={`Subir ${t.a.nome}`} onClick={() => subir(n)}><Ic n="subir" t={18} /></button>
               <button type="button" data-sem-arrastar className={s.mini} aria-label={`Tirar ${t.a.nome}`} onClick={() => salvar(tags.filter((x) => x.id !== t.id))}><Ic n="fechar" t={18} /></button>
