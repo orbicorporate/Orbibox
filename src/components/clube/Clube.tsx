@@ -29,7 +29,7 @@ const chave = (slug: string) => `clube-pendente-${slug}`;
 /* =====================================================================
    Bloco da página inicial: Virar fã, curtir e as pílulas coloridas
    ===================================================================== */
-export function ClubeBloco({ businessId, slug, nome, logoUrl, heroAvatar = null, isOwner, ladoDono = false, slotTopo = null }: { businessId: string; slug: string; nome: string; logoUrl: string | null; heroAvatar?: string | null; isOwner: boolean; ladoDono?: boolean; slotTopo?: HTMLElement | null }) {
+export function ClubeBloco({ businessId, slug, nome, logoUrl, heroAvatar = null, isOwner, ladoDono = false, slotTopo = null, discreto = null }: { businessId: string; slug: string; nome: string; logoUrl: string | null; heroAvatar?: string | null; isOwner: boolean; ladoDono?: boolean; /** Página com botões próprios: o bloco não desenha nada, só cuida das folhas (abre por evento) e avisa quem é a pessoa. */ discreto?: ((resumo: Resumo, eu: Eu) => void) | null; slotTopo?: HTMLElement | null }) {
   const [resumo, setResumo] = useState<Resumo | null>(null);
   const [eu, setEu] = useState<Eu | null>(null);
   // Voltou do Google dizendo que aquele Google já tem conta: entra com ele direto (uma vez).
@@ -144,6 +144,16 @@ export function ClubeBloco({ businessId, slug, nome, logoUrl, heroAvatar = null,
     return () => window.removeEventListener("clube:pedir-fa", ouvir);
   }, [isOwner]);
 
+  // Botões da vitrine nova: "fa", "fas", "avaliacoes" ou "avaliar|nota".
+  const aoAbrir = useRef<(p: string) => void>(() => {});
+  useEffect(() => {
+    if (!discreto) return;
+    const ouvir = (ev: Event) => aoAbrir.current(String((ev as CustomEvent<string>).detail));
+    window.addEventListener("clube:abrir", ouvir);
+    return () => window.removeEventListener("clube:abrir", ouvir);
+  }, [discreto]);
+  useEffect(() => { if (discreto && resumo && eu) discreto(resumo, eu); }, [discreto, resumo, eu]);
+
   function pedirLogin(p: string, origem: DOMRect | null) {
     try { sessionStorage.setItem(chave(slug), p); } catch { /* ignora */ }
     setAberta({ tipo: "entrar", origem });
@@ -163,6 +173,13 @@ export function ClubeBloco({ businessId, slug, nome, logoUrl, heroAvatar = null,
     else { await virarFa(businessId, eu.userId); await curtirMarca(businessId, eu.userId, true); }
     await recarregar();
   }
+
+  // eslint-disable-next-line react-hooks/refs
+  aoAbrir.current = (p) => {
+    if (p === "fa") { if (!isOwner) void alternarFa(new DOMRect(window.innerWidth / 2, window.innerHeight, 0, 0)); }
+    else if (p === "fas" || p === "avaliacoes") setAberta({ tipo: p, origem: null });
+    else if (p.startsWith("avaliar|")) { if (eu.logado && eu.userId) setNotaHome(Number(p.split("|")[1]) || 5); else pedirLogin(p, null); }
+  };
 
   // Faixa discreta lá em cima, sem fundo: rostos e contagem de fãs, coração, e a nota (estrela colorida) com o balão de avaliações.
   const abrirAvaliacoes = (e: React.MouseEvent<HTMLElement>) => setAberta({ tipo: "avaliacoes", origem: rect(e.currentTarget) });
@@ -243,10 +260,10 @@ export function ClubeBloco({ businessId, slug, nome, logoUrl, heroAvatar = null,
   }
 
   return (
-    <div className="mt-5 flex w-full min-w-0 flex-col items-center gap-3">
-      {cluster && (slotTopo ? createPortal(cluster, slotTopo) : <div className="flex flex-wrap items-center justify-center gap-2">{cluster}</div>)}
+    <div className={discreto ? "contents" : "mt-5 flex w-full min-w-0 flex-col items-center gap-3"}>
+      {!discreto && cluster && (slotTopo ? createPortal(cluster, slotTopo) : <div className="flex flex-wrap items-center justify-center gap-2">{cluster}</div>)}
 
-      {!isOwner && !eu.minhaAvaliacao && (
+      {!discreto && !isOwner && !eu.minhaAvaliacao && (
         <div className="nr-home lp-pop flex items-center justify-center gap-2" aria-label="Avaliar">
           <span className="text-[13px] text-[#6B6F7A]">Avalie aqui:</span>
           <span className="flex" role="radiogroup" aria-label="Nota">
@@ -277,9 +294,9 @@ export function ClubeBloco({ businessId, slug, nome, logoUrl, heroAvatar = null,
         </div>
       )}
 
-      {isOwner && vazio && <p className="max-w-[300px] text-center text-[13px] text-text-tertiary">Quando seus clientes virarem fãs e avaliarem, os números aparecem aqui.</p>}
+      {!discreto && isOwner && vazio && <p className="max-w-[300px] text-center text-[13px] text-text-tertiary">Quando seus clientes virarem fãs e avaliarem, os números aparecem aqui.</p>}
       {isOwner && resumo.fas === 0 && resumo.avaliacoes > 0 ? null : null}
-      {!isOwner && eu.logado && eu.anonimo && <AvisoValidarPerfil slug={slug} />}
+      {!discreto && !isOwner && eu.logado && eu.anonimo && <AvisoValidarPerfil slug={slug} />}
       {pedirFoto && typeof document !== "undefined" && createPortal(
         <div className="fixed inset-0 z-[9000] flex items-end justify-center bg-black/40 p-4 sm:items-center" onClick={() => !subindoFoto && setPedirFoto(false)}>
           <div role="dialog" aria-modal="true" aria-label="Foto de perfil" onClick={(e) => e.stopPropagation()} className="orbi-linha-entra w-full max-w-[400px] rounded-3xl bg-surface-white p-6 text-center shadow-xl">
@@ -296,7 +313,7 @@ export function ClubeBloco({ businessId, slug, nome, logoUrl, heroAvatar = null,
         document.body,
       )}
 
-      {!isOwner && !ladoDono && <LinguaContato slug={slug} ocupado={aberta !== null || pedido !== null} eu={eu} onQuero={querContato} />}
+      {!discreto && !isOwner && !ladoDono && <LinguaContato slug={slug} ocupado={aberta !== null || pedido !== null} eu={eu} onQuero={querContato} />}
 
       {aberta?.tipo === "avaliacoes" && (
         <AvaliacoesFolha

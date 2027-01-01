@@ -8,6 +8,9 @@ import { caixaBloqueadaNoGratis } from "@/lib/planoGratis";
 import { filterLive } from "@/lib/scheduling";
 import { capaDoItem } from "@/lib/showcase";
 import { VisitorExperience } from "./VisitorExperience";
+import { carregarVitrine } from "./vitrine/dados";
+import { rotaDoEndereco } from "./vitrine/rota";
+import { Vitrine } from "./vitrine/Vitrine";
 import { APP_URL } from "@/lib/appUrl";
 import { createServiceClient } from "@/lib/supabase/service";
 
@@ -138,10 +141,13 @@ function negocioRecente(criadoEm: string | null | undefined) {
 
 export default async function VisitorPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { slug } = await params;
+  const q = new URLSearchParams(Object.entries(await searchParams).flatMap(([k, v]) => (typeof v === "string" ? [[k, v]] : [])));
   const supabase = await createClient();
 
   const { data: business } = await supabase
@@ -158,6 +164,32 @@ export default async function VisitorPage({
     data: { user },
   } = await supabase.auth.getUser();
   const isOwner = await ehDonoOuAdmin(user?.id, business.id);
+
+  // Dados estruturados para buscadores e IAs: só o que a página pública já mostra.
+  const ld: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    name: business.name,
+    url: `${APP_URL}/${business.slug}`,
+  };
+  if (business.about_business) ld.description = String(business.about_business).slice(0, 300);
+  if (business.logo_url) ld.image = business.logo_url;
+  if (business.address) ld.address = { "@type": "PostalAddress", streetAddress: business.address };
+  if (business.contact_phone) ld.telephone = business.contact_phone;
+  if (business.instagram_handle) ld.sameAs = [`https://instagram.com/${String(business.instagram_handle).replace(/^@/, "")}`];
+  const ldJson = JSON.stringify(ld).replace(/</g, "\\u003c");
+
+  // A página oficial. O editor completo do dono (?editar=1) e a grade antiga (?estilo=classica) seguem na tela anterior.
+  const editorCompleto = isOwner && q.get("editar") === "1";
+  if (!editorCompleto && q.get("estilo") !== "classica") {
+    const dados = await carregarVitrine(supabase, business, q.get("v"));
+    return (
+      <>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson }} />
+        <Vitrine d={dados} inicial={rotaDoEndereco(`/${slug}`, q)} dono={isOwner} previa={q.get("preview") === "1"} />
+      </>
+    );
+  }
 
   // As quatro dependem só do business, vão juntas em vez de em fila.
   const [contentRes, boxesRes, agentRes, hasAiChat, hasVouchers, giftRes, donoGratis] = await Promise.all([
@@ -201,20 +233,6 @@ export default async function VisitorPage({
   const orbiColors = Array.isArray(agentConfig?.orbi_colors) && agentConfig.orbi_colors.length >= 2
     ? (agentConfig.orbi_colors as string[])
     : null;
-
-  // Dados estruturados para buscadores e IAs: só o que a página pública já mostra.
-  const ld: Record<string, unknown> = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: business.name,
-    url: `${APP_URL}/${business.slug}`,
-  };
-  if (business.about_business) ld.description = String(business.about_business).slice(0, 300);
-  if (business.logo_url) ld.image = business.logo_url;
-  if (business.address) ld.address = { "@type": "PostalAddress", streetAddress: business.address };
-  if (business.contact_phone) ld.telephone = business.contact_phone;
-  if (business.instagram_handle) ld.sameAs = [`https://instagram.com/${String(business.instagram_handle).replace(/^@/, "")}`];
-  const ldJson = JSON.stringify(ld).replace(/</g, "\\u003c");
 
   return (
     <>

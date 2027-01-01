@@ -1,3 +1,4 @@
+import { LembrarCartao } from "./LembrarCartao";
 import { VoucherQRCode } from "@/components/mobile/VoucherQRCode";
 
 export type Cartao = {
@@ -22,6 +23,7 @@ export function CartaoView({ c, token, appUrl }: { c: Cartao; token: string; app
 
   return (
     <div className="min-h-dvh" style={{ background: "linear-gradient(160deg, #EAF0FF 0%, #F1ECFF 48%, #E6F7F0 100%)" }}>
+      <LembrarCartao slug={c.slug} token={token} />
       <main className="mx-auto flex min-h-dvh w-full max-w-[440px] flex-col gap-3 px-5 pb-10 pt-10">
         <div className="text-center">
           <p className="text-[13px] font-medium text-text-secondary">{c.negocio}</p>

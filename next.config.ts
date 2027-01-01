@@ -24,6 +24,8 @@ const nextConfig: NextConfig = {
   // Endereços antigos que mudaram: quem tem o link antigo cai no novo.
   async redirects() {
     return [
+      // A página de teste do layout novo virou a oficial.
+      { source: "/jardineiranovodesign", destination: "/jardineira-grill", permanent: false },
       { source: "/bernamoema", destination: "/berna", permanent: false },
       { source: "/bernamoema/:path*", destination: "/berna/:path*", permanent: false },
     ];

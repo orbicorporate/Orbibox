@@ -3,6 +3,8 @@ import { ehDonoOuAdmin } from "@/lib/business";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { ProductView } from "./ProductView";
+import { carregarVitrine } from "../../vitrine/dados";
+import { Vitrine } from "../../vitrine/Vitrine";
 import type { Metadata } from "next";
 
 /** Capinha do link do item no WhatsApp: a foto do item, o nome e a marca. */
@@ -40,7 +42,7 @@ export default async function ProductPage({
 
   const { data: business } = await supabase
     .from("businesses")
-    .select("id, name, slug, contact_whatsapp, contact_phone, contact_email, logo_url")
+    .select("*")
     .eq("slug", slug)
     .maybeSingle();
   if (!business) notFound();
@@ -59,6 +61,12 @@ export default async function ProductPage({
   // Rascunho só o dono vê. Antes o botão Ver de um item em rascunho abria um 404 até para ele.
   const rascunho = item.status !== "published";
   if (rascunho && !isOwner) notFound();
+
+  if (!rascunho) {
+    // Item no ar: a página da marca já com ele aberto. Fora da data agendada, cai na tela antiga do item.
+    const dados = await carregarVitrine(supabase, business);
+    if (dados.itens.some((i) => i.id === id)) return <Vitrine d={dados} inicial={`/item/${id}`} dono={isOwner} previa={false} />;
+  }
 
   return (
     <>

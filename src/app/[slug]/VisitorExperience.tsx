@@ -230,7 +230,7 @@ export function VisitorExperience({
   // além de esconder os controles de edição, esconde o "voltar a editar",
   // porque quem controla a saída é o modal que abriu a prévia.
   const previewTravado = searchParams.get("preview") === "1";
-  const [previewMode, setPreviewMode] = useState(previewTravado || isOwner);
+  const [previewMode, setPreviewMode] = useState(previewTravado || (isOwner && searchParams.get("editar") !== "1"));
   const showOwnerControls = isOwner && !previewMode;
   // O painel tem que editar o negócio desta página, não o último que ficou aberto na conta.
   useEffect(() => {
@@ -1174,12 +1174,13 @@ export function VisitorExperience({
             Painel
           </Link>
           <Link href="/admin/suporte" aria-label="Suporte e ajuda" title="Suporte" className="suporte-piscar-rapido flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-white/90 text-[14px] font-medium text-text-secondary shadow-lg">?</Link>
-          <button
-            onClick={() => setPreviewMode(true)}
+          {/* Página inteira de novo: o visitante vê o layout novo, este editor só organiza o conteúdo. */}
+          <a
+            href={`/${business.slug}`}
             className="flex items-center gap-1.5 rounded-full bg-surface-white/90 px-3.5 py-2 text-[13px] font-medium text-text-secondary shadow-lg backdrop-blur"
           >
-            Modo visitante
-          </button>
+            Ver a página
+          </a>
         </div>
       )}
       {showOwnerControls && intent !== null && (() => {

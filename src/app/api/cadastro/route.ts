@@ -30,6 +30,18 @@ export async function POST(req: NextRequest) {
     const { data: neg } = await svc.from("businesses").select("id").eq("id", businessId).maybeSingle();
     if (!neg) return NextResponse.json({ error: "Negócio não encontrado." }, { status: 404 });
 
+    // Pela página pública não é visita à loja: entra como contato, sem somar visita.
+    if (b.origem === "site") {
+      const { data: leadId, error: erroLead } = await svc.rpc("upsert_lead", { p_business_id: businessId, p_whatsapp: digitos, p_name: nome, p_source: "vitrine", p_session_id: null, p_interest: "novidades" } as never);
+      if (erroLead || !leadId) return NextResponse.json({ error: "Não consegui salvar agora." }, { status: 500 });
+      const extra = { ...(b.aceite === true ? { aceite_mensagens: true, aceite_em: new Date().toISOString() } : {}), ...(dia && mes ? { aniversario_dia: dia, aniversario_mes: mes } : {}) };
+      if (Object.keys(extra).length) {
+        const { error: erroExtra } = await svc.from("leads").update(extra as never).eq("id", String(leadId)).eq("business_id", businessId);
+        if (erroExtra) return NextResponse.json({ error: "Não consegui salvar agora." }, { status: 500 });
+      }
+      return NextResponse.json({ ok: true, novo: true, visitas: 0 });
+    }
+
     const { data, error } = await svc.rpc("cadastro_qr", {
       p_business_id: businessId,
       p_whatsapp: digitos,

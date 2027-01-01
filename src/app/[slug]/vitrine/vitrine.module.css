@@ -163,3 +163,32 @@
 .destaques { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .destaques li { display: flex; gap: 10px; font-size: 15px; line-height: 1.4; }
 @media (max-width: 374px) { .tags { gap: 8px; } .tag { padding: 0 8px; gap: 8px; } .tagIcone { width: 36px; height: 36px; } .tagTexto b { font-size: 14px; letter-spacing: -.01em; } .tagTexto span { font-size: 12px; } }
+.palco { --font-manrope: var(--font-open-sans); }
+.h3 { margin: 4px 0 12px; font-size: 15px; font-weight: 700; }
+.duasLinhas { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: break-word; hyphens: auto; hyphenate-limit-chars: 14 5 5; padding-bottom: .12em; }
+.tagTexto .tagDuas { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; white-space: normal; line-height: 1.2; }
+.grade > .produto:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; align-items: center; } .grade > .produto:last-child:nth-child(odd) > .produtoFoto { width: 42%; flex: none; }
+.aba { min-width: 0; letter-spacing: -.02em; } .aba > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bolinhaIcone { background: #efefef; display: flex; align-items: center; justify-content: center; }
+.bolinhaIcone.preto { background: #111; }
+.pilulaQuebra { white-space: normal; padding-block: 12px; line-height: 1.3; text-align: left; }
+.logo48 { width: 48px; height: 48px; } .logo40 { width: 40px; height: 40px; }
+.corFoto { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; }
+.cores { overflow-x: auto; margin: 0 -20px; padding: 6px 20px; gap: 14px; scrollbar-width: none; } .cores::-webkit-scrollbar { display: none; } .cor { flex: none; }
+.valores { display: flex; flex-wrap: wrap; } .valores > * { padding: 0 18px; }
+.atalhos { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 10px; } .atalho { width: 78px; }
+.video { width: 100%; max-height: 74dvh; border: 0; border-radius: 28px; background: #111; display: block; }
+.estrela { flex: 1 1 0; min-width: 0; height: 60px; display: flex; align-items: center; justify-content: center; }
+.selo { display: inline-block; margin-bottom: 10px; background: #f0f0f0; border-radius: 20px; padding: 7px 13px; font-size: 13px; font-weight: 700; }
+.campoCinza input { background: #f2f2f2; }
+.trilho { position: sticky; top: 0; z-index: 5; background: #f2f2f2; margin: -6px -20px; padding: 10px 20px; }
+.carrossel { display: flex; gap: 10px; overflow-x: auto; margin: 0 -20px; padding: 0 20px; scroll-snap-type: x mandatory; scroll-padding: 0 20px; scrollbar-width: none; } .carrossel::-webkit-scrollbar { display: none; }
+.carrossel > * { flex: 0 0 88%; height: 240px; border-radius: 36px; scroll-snap-align: start; }
+.produto { background: #fff; border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; width: 100%; text-align: left; }
+.produtoFoto { position: relative; display: block; width: 100%; aspect-ratio: 1; background: #ececec; overflow: hidden; }
+.produtoTexto { padding: 12px 16px 16px; line-height: 1.3; font-size: 15px; font-weight: 700; } .produtoTexto > span + span { display: block; margin-top: 4px; font-size: 14px; font-weight: 400; color: var(--suave); }
+.barraDono { display: flex; justify-content: flex-end; gap: 8px; padding: calc(12px + env(safe-area-inset-top)) 20px 0; } .barraDono > * { min-height: 44px; padding: 0 16px; font-size: 14px; }
+.barraDono + .tela { padding-top: 16px; }
+/* Avisos do Orbibox que nascem no pé da tela sobem para não cobrir o menu. */
+.palco :global(.fixed.bottom-4) { bottom: calc(100px + env(safe-area-inset-bottom)); z-index: 18; }
+:global(body):has(.palco) { font-family: var(--font-open-sans), "Open Sans", system-ui, sans-serif; --font-manrope: var(--font-open-sans); }
