@@ -26,7 +26,7 @@ export function GiftReveal({ gift, voltar, compradorPeloLink = false }: { voltar
   const usado = gift.status === "used";
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-[440px] flex-col justify-center px-5 pb-32 pt-10">
+    <main className="visual-novo mx-auto flex min-h-screen max-w-[440px] flex-col justify-center px-5 pb-32 pt-10">
       {voltar && (
         <Link href={voltar} className="fixed left-4 top-4 z-10 flex min-h-[40px] items-center gap-1.5 rounded-full bg-surface-white/90 px-4 text-[14px] text-on-background shadow-lg backdrop-blur">
           <span aria-hidden>←</span> Voltar

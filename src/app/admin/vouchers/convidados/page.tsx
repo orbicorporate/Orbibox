@@ -42,7 +42,7 @@ export default function ConvidadosPage() {
     <div className="flex flex-col pb-10">
       <Link href="/admin/vouchers?novo=1" className="mt-2 inline-flex min-h-[44px] items-center text-[14px] text-text-tertiary hover:underline">← Voltar</Link>
 
-      <div className="mt-2 rounded-[28px] p-5 text-white" style={{ backgroundImage: "linear-gradient(135deg, #A80F2B 0%, #CC1739 55%, #E4264C 100%)" }}>
+      <div className="mt-2 rounded-[28px] p-5 text-white" style={{ backgroundColor: "#111" }}>
         <span className="inline-block rounded-full bg-white/20 px-3 py-1 text-[11.5px] font-bold uppercase tracking-wide">Novo</span>
         <h1 className="mt-3 font-[family-name:var(--font-manrope)] text-[27px] font-semibold leading-[1.15] tracking-[-0.015em]">Voucher só para convidados</h1>
         <p className="mt-2 text-[14.5px] leading-snug text-white/90">Um grupo fechado, uma lista de pessoas, um link e um código para cada uma. Ideal para parcerias, clubes e ações para clientes especiais.</p>

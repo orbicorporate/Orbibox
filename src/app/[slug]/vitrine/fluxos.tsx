@@ -4,9 +4,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { nomeFeriado } from "@/lib/feriados";
 import { GIFT_THEMES, type GiftTheme } from "@/lib/giftThemes";
 import { LogoRedonda } from "@/components/ui/LogoRedonda";
+import { AbrirEditor } from "@/components/mobile/EditarNoLugar";
 import { createClient } from "@/lib/supabase/client";
 import { abrirItem } from "./acoes";
-import { abrir, CardFoto, CardProduto, Check, contar, contatoSalvo, guardar, guardarContato, Ic, Img, ir, LinhaItem, mascaraTel, reais, soltarCategoria, voltar, zap, type Dados } from "./base";
+import { Lapis } from "./edicao";
+import { abrir, CardFoto, CardProduto, Check, contar, contatoSalvo, guardar, guardarContato, Ic, Img, ir, LinhaItem, mascaraTel, reais, soltarCategoria, useAjustes, voltar, zap, type Dados } from "./base";
 import s from "./vitrine.module.css";
 
 /** Topo das telas que não estão no menu: só o voltar. */
@@ -88,11 +90,15 @@ export function Cardapio({ d }: { d: Dados }) {
   const secoes = useMemo(() => d.secoes.map((x): Secao => ({ id: x.id, nome: x.nome, cartoes: x.pratos.map((p) => ({ id: p.id, nome: p.nome, texto: p.descricao, sub: p.preco != null ? reais(p.preco) : null, foto: p.foto, sobre: true, abrir: () => abrir("prato", p.id) })) })), [d.secoes]);
   return (
     <div className={s.tela}>
-      <h1 className={s.h1}>Nosso <b>cardápio</b></h1>
+      <div className={s.linhaTitulo}><h1 className={s.h1}>Nosso <b>cardápio</b></h1><Lapis rotulo="Editar o cardápio" painel="/admin/cardapio" /></div>
       {d.pdfs.map((p) => <a key={p.url} href={p.url} target="_blank" rel="noopener noreferrer" className={s.pilula} style={{ alignSelf: "flex-start", maxWidth: "100%" }} onClick={() => contar("link", { targetUrl: p.url })}><Ic n="baixar" t={19} /><span className={s.ordemNome}>{p.nome}</span></a>)}
       <Secoes secoes={secoes} />
     </div>
   );
+}
+function NovoItem() {
+  const { editando } = useAjustes();
+  return editando ? <AbrirEditor href="/admin/vitrine" rotulo="Catálogo" className={s.botaoEscuro}><Ic n="mais" t={18} />Adicionar e organizar itens</AbrirEditor> : null;
 }
 export function Catalogo({ d, categoria }: { d: Dados; categoria: string | null }) {
   const secoes = useMemo(() => d.catalogo.map((g, n): Secao => ({ id: `c${n}`, nome: g.nome, cartoes: g.ids.flatMap((id) => {
@@ -102,7 +108,8 @@ export function Catalogo({ d, categoria }: { d: Dados; categoria: string | null 
   const titulo = (d.tituloCatalogo ?? d.nomeCatalogo).split(" ");
   return (
     <div className={s.tela}>
-      <h1 className={s.h1}>{titulo.slice(0, -1).join(" ")} <b>{titulo.at(-1)}</b></h1>
+      <div className={s.linhaTitulo}><h1 className={s.h1}>{titulo.slice(0, -1).join(" ")} <b>{titulo.at(-1)}</b></h1><Lapis rotulo="Editar o título do catálogo" onClick={() => abrir("titulocat")} /></div>
+      <NovoItem />
       {d.textoCatalogo && <p className={s.apoio} style={{ fontSize: 15 }}>{d.textoCatalogo}</p>}
       <Secoes linhas secoes={secoes} chegarEm={categoria} aoChegar={soltarCategoria} />
     </div>
@@ -167,7 +174,7 @@ export function Presente({ d, gift }: { d: Dados; gift: NonNullable<Dados["gift"
   return (
     <div className={`${s.tela} ${s.comBarra}`}>
       <Topo />
-      <h1 className={s.h1}>{d.reserva ? <>Presenteie com um <b>grande jantar</b></> : <>Presenteie quem você <b>gosta</b></>}</h1>
+      <div className={s.linhaTitulo}><h1 className={s.h1}>{d.reserva ? <>Presenteie com um <b>grande jantar</b></> : <>Presenteie quem você <b>gosta</b></>}</h1><Lapis rotulo="Editar o gift card" painel="/admin/gift" /></div>
       {cartao}
       <div className={s.cores} role="radiogroup" aria-label="Arte do cartão">
         {gift.fotos.map((f, n) => <button key={f} type="button" role="radio" aria-checked={foto === f} aria-label={`Foto ${n + 1}`} className={`${s.cor} ${foto === f ? s.corOn : ""}`} onClick={() => setFoto(f)}><span className={s.corFoto}><Img src={f} alt="" sizes="44px" /></span></button>)}

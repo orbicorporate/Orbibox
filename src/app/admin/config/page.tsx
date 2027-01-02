@@ -86,7 +86,7 @@ export default async function ConfigMenuPage() {
           >
             <span
               className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl"
-              style={item.bg === "orbi-gradient" ? undefined : { backgroundColor: item.bg, color: item.fg }}
+              style={item.bg === "orbi-gradient" ? undefined : { backgroundColor: "#F2F2F2", color: "#111111" }}
             >
               {item.bg === "orbi-gradient" ? (
                 <OrbiSimbolo size={44} />

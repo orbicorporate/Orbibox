@@ -117,7 +117,7 @@ export function ReservasEditor({ businessId, nomeNegocio, boxId: boxInicial, ati
               <span className="block text-[15px] font-semibold">Botão na página</span>
               <span className="block text-[12.5px] text-text-tertiary">{ativo ? "Visível para seus clientes" : "Desligado"}</span>
             </span>
-            <button type="button" role="switch" aria-checked={ativo} onClick={alternar} className={`relative h-8 w-14 rounded-full transition-colors ${ativo ? "bg-[#1F7A45]" : "bg-divider"}`}>
+            <button type="button" role="switch" aria-checked={ativo} onClick={alternar} className={`relative h-8 w-14 rounded-full transition-colors ${ativo ? "bg-on-background" : "bg-divider"}`}>
               <span className={`absolute top-1 h-6 w-6 rounded-full bg-white shadow transition-all ${ativo ? "left-7" : "left-1"}`} />
             </button>
           </div>

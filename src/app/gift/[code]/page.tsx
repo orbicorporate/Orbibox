@@ -30,7 +30,7 @@ export default async function GiftPublicPage({ params, searchParams }: { params:
 
   if (!gift) {
     return (
-      <main className="mx-auto flex min-h-screen max-w-[440px] flex-col items-center justify-center px-6 text-center">
+      <main className="visual-novo mx-auto flex min-h-screen max-w-[440px] flex-col items-center justify-center px-6 text-center">
         <p className="font-[family-name:var(--font-manrope)] text-[22px] font-semibold">Gift não encontrado</p>
         <p className="mt-2 text-[14.5px] text-text-secondary">Confira o código com quem te enviou.</p>
       </main>

@@ -12,9 +12,10 @@ import { assinarInteresse, marcarInteresse, temInteresse } from "@/lib/interesse
 import { precoDoItem } from "@/lib/lista";
 import { createClient } from "@/lib/supabase/client";
 import { desligarRastreio } from "@/lib/track";
-import { abrirItem, acoesDe, BotaoAcao, FolhaBotao, FolhaEditar, FolhaPrincipal, FolhaTags, Flutuante, Tags, type Acao } from "./acoes";
-import { abrir, AjustesCtx, assinar, Brilho, CardFoto, CardProduto, Ic, IcAcao, identificar, Img, ir, irCategoria, LinhaItem, reais, rota, semAcento, type Ajustes, type Dados, type Item, type NomeIcone } from "./base";
+import { abrirItem, acoesDe, BotaoAcao, FolhaBotao, FolhaTags, Flutuante, Tags, type Acao } from "./acoes";
+import { abrir, AjustesCtx, assinar, Brilho, CardFoto, CardProduto, Ic, IcAcao, identificar, Img, ir, irCategoria, LinhaItem, reais, rota, semAcento, useAjustes, type Ajustes, type Dados, type Item, type NomeIcone } from "./base";
 import { FolhaOrbi, useConversa } from "./conversa";
+import { Editavel, FolhaBotoes, FolhaDestaques, FolhaEditar, FolhaHorario, FolhaMarca, FolhaSobre, FolhaTituloCatalogo, Lapis } from "./edicao";
 import { Cardapio, Catalogo, Presente, Reservar } from "./fluxos";
 import { Atalhos, Casa, ClubeCtx, FolhaAvaliar, FolhaCadastro, FolhaCartao, FolhaDelivery, FolhaItem, FolhaMateriais, FolhaMeuVoucher, FolhaRota, FolhaVoucher, Rodape, useCompartilhar, Vouchers } from "./telas";
 import s from "./vitrine.module.css";
@@ -51,7 +52,7 @@ function useVisita(d: Dados, conta: boolean) {
   return sessao;
 }
 
-export function Vitrine({ d, inicial, dono, previa }: { d: Dados; inicial: string; dono: boolean; previa: boolean }) {
+export function Vitrine({ d, inicial, dono, previa, editar = false, rascunho = null }: { d: Dados; inicial: string; dono: boolean; previa: boolean; /** Já abre com os lápis (link do painel). */ editar?: boolean; rascunho?: string | null }) {
   const atual = useSyncExternalStore(assinar, rota, () => inicial);
   const [pedida, tipo, bruto = ""] = atual.split("/");
   let id = bruto;
@@ -72,7 +73,9 @@ export function Vitrine({ d, inicial, dono, previa }: { d: Dados; inicial: strin
     const r = error ? { error, data: null } : await sb.from("businesses").update({ vitrine: { ...(data?.vitrine ?? {}), ...a } }).eq("id", d.id).select("id");
     if (r.error || !r.data?.length) avisarErroSalvar();
   }, [d.id, edita]);
-  const ctxAjustes = useMemo(() => ({ ajustes, dono: edita, salvar }), [ajustes, edita, salvar]);
+  const [lapis, setLapis] = useState(editar);
+  const editando = edita && lapis;
+  const ctxAjustes = useMemo(() => ({ ajustes, dono: edita, editando, salvar }), [ajustes, edita, editando, salvar]);
 
   // Endereço de tela que não existe (ou de recurso desligado) cai no início.
   const voucher = tipo === "voucher" ? d.vouchers.find((v) => v.id === id) : undefined;
@@ -125,7 +128,13 @@ export function Vitrine({ d, inicial, dono, previa }: { d: Dados; inicial: strin
     <AjustesCtx.Provider value={ctxAjustes}><ClubeCtx.Provider value={ctxClube}>
       <div className={s.palco}>
         <main className={s.coluna}>
-          {edita && !fluxo && <div className={s.barraDono}><button type="button" className={`${s.pilula} ${s.pilulaOn}`} onClick={() => abrir("editar")}><Ic n="lapis" t={18} />Editar</button><Link className={s.pilula} href="/admin">Painel</Link><Link className={s.pilula} href="/admin/suporte">Ajuda</Link></div>}
+          {edita && !fluxo && <div className={s.barraDono}>
+            <button type="button" aria-pressed={editando} className={`${s.pilula} ${s.pilulaOn}`} onClick={() => setLapis((v) => !v)}><Ic n={editando ? "certo" : "lapis"} t={18} />{editando ? "Pronto" : "Editar"}</button>
+            {editando && <button type="button" className={s.pilula} onClick={() => abrir("editar")}>Tudo</button>}
+            <Link className={s.pilula} href="/admin">Painel</Link>
+            {!editando && <Link className={s.pilula} href="/admin/suporte">Ajuda</Link>}
+          </div>}
+          {rascunho && <p className={s.avisoRascunho}>Item em rascunho: só você está vendo.</p>}
           {tela === "cardapio" ? <Cardapio d={d} />
             : tela === "catalogo" ? <Catalogo d={d} categoria={tipo === "cat" ? id : null} />
             : tela === "vouchers" ? <Vouchers d={d} />
@@ -140,6 +149,7 @@ export function Vitrine({ d, inicial, dono, previa }: { d: Dados; inicial: strin
           </nav>
           {/* Reservar e Presente têm o próprio botão principal, então o flutuante sai da frente. */}
           {!fluxo && <Flutuante d={d} />}
+          {!fluxo && <Lapis rotulo="Editar o botão flutuante" onClick={() => abrir("botao")} className={s.lapisFab} />}
         </div>
         {item && <FolhaItem key={item.id} d={d} item={item} prato={!!prato} pai={opcao ? pai : undefined} reservar={reservar} />}
         {voucher && <FolhaVoucher key={voucher.id} d={d} v={voucher} reservar={reservar} />}
@@ -154,7 +164,12 @@ export function Vitrine({ d, inicial, dono, previa }: { d: Dados; inicial: strin
         {edita && tipo === "editar" && <FolhaEditar d={d} />}
         {edita && tipo === "tags" && <FolhaTags d={d} />}
         {edita && tipo === "botao" && <FolhaBotao d={d} />}
-        {edita && tipo === "principal" && <FolhaPrincipal d={d} atual={principal?.id ?? null} />}
+        {edita && tipo === "marca" && <FolhaMarca d={d} />}
+        {edita && tipo === "titulocat" && <FolhaTituloCatalogo d={d} />}
+        {edita && tipo === "destaques" && <FolhaDestaques d={d} atual={[...new Set([principal?.id ?? "", ...d.pilulas, ...(ajustes.inicio ?? d.home)])].filter(Boolean)} />}
+        {edita && d.edicao && tipo === "botoes" && <FolhaBotoes d={d} e={d.edicao} />}
+        {edita && d.edicao && tipo === "horario" && <FolhaHorario e={d.edicao} />}
+        {edita && d.edicao && tipo === "sobre" && <FolhaSobre key={id} d={d} e={d.edicao} parte={id} />}
 
         {/* Fãs, login e avaliação: as mesmas folhas do resto do Orbibox, sem os botões antigos. */}
         <ClubeBloco businessId={d.id} slug={d.slug} nome={d.nome} logoUrl={d.logo} isOwner={dono} discreto={aoClube} />
@@ -181,6 +196,7 @@ function Chamada({ d }: { d: Dados }) {
 function Inicio({ d, principal, perguntar }: { d: Dados; principal: Item | null; perguntar: (t: string) => void }) {
   const [busca, setBusca] = useState("");
   const { copiado, compartilhar } = useCompartilhar();
+  const { editando } = useAjustes();
   const acoes = useMemo(() => acoesDe(d), [d]);
   const categorias = d.abaCatalogo ? d.catalogo.filter((g) => g.nome) : [];
   const resto = d.home.filter((id) => id !== principal?.id);
@@ -223,7 +239,7 @@ function Inicio({ d, principal, perguntar }: { d: Dados; principal: Item | null;
           <span className={s.ordemNome} style={{ display: "block", fontSize: 17, fontWeight: 700 }}>{d.nome}</span>
           {(copiado || d.horario || d.frase) && <span style={{ fontSize: 13, color: "var(--suave)", display: "flex", alignItems: "center", gap: 6 }}>{d.horario && !copiado && <span style={{ width: 7, height: 7, borderRadius: "50%", flex: "none", background: d.horario.aberto ? "#17864a" : "#9a9a9a" }} />}<span className={s.ordemNome} style={{ fontSize: 13, fontWeight: 400 }}>{copiado ? "Link copiado" : d.horario?.texto ?? d.frase}</span></span>}
         </button>
-        <button type="button" className={s.redondo} aria-label="Compartilhar" onClick={() => compartilhar(d.nome, `/${d.slug}`)}><Ic n={copiado ? "certo" : "compartilhar"} /></button>
+        {editando ? <Lapis rotulo="Editar nome, logo e frase" onClick={() => abrir("marca")} /> : <button type="button" className={s.redondo} aria-label="Compartilhar" onClick={() => compartilhar(d.nome, `/${d.slug}`)}><Ic n={copiado ? "certo" : "compartilhar"} /></button>}
       </header>
 
       <Chamada d={d} />
@@ -251,9 +267,9 @@ function Inicio({ d, principal, perguntar }: { d: Dados; principal: Item | null;
         </div>
       )}
 
-      <Tags d={d} />
+      <Editavel rotulo="Editar as tags" onClick={() => abrir("tags")}><Tags d={d} /></Editavel>
 
-      {principal && (d.nomeNaFoto ? (
+      {principal && <Editavel rotulo={`Editar ${principal.titulo}`} painel={`/admin/vitrine/pagina/${principal.id}`}>{d.nomeNaFoto ? (
         <button type="button" className={`${s.foto} ${s.sombra} ${s.toque}`} style={{ height: 330, borderRadius: 36 }} onClick={() => abrirItem(principal)}>
           <Img src={principal.fotos[0]} alt="" sizes="440px" prioridade />
           <span className={s.sobre} style={{ right: 84, bottom: 20 }}>
@@ -270,14 +286,14 @@ function Inicio({ d, principal, perguntar }: { d: Dados; principal: Item | null;
             <span className={`${s.redondo} ${s.pilulaCinza}`}><Ic n="avancar" /></span>
           </span>
         </button>
-      ))}
+      )}</Editavel>}
 
       {comCategorias && <div className={s.pilulas}>{categorias.map((g) => { const f = fotoDe(g.ids); return <button key={g.nome} type="button" className={`${s.pilula} ${f ? s.pilulaFoto : ""}`} onClick={() => irCategoria(g.nome)}>{f && <span className={s.bolinha}><Img src={f} alt="" sizes="40px" /></span>}{g.nome}</button>; })}</div>}
       {pilulas.length > 0 && <div className={s.pilulas}>{pilulas.map((i) => <button key={i.id} type="button" className={`${s.pilula} ${i.fotos[0] ? s.pilulaFoto : ""}`} onClick={() => abrirItem(i)}>{i.fotos[0] && <span className={s.bolinha}><Img src={i.fotos[0]} alt="" sizes="40px" /></span>}{i.titulo.length > 18 ? i.titulo.split(" ")[0] : i.titulo}</button>)}</div>}
 
       {(itensCartao.length > 0 || catsCartao.length > 0) && (
         <section>
-          <div className={s.linhaTitulo} style={{ marginBottom: 12 }}><h2 className={s.h2}>{d.reserva && !comCategorias ? "Para celebrar" : "Destaques"}</h2>{faltam && <button type="button" className={s.link} onClick={() => ir("catalogo")}>Ver tudo</button>}</div>
+          <div className={s.linhaTitulo} style={{ marginBottom: 12 }}><h2 className={s.h2}>{d.reserva && !comCategorias ? "Para celebrar" : "Destaques"}</h2>{faltam && <button type="button" className={s.link} onClick={() => ir("catalogo")}>Ver tudo</button>}<Lapis rotulo="Editar os destaques" onClick={() => abrir("destaques")} /></div>
           <div className={s.grade}>
             {catsCartao.map((g) => <CardFoto key={g.nome} nome={g.nome} sub={`${g.ids.length} ${g.ids.length === 1 ? "item" : "itens"}`} foto={fotoDe(g.ids)} onClick={() => irCategoria(g.nome)} />)}
             {comFoto.map((i, n) => {

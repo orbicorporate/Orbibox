@@ -16,7 +16,7 @@ export function OportunidadeCard({ o, shareUrl, shareTitle, shareReady }: { o: O
   return (
     <section
       className={`relative mt-6 overflow-hidden rounded-[24px] p-5 ${
-        escuro ? "bg-[#111318] text-white" : o.tom === "alerta" ? "bg-[#FFF4F2] ring-1 ring-[#F6D3CC]" : "bg-surface-white ring-1 ring-black/[0.06]"
+        escuro ? "bg-[#111318] text-white" : "bg-surface-white"
       }`}
     >
       {escuro && <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full orbi-gradient opacity-25 blur-3xl" aria-hidden />}

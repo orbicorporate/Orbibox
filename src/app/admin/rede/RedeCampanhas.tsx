@@ -24,7 +24,7 @@ export function rotuloDesconto(tipo: string | null, valor: number | null) {
 }
 
 const campo = "w-full rounded-2xl border border-divider bg-surface-white px-4 py-2.5 text-[14px] outline-none focus:border-on-background";
-const cereja = "bg-[linear-gradient(110deg,#A80F28,#C4122F_50%,#E4264C)] text-white shadow-[0_8px_18px_-10px_rgba(196,18,47,0.9)]";
+const cereja = "bg-[#111] text-white";
 
 function agrupar(linhas: Linha[]): Pagina[] {
   const paginas = new Map<string, Pagina>();

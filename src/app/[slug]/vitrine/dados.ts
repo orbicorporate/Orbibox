@@ -66,6 +66,7 @@ export function lerAjustes(raw: unknown): Ajustes {
     flutuante: Array.isArray(a.flutuante) ? textos(a.flutuante) : null,
     tags: Array.isArray(a.tags) ? (a.tags as { id?: unknown; cor?: unknown }[]).filter((t) => typeof t?.id === "string" && typeof t?.cor === "string").map((t) => ({ id: t.id as string, cor: t.cor as string })) : null,
     principal: typeof a.principal === "string" ? a.principal : null,
+    inicio: Array.isArray(a.inicio) ? textos(a.inicio) : null,
   };
 }
 
@@ -84,13 +85,13 @@ const fone = (v: string | null | undefined) => {
  * Tudo o que a página pública mostra de um negócio. Só entra o que o dono deixou ligado:
  * voucher, gift, reserva, delivery e cardápio dependem do botão ativo no painel.
  */
-export async function carregarVitrine(sb: Awaited<ReturnType<typeof createClient>>, b: Negocio, slugVoucher?: string | null): Promise<Dados> {
+export async function carregarVitrine(sb: Awaited<ReturnType<typeof createClient>>, b: Negocio, { voucher: slugVoucher, dono = false, rascunho }: { voucher?: string | null; dono?: boolean; /** Item em rascunho que o dono está conferindo. */ rascunho?: string } = {}): Promise<Dados> {
   const svc = createServiceClient();
   // Funções e tabelas do clube e da fidelidade ainda não estão nos tipos gerados do banco.
   const livre = sb as unknown as { rpc: (n: string, a: Record<string, string>) => PromiseLike<{ data: unknown }> };
   const svcLivre = svc as unknown as { from: (t: string) => { select: (c: string) => { eq: (c: string, v: string) => { maybeSingle: () => PromiseLike<{ data: unknown }>; order: (c: string) => PromiseLike<{ data: unknown }> } } } };
   const [itensRes, caixasRes, vouchersRes, giftRes, reservaRes, agenteRes, temIa, temVouchers, gratis, resumo, avaliacoes, clubeRes, pontosRes, premiosRes] = await Promise.all([
-    sb.from("content_items").select("id, title, description, price, price_type, price_max, duracao, image_url, gallery_urls, brand_label, position, title_placement, target_url, link_kind, starts_at, ends_at, lista, highlights, images, orbi_hook").eq("business_id", b.id).eq("status", "published").order("position", { ascending: true }),
+    sb.from("content_items").select("id, title, description, price, price_type, price_max, duracao, image_url, gallery_urls, brand_label, position, title_placement, target_url, link_kind, starts_at, ends_at, lista, highlights, images, orbi_hook").eq("business_id", b.id).or(dono && rascunho ? `status.eq.published,id.eq.${rascunho}` : "status.eq.published").order("position", { ascending: true }),
     // Com o cliente de serviço, para saber também o que o dono desligou (catálogo escondido de propósito).
     svc.from("smart_boxes").select("id, box_type, title, is_active, position, config, starts_at, ends_at").eq("business_id", b.id).order("position", { ascending: true }),
     sb.from("vouchers").select("id, title, description, image_url, badge, show_discount, discount_type, discount_value, apenas_fas, dias_semana, hora_inicio, hora_fim, expires_hours, quantity_total, quantity_claimed").eq("business_id", b.id).eq("is_active", true).eq("privado", false).order("created_at", { ascending: false }),
@@ -118,7 +119,8 @@ export async function carregarVitrine(sb: Awaited<ReturnType<typeof createClient
   const destaques = (Array.isArray(b.home_destaques) ? b.home_destaques : []) as { t?: string; id?: string }[];
 
   /* itens */
-  const itens: Item[] = filterLive(itensRes.data ?? []).filter((i) => i.title?.trim()).map((i) => {
+  const brutos = itensRes.data ?? [];
+  const itens: Item[] = [...filterLive(brutos.filter((i) => i.id !== rascunho)), ...brutos.filter((i) => i.id === rascunho)].filter((i) => i.title?.trim()).map((i) => {
     const capa = fotosTrocadas[i.id] ?? capaDoItem(i.image_url, i.gallery_urls);
     const destino = urlSegura(i.target_url ?? undefined);
     return {
@@ -152,10 +154,11 @@ export async function carregarVitrine(sb: Awaited<ReturnType<typeof createClient
   const existe = (id: string) => itens.some((i) => i.id === id);
   const catExiste = (id: string) => id.startsWith("cat:") && catalogo.some((g) => g.nome === id.slice(4));
   const itensHome = todas.map((c) => (c.config as { itensHome?: unknown } | null)?.itensHome).find((x) => Array.isArray(x));
-  const escolhidos = [...destaques.filter((x) => x.t === "item" || x.t === "item_bolinha").map((x) => x.id ?? ""), ...textos(itensHome)].filter((id) => existe(id) || catExiste(id));
+  const doDono = lerAjustes(cru).inicio?.filter((id) => existe(id) || catExiste(id)) ?? null;
+  const escolhidos = doDono ?? [...destaques.filter((x) => x.t === "item" || x.t === "item_bolinha").map((x) => x.id ?? ""), ...textos(itensHome)].filter((id) => existe(id) || catExiste(id));
   const variados = catalogo.length > 1 ? catalogo.flatMap((g) => g.ids.filter((id) => itens.find((i) => i.id === id)?.fotos.length).slice(0, 1)) : [];
   const ordem = Array.from(new Set([...escolhidos, ...variados, ...itens.map((i) => i.id)]));
-  const home = abaCatalogo ? ordem.slice(0, Math.max(7, Math.min(escolhidos.length, 12))) : ordem;
+  const home = doDono?.length ? doDono : abaCatalogo ? ordem.slice(0, Math.max(7, Math.min(escolhidos.length, 12))) : ordem;
 
   /* cardápio */
   const cxCardapio = comAcao("cardapio")[0];
@@ -248,7 +251,7 @@ export async function carregarVitrine(sb: Awaited<ReturnType<typeof createClient
     delivery: appsAtivos(comAcao("delivery").map((c) => cfg(c).apps)[0]).flatMap((a) => { const url = linkDoApp(a); return url ? [{ id: a.id, nome: a.id === "whatsapp" ? "WhatsApp" : a.id === "proprio" ? "Site da loja" : appPorId(a.id)!.nome, url }] : []; }),
     materiais: lerMateriais(comAcao("materiais")[0]?.config as never).map((m) => ({ id: m.id, titulo: m.titulo.trim() || "Material", descricao: m.descricao.trim(), url: m.url, contato: m.acesso === "contato" })),
     itens, catalogo, abaCatalogo, home,
-    pilulas: textos(cru?.pilulas).filter(existe),
+    pilulas: doDono ? [] : textos(cru?.pilulas).filter(existe),
     nomeCatalogo: (() => { const n = catalogoLigado && !cfg(catalogoLigado).categoria ? cfg(catalogoLigado).label?.trim() ?? "" : ""; return n && n.length <= 10 ? n : "Catálogo"; })(),
     tituloCatalogo: b.catalog_title?.trim() || null,
     textoCatalogo: b.catalog_subtitle?.trim() || null,
@@ -263,5 +266,9 @@ export async function carregarVitrine(sb: Awaited<ReturnType<typeof createClient
     } : null,
     reserva,
     ajustes: lerAjustes(cru),
+    edicao: dono ? {
+      caixas: todas.filter((c) => c.box_type !== "hero").map((c) => ({ id: c.id, tipo: c.box_type, acao: cfg(c).action ?? "", nome: rotulo(c), url: cfg(c).url ?? "", ativa: c.is_active, posicao: c.position, config: (c.config ?? {}) as Record<string, unknown> })),
+      horarios: janelas, endereco: b.address, sobre: b.about_business ?? "", cards: (Array.isArray(b.differentials_cards) ? b.differentials_cards : []) as { icon?: string; title: string; description?: string }[], fotos: textos(b.story_photos),
+    } : null,
   };
 }

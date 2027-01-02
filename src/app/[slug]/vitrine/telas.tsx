@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { AbrirEditor } from "@/components/mobile/EditarNoLugar";
 import { VoucherQRCode } from "@/components/mobile/VoucherQRCode";
 import { VoucherShareButton } from "@/components/mobile/VoucherShareButton";
 import { enviarAvaliacao, type Eu, type Resumo } from "@/lib/clube";
@@ -13,6 +14,7 @@ import type { ClickKind } from "@/lib/track";
 import { acoesDe, BotaoAcao, useTags } from "./acoes";
 import { abrir, Brilho, CardFoto, Check, contar, contatoSalvo, fecharFolha, Folha, guardar, guardarContato, Ic, IcAcao, Img, ir, lembrarRolagem, LinhaItem, mascaraTel, reais, sessaoAtual, telOk, trocar, useGuardado, Video, zap, type Dados, type Item, type NomeIcone, type Voucher } from "./base";
 import { linkZapItem } from "./conversa";
+import { Lapis } from "./edicao";
 import s from "./vitrine.module.css";
 
 /* ---------- fãs e avaliações: quem é a pessoa e os números de agora ---------- */
@@ -107,6 +109,7 @@ export function FolhaItem({ d, item, pai, prato, reservar }: { d: Dados; item: I
             {(pai?.titulo || item.categoria) && <p className={s.apoio} style={{ marginTop: 4 }}>{pai?.titulo ?? item.categoria}</p>}
             {item.precoTexto && <p style={{ margin: "8px 0 0", fontSize: 20, fontWeight: 600 }}>{item.precoTexto}</p>}
           </div>
+          {doCatalogo && dono && <AbrirEditor href={`/admin/vitrine/pagina/${item.id}`} rotulo={`Editar ${item.titulo}`} className={s.redondo}><Ic n="lapis" /></AbrirEditor>}
           {doCatalogo && !dono && <button type="button" className={s.redondo} aria-pressed={curtiu} aria-label={curtiu ? "Descurtir" : "Curtir"} style={{ color: curtiu ? "#c4202f" : undefined }} onClick={curtir}><Ic n="coracao" cheio={curtiu} /></button>}
           <button type="button" className={s.redondo} aria-label={copiado ? "Link copiado" : "Compartilhar"} onClick={() => compartilhar(`${item.titulo} · ${d.nome}`, idMedido ? `/${d.slug}/p/${idMedido}` : `/${d.slug}?cardapio=1`)}><Ic n={copiado ? "certo" : "compartilhar"} /></button>
         </div>
@@ -154,7 +157,7 @@ export function Vouchers({ d }: { d: Dados }) {
   const soltos = pegos.filter((p) => valido(p, agora) && !d.vouchers.some((v) => doVoucher(v)(p)));
   return (
     <div className={s.tela}>
-      <h1 className={s.h1}>Vouchers para <b>voltar sempre</b></h1>
+      <div className={s.linhaTitulo}><h1 className={s.h1}>Vouchers para <b>voltar sempre</b></h1><Lapis rotulo="Editar os vouchers" painel="/admin/vouchers" /></div>
       {d.vouchers.map((v) => {
         const meu = pegos.find((p) => doVoucher(v)(p) && valido(p, agora));
         const fim = !meu && v.restam === 0;
@@ -337,7 +340,7 @@ export function Casa({ d }: { d: Dados }) {
   const acoes = acoesDe(d).filter((a) => a.id === "whatsapp" || d.links.some((l) => l.id === a.id && l.tipo !== "link"));
   return (
     <div className={s.tela}>
-      <h1 className={s.h1}>{d.mesa ? <>A casa <b>é sua</b></> : <>Conheça <b>{d.nome}</b></>}</h1>
+      <div className={s.linhaTitulo}><h1 className={s.h1}>{d.mesa ? <>A casa <b>é sua</b></> : <>Conheça <b>{d.nome}</b></>}</h1><Lapis rotulo={`Editar ${d.nomeSobre}`} onClick={() => abrir("sobre")} /></div>
       {fotos.length === 1 && <span className={s.foto} style={{ height: 240, borderRadius: 36 }}><Img src={fotos[0]} alt={d.nome} sizes="440px" prioridade /></span>}
       {fotos.length > 1 && <div className={s.carrossel}>{fotos.map((f, n) => <span key={f} className={s.foto}><Img src={f} alt={`${d.nome}, foto ${n + 1}`} sizes="360px" prioridade={n === 0} /></span>)}</div>}
       {d.videosSobre.map((v) => <Video key={v} url={v} titulo={d.nome} />)}

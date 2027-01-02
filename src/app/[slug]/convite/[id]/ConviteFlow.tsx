@@ -178,8 +178,8 @@ export function ConviteFlow({ voucherId, slug, nomeNegocio, logoUrl, codigoInici
 
   return (
     <main
-      className="min-h-dvh px-4 pb-12 pt-6"
-      style={{ ...vars, backgroundImage: `radial-gradient(120% 60% at 50% -10%, ${tema.via}30 0%, transparent 62%)` }}
+      className="visual-novo min-h-dvh px-4 pb-12 pt-6"
+      style={vars}
     >
       <div className="mx-auto w-full max-w-[440px]">
         {/* Quem convida */}

@@ -38,27 +38,15 @@ export function BottomNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-30 mx-auto max-w-[440px] lg:hidden">
-      <div className="m-4 flex items-center justify-around rounded-[28px] border border-divider bg-surface-white/75 px-2 py-3 shadow-[0_8px_30px_rgba(17,19,24,0.10)] backdrop-blur-xl">
+    <nav aria-label="Menu" className="fixed inset-x-0 bottom-0 z-30 mx-auto max-w-[440px] px-3 pb-[calc(16px+env(safe-area-inset-bottom))] lg:hidden">
+      {/* A mesma barra preta da página da marca. */}
+      <div className="grid h-[70px] grid-cols-5 rounded-[35px] bg-[#111] p-1.5 shadow-[0_14px_34px_rgba(0,0,0,0.22)]">
         {TABS.map((tab) => {
-          const active =
-            tab.href === "/admin" ? pathname === "/admin" : pathname.startsWith(tab.href);
+          const active = tab.href === "/admin" ? pathname === "/admin" : pathname.startsWith(tab.href);
           return (
-            <Link
-              key={tab.href}
-              href={tab.href}
-              className="flex flex-1 flex-col items-center gap-1"
-            >
-              <span
-                className={`flex h-9 w-9 items-center justify-center rounded-full text-[16px] transition-colors ${
-                  active ? "orbi-gradient text-on-background" : "text-text-tertiary"
-                } ${tab.glow ? "nav-glow-ring" : ""}`}
-              >
-                {tab.icon}
-              </span>
-              <span className={`text-[11px] ${active ? "text-on-background" : "text-text-tertiary"}`}>
-                {tab.label}
-              </span>
+            <Link key={tab.href} href={tab.href} aria-current={active ? "page" : undefined} className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-[29px] transition-colors ${active ? "bg-white text-[#111]" : "text-[#cfcfcf]"}`}>
+              {tab.icon}
+              <span className="max-w-full truncate text-[11px] font-semibold tracking-[-0.02em]">{tab.label}</span>
             </Link>
           );
         })}

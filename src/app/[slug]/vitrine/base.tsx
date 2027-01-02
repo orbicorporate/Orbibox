@@ -21,7 +21,11 @@ export type Voucher = { id: string; titulo: string; descricao: string | null; fo
 export type LinkMarca = { id: string; nome: string; url: string; tipo: "link" | "site" | "rede" | "fone" | "email" | "avaliar"; rede: Rede | null };
 export type TagSalva = { id: string; cor: string };
 /** Escolhas do dono para o visual. null = ele ainda não mexeu, vale o padrão montado com o que já tem ligado. */
-export type Ajustes = { flutuante: string[] | null; tags: TagSalva[] | null; principal: string | null };
+export type JanelaHorario = { dias: number[]; abre: string; fecha: string; feriado?: boolean };
+export type Ajustes = { flutuante: string[] | null; tags: TagSalva[] | null; principal: string | null; /** Destaques do início, na ordem do dono. */ inicio: string[] | null; horarios?: JanelaHorario[] };
+export type CaixaEdicao = { id: string; tipo: string; acao: string; nome: string; url: string; ativa: boolean; posicao: number; config: Record<string, unknown> };
+/** Só vai para o navegador do dono: o que ele precisa para editar na própria página. */
+export type Edicao = { caixas: CaixaEdicao[]; horarios: JanelaHorario[]; endereco: string | null; sobre: string; cards: { icon?: string; title: string; description?: string }[]; fotos: string[] };
 export type Dados = {
   id: string; nome: string; slug: string; logo: string | null; gratis: boolean;
   /** Restaurante, bar ou café: muda as palavras e o jeito das fotos. */
@@ -44,7 +48,7 @@ export type Dados = {
   fidelidade: { nome: string; usos: number | null; regras: string | null; premios: { nome: string; pontos: number }[] } | null;
   gift: { fotos: string[]; minimo: number; valores: number[]; livre: boolean } | null;
   reserva: { dias: number[]; abre: string; fecha: string; intervalo_min: number; capacidade: number | null; max_pessoas: number; dias_a_frente: number; antecedencia_min: number; aviso: string | null; datas_fechadas: string[] | null; fechar_feriados?: boolean | null } | null;
-  ajustes: Ajustes;
+  ajustes: Ajustes; edicao: Edicao | null;
 };
 
 /* ---------- ícones: um traço só, mesma espessura ---------- */
@@ -121,7 +125,7 @@ export const sessaoAtual = () => quem.sessao;
 export const contar = (kind: ClickKind, extra: { contentItemId?: string; targetUrl?: string } = {}) => { if (quem.negocio) void trackClick({ businessId: quem.negocio, sessionId: quem.sessao, kind, ...extra }); };
 
 /* ---------- escolhas do dono ---------- */
-export const AjustesCtx = createContext<{ ajustes: Ajustes; dono: boolean; salvar: (a: Partial<Ajustes>) => void }>({ ajustes: { flutuante: null, tags: null, principal: null }, dono: false, salvar: () => {} });
+export const AjustesCtx = createContext<{ ajustes: Ajustes; dono: boolean; editando: boolean; salvar: (a: Partial<Ajustes>) => void | Promise<void> }>({ ajustes: { flutuante: null, tags: null, principal: null, inicio: null }, dono: false, editando: false, salvar: () => {} });
 export const useAjustes = () => useContext(AjustesCtx);
 
 export const reais = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: v % 1 ? 2 : 0 });
@@ -175,6 +179,15 @@ export function trocar(tipo: string, id: string) {
 export function irCategoria(nome: string) { ir(`catalogo/cat/${encodeURIComponent(nome)}`); }
 /** Depois de rolar até a categoria, o endereço volta a ser o do catálogo (fechar um item não rola de novo). */
 export function soltarCategoria() { window.history.replaceState({ jnd: marca() }, "", `${raiz()}#catalogo`); avisar(); }
+/** Fecha a folha e só então recarrega os dados: voltar no histórico cancela uma
+ *  atualização que já esteja no meio do caminho, e a tela ficaria com o valor antigo. */
+export function fecharEAtualizar(router: { refresh: () => void }, espera = 80) {
+  let feito = false;
+  const ir = () => { if (feito) return; feito = true; window.removeEventListener("popstate", ir); setTimeout(() => router.refresh(), espera); };
+  window.addEventListener("popstate", ir);
+  fecharFolha();
+  setTimeout(ir, 500);
+}
 export function fecharFolha() {
   if (marca().f > 0) { window.history.back(); return; }
   const tela = partes()[0];

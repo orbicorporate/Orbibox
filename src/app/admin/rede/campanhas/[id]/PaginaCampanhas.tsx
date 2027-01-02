@@ -14,7 +14,7 @@ type Linha = {
   campaign_id: string; title: string; description: string | null; discount_type: string; discount_value: number; aceitar_ate: string | null; is_active: boolean; ja_aceitou: boolean; quantidade: number | null;
 };
 
-const cereja = "bg-[linear-gradient(110deg,#A80F28,#C4122F_50%,#E4264C)] text-white shadow-[0_8px_18px_-10px_rgba(196,18,47,0.9)]";
+const cereja = "bg-[#111] text-white";
 
 function textoDoErro(msg: string | undefined) {
   if (!msg) return "Não consegui agora. Tente de novo.";

@@ -16,9 +16,9 @@ const ESCALA = 0.36;
 
 function lerAberto(): boolean {
   try {
-    return localStorage.getItem(CHAVE) !== "0";
+    return localStorage.getItem(CHAVE) === "1";
   } catch {
-    return true;
+    return false;
   }
 }
 

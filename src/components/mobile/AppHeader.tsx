@@ -106,7 +106,7 @@ export function AppHeader({
             className="flex min-w-0 items-center gap-1 text-left"
             aria-label="Trocar de negócio"
           >
-            <span className="truncate font-[family-name:var(--font-manrope)] text-[20px] font-medium tracking-[-0.01em]">
+            <span className="truncate font-[family-name:var(--font-manrope)] text-[17px] font-bold tracking-[-0.02em]">
               {atual?.name ?? "Orbibox"}
             </span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0 text-text-tertiary" aria-hidden>
@@ -114,7 +114,7 @@ export function AppHeader({
             </svg>
           </button>
         ) : (
-          <span className="min-w-0 truncate font-[family-name:var(--font-manrope)] text-[20px] font-medium tracking-[-0.01em]">
+          <span className="min-w-0 truncate font-[family-name:var(--font-manrope)] text-[17px] font-bold tracking-[-0.02em]">
             {atual?.name ?? "Orbibox"}
           </span>
         )}

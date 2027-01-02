@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { AbrirEditor } from "@/components/mobile/EditarNoLugar";
 import type { Rede } from "@/lib/redesSociais";
 import { vimPeloOrbibox, type ClickKind } from "@/lib/track";
 import { useArrastarOrdem } from "@/lib/useArrastarOrdem";
@@ -195,46 +194,6 @@ export function FolhaTags({ d }: { d: Dados }) {
         <button type="button" className={s.link} style={{ alignSelf: "center" }} onClick={() => gravar({ tags: null })}>Voltar ao padrão</button>
       </div>
       <div className={s.rodape}><button type="button" className={s.botaoGrande} onClick={fecharFolha}>Pronto</button></div>
-    </Folha>
-  );
-}
-
-/* ---------- edição: só o dono vê ---------- */
-export function FolhaPrincipal({ d, atual }: { d: Dados; atual: string | null }) {
-  const { salvar } = useAjustes();
-  return (
-    <Folha rotulo="Foto principal">
-      <div className={s.painelCorpo} style={{ paddingTop: 28 }}>
-        <div style={{ paddingRight: 56 }}><h2 className={s.tituloFolha}>Foto principal</h2><p className={s.apoio} style={{ marginTop: 6 }}>É o item grande da página inicial.</p></div>
-        <div style={{ display: "grid", gap: 8 }} role="radiogroup" aria-label="Item principal">
-          {d.itens.filter((i) => i.fotos[0]).map((i) => <button key={i.id} type="button" role="radio" aria-checked={atual === i.id} className={`${s.escolha} ${atual === i.id ? s.escolhaOn : ""}`} style={{ paddingLeft: 8 }} onClick={() => salvar({ principal: i.id })}><span className={s.bolinha} style={{ width: 44, height: 44 }}><Img src={i.fotos[0]} alt="" sizes="44px" /></span><span style={{ flex: 1, minWidth: 0 }}>{i.titulo}</span>{atual === i.id && <Ic n="certo" t={20} />}</button>)}
-        </div>
-      </div>
-      <div className={s.rodape}><button type="button" className={s.botaoGrande} onClick={fecharFolha}>Pronto</button></div>
-    </Folha>
-  );
-}
-function LinhaEditar({ icone, nome, sub, onClick, href, painel }: { icone: NomeIcone; nome: string; sub?: string; onClick?: () => void; href?: string; painel?: string }) {
-  const miolo = <><span className={s.icCinza}><Ic n={icone} /></span><span style={{ flex: 1, lineHeight: 1.3 }}><span style={{ display: "block", fontSize: 16, fontWeight: 700 }}>{nome}</span>{sub && <span style={{ fontSize: 14, color: "var(--suave)" }}>{sub}</span>}</span><Ic n="avancar" t={20} /></>;
-  const cls = `${s.card} ${s.toque} ${s.linha}`;
-  if (painel) return <AbrirEditor href={painel} rotulo={nome} className={cls}>{miolo}</AbrirEditor>;
-  return href ? <a href={href} className={cls}>{miolo}</a> : <button type="button" className={cls} onClick={onClick}>{miolo}</button>;
-}
-export function FolhaEditar({ d }: { d: Dados }) {
-  return (
-    <Folha rotulo="Editar a página">
-      <div className={s.painelCorpo} style={{ paddingTop: 28, gap: 10 }}>
-        <div style={{ paddingRight: 56, marginBottom: 6 }}><h2 className={s.tituloFolha}>Editar a página</h2><p className={s.apoio} style={{ marginTop: 6 }}>O que você muda aqui já vale para os clientes.</p></div>
-        <LinhaEditar icone="alca" nome="Tags de destaque" sub="Quais, em que ordem e de que cor" onClick={() => abrir("tags")} />
-        <LinhaEditar icone="mais" nome="Botão flutuante" sub="O que ele abre" onClick={() => abrir("botao")} />
-        {d.itens.some((i) => i.fotos[0]) && <LinhaEditar icone="estrela" nome="Foto principal" sub="O item grande do início" onClick={() => abrir("principal")} />}
-        <LinhaEditar icone="sacola" nome="Catálogo" sub="Itens, fotos e preços" painel="/admin/vitrine" />
-        {d.temCardapio && <LinhaEditar icone="cardapio" nome="Cardápio" painel="/admin/cardapio" />}
-        <LinhaEditar icone="oferta" nome="Vouchers" painel="/admin/vouchers" />
-        {d.reserva && <LinhaEditar icone="reserva" nome="Reservas" painel="/admin/reservas" />}
-        {d.gift && <LinhaEditar icone="presente" nome="Gift card" painel="/admin/gift" />}
-        <LinhaEditar icone="ajuste" nome="Nome, logo, botões e ordem" sub="Abre o editor completo" href={`/${d.slug}?editar=1`} />
-      </div>
     </Folha>
   );
 }

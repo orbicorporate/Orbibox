@@ -1846,3 +1846,31 @@ html[data-embed] .embed-oculta { display: none !important; }
   .lp-pinga { animation: none; transform: scale(1.15); }
   .lp-cresce { animation: none; transform: scale(1.12); }
 }
+
+
+/* ============================================================
+   Visual do painel igual ao da página da marca: Open Sans, fundo neutro,
+   cartões brancos lisos, preto na ação e roxo só no detalhe da IA. Vale no
+   corpo inteiro, para as folhas que abrem por cima (portais) também.
+   ============================================================ */
+body:has(.sistema-vidro), body:has(.visual-novo) {
+  --background-main: #F2F2F2; --surface-soft: #EBEBEB; --divider: #E3E3E3;
+  --on-background: #111111; --text-secondary: #505050; --text-tertiary: #636363;
+  --button-primary: #111111; --button-secondary: #EBEBEB;
+  --orbi-gradient-start: #E6D6FB; --orbi-gradient-end: #CDB2F6;
+  --font-manrope: var(--font-open-sans); --font-geist-sans: var(--font-open-sans);
+  background: #F2F2F2; font-family: var(--font-open-sans), "Open Sans", system-ui, sans-serif;
+}
+.sistema-vidro { --vidro-a: #fff; --vidro-b: #fff; --vidro-borda: 0 0 #0000; --vidro-sombra: 0 0 #0000; }
+.sistema-vidro .bg-surface-white { background-image: none; background-color: #fff; }
+.sistema-vidro .bg-surface-white:not([class*="shadow"]) { box-shadow: none; }
+.sistema-vidro .bg-surface-soft { background-color: #EBEBEB; }
+.sistema-vidro .bg-surface-white .bg-surface-soft { background-color: #F2F2F2; }
+.sistema-vidro .border-divider { border-color: #E3E3E3; }
+.sistema-vidro .bg-surface-white.border-divider:not(input, textarea, select) { border-color: transparent; }
+.sistema-vidro :is(input, textarea, select).bg-surface-white { background-image: none; }
+.sistema-vidro :is(.fixed, .sticky) :is(.bg-surface-white, .bg-surface-white\/70, .bg-surface-white\/80, .bg-surface-white\/85, .bg-surface-white\/90, .bg-surface-white\/95),
+.sistema-vidro :is(.fixed, .sticky):is(.bg-surface-white, .bg-surface-white\/70, .bg-surface-white\/80, .bg-surface-white\/85, .bg-surface-white\/90, .bg-surface-white\/95) { background-color: #fff; background-image: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.sistema-vidro main :is(h1, h2) { letter-spacing: -.03em; }
+.sistema-vidro main h1 { font-weight: 700; }
+.vidro-orbi { background: #fff; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; } .vidro-orbi::before, .vidro-orbi::after { display: none; }

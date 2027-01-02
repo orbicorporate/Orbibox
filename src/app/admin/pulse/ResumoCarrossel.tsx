@@ -16,9 +16,9 @@ export function ResumoCarrossel({ resumo }: { resumo: ResumoSemanal }) {
 
   cartoes.push({
     id: "visitas",
-    fundo: "#EEFCCB",
-    fundo2: "#D8F59A",
-    cor: "#2F6B00",
+    fundo: "#FFFFFF",
+    fundo2: "#FFFFFF",
+    cor: "#111111",
     corpo: (
       <>
         <p className="text-[12.5px] font-medium opacity-80">Visitas, 7 dias</p>
@@ -38,9 +38,9 @@ export function ResumoCarrossel({ resumo }: { resumo: ResumoSemanal }) {
 
   cartoes.push({
     id: "toques",
-    fundo: "#DDF9F4",
-    fundo2: "#B5EDE3",
-    cor: "#00695F",
+    fundo: "#FFFFFF",
+    fundo2: "#FFFFFF",
+    cor: "#111111",
     corpo: (
       <>
         <p className="text-[12.5px] font-medium opacity-80">Toques</p>
@@ -60,9 +60,9 @@ export function ResumoCarrossel({ resumo }: { resumo: ResumoSemanal }) {
   if (resumo.topTitulo) {
     cartoes.push({
       id: "top",
-      fundo: "#FFEAD7",
-    fundo2: "#FFCFA6",
-      cor: "#A8481A",
+      fundo: "#FFFFFF",
+    fundo2: "#FFFFFF",
+      cor: "#111111",
       corpo: (
         <>
           <p className="text-[12.5px] font-medium opacity-80">O mais procurado</p>
@@ -76,9 +76,9 @@ export function ResumoCarrossel({ resumo }: { resumo: ResumoSemanal }) {
   if (resumo.origem) {
     cartoes.push({
       id: "origem",
-      fundo: "#EFE6FF",
-      fundo2: "#D2BDFF",
-      cor: "#6A3FC4",
+      fundo: "#FFFFFF",
+      fundo2: "#FFFFFF",
+      cor: "#111111",
       corpo: (
         <>
           <p className="text-[12.5px] font-medium opacity-80">De onde vieram</p>

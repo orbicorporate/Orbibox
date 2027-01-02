@@ -1,8 +1,6 @@
-import Link from "next/link";
 import { ehDonoOuAdmin } from "@/lib/business";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { ProductView } from "./ProductView";
 import { carregarVitrine } from "../../vitrine/dados";
 import { Vitrine } from "../../vitrine/Vitrine";
 import type { Metadata } from "next";
@@ -62,23 +60,8 @@ export default async function ProductPage({
   const rascunho = item.status !== "published";
   if (rascunho && !isOwner) notFound();
 
-  if (!rascunho) {
-    // Item no ar: a página da marca já com ele aberto. Fora da data agendada, cai na tela antiga do item.
-    const dados = await carregarVitrine(supabase, business);
-    if (dados.itens.some((i) => i.id === id)) return <Vitrine d={dados} inicial={`/item/${id}`} dono={isOwner} previa={false} />;
-  }
-
-  return (
-    <>
-      {rascunho && (
-        <div className="sticky top-0 z-50 flex items-center justify-between gap-3 bg-on-background px-4 py-2.5 text-[13px] text-white">
-          <span>Rascunho: só você está vendo. Seus clientes ainda não veem este item.</span>
-          <Link href={`/admin/vitrine/pagina/${item.id}`} className="shrink-0 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-medium text-on-background">
-            Publicar
-          </Link>
-        </div>
-      )}
-      <ProductView business={business} item={item} isOwner={isOwner} />
-    </>
-  );
+  // A página da marca já com o item aberto. Fora da data agendada, o visitante cai no início dela.
+  const dados = await carregarVitrine(supabase, business, { dono: isOwner, rascunho: rascunho ? id : undefined });
+  if (!dados.itens.some((i) => i.id === id)) redirect(`/${slug}`);
+  return <Vitrine d={dados} inicial={`/item/${id}`} dono={isOwner} previa={false} rascunho={rascunho ? id : null} />;
 }

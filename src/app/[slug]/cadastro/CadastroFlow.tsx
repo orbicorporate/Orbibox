@@ -44,8 +44,8 @@ export function CadastroFlow({ businessId, slug, nome, logoUrl, origem }: { busi
 
   const primeiro = nomeCli.trim().split(/\s+/)[0];
   return (
-    <div className="min-h-dvh" style={{ background: "linear-gradient(160deg, #EAF0FF 0%, #F1ECFF 48%, #E6F7F0 100%)" }}>
-    <main className="mx-auto flex min-h-dvh w-full max-w-[440px] flex-col px-5 pb-10 pt-10">
+    <div className="min-h-dvh" style={{ background: "#F2F2F2" }}>
+    <main className="visual-novo mx-auto flex min-h-dvh w-full max-w-[440px] flex-col px-5 pb-10 pt-10">
       <div className="flex flex-col items-center text-center">
         {logoUrl && <LogoRedonda src={logoUrl} className="h-[72px] w-[72px]" />}
         <h1 className="mt-4 font-[family-name:var(--font-manrope)] text-[26px] font-medium tracking-[-0.02em]">
@@ -63,7 +63,7 @@ export function CadastroFlow({ businessId, slug, nome, logoUrl, origem }: { busi
           Ver o Orbibox de {nome}
         </Link>
       ) : (
-        <form onSubmit={enviar} className="mt-8 flex flex-col gap-3 rounded-[28px] bg-white/70 p-5 ring-1 ring-white/70 backdrop-blur-xl">
+        <form onSubmit={enviar} className="mt-8 flex flex-col gap-3 rounded-[28px] bg-white p-5">
           <label className="text-[13px] font-medium">
             Seu nome
             <input value={nomeCli} onChange={(e) => setNomeCli(e.target.value)} autoComplete="given-name" maxLength={80} required
